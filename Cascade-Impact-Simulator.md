@@ -1,386 +1,665 @@
 # Cascade Impact Simulator
 
-The **Cascade Impact Simulator** is an enterprise-grade feature that provides comprehensive visualization and analysis of cascading DELETE operations before they are executed. This powerful tool helps prevent accidental data loss and provides complete transparency into foreign key relationships.
+Interactive visualization tool for previewing deletion cascade impacts before execution.
 
 ## Overview
 
-When deleting rows or tables in a database with foreign key constraints, the deletion can cascade to related tables, potentially affecting hundreds or thousands of rows across multiple tables. The Cascade Impact Simulator analyzes these relationships and shows you exactly what will happen before you commit to the deletion.
+The Cascade Impact Simulator is a powerful feature that provides a **theoretical, non-destructive preview** of what will happen when you delete rows or tables with foreign key relationships. It helps prevent accidental data loss by showing exactly which rows will be affected by cascade operations.
 
-## Key Features
+**Key Features:**
+- 🎯 **Interactive Graph Visualization** - ReactFlow-powered dependency graph
+- 🔍 **Detailed Impact Analysis** - Row counts, cascade depth, severity warnings
+- 📊 **Multi-Format Export** - CSV, JSON, Text, and PDF reports with graph
+- 🛡️ **Non-Destructive** - Theoretical simulation only, no actual deletion
+- 🔄 **Circular Dependency Detection** - Identifies and warns about cycles
 
-### 1. Interactive Graph Visualization
+## When to Use
 
-The simulator uses ReactFlow to render an interactive dependency graph showing all affected tables and their relationships:
+Use the Cascade Impact Simulator when:
 
-- **Color-Coded Nodes**
-  - **Red** - Source table/row being deleted
-  - **Yellow** - CASCADE tables (rows will be automatically deleted)
-  - **Blue** - SET NULL tables (foreign keys will be set to NULL)
-  - **Gray** - RESTRICT tables (will block the deletion)
+✅ Deleting rows with foreign key relationships  
+✅ Dropping tables that other tables reference  
+✅ Need to understand cascade depth and scope  
+✅ Want to document deletion impact for compliance  
+✅ Unsure about CASCADE behavior  
+✅ Working with complex database schemas  
 
-- **Interactive Controls**
-  - Zoom and pan to explore large graphs
-  - Minimap for navigation
-  - Animated edges showing CASCADE actions
-  - Click nodes to see details
+## Accessing the Simulator
 
-### 2. Theoretical Simulation
+### From Table View (Row Deletion)
 
-The simulator performs a **non-destructive** analysis without executing any writes to the database:
+When viewing table data:
 
-- **Recursive Graph Traversal** - Uses BFS (Breadth-First Search) to find all cascade paths
-- **Row Count Estimation** - Calculates affected rows at each cascade level
-- **Circular Dependency Detection** - Identifies circular foreign key references
-- **Depth Limiting** - Prevents infinite loops by limiting to 10 cascade levels
-- **Constraint Analysis** - Detects RESTRICT/NO ACTION constraints that would block deletion
+1. Find the row(s) you want to delete
+2. Click the delete button/icon
+3. In the delete confirmation dialog, click **"Simulate Cascade Impact"**
+4. Simulator opens with analysis for that specific row
 
-### 3. Detailed Impact Analysis
+### From Database View (Table Deletion)
 
-The Details tab provides comprehensive breakdowns:
+When viewing database tables:
 
-- **Impact Summary**
-  - Total rows affected across all tables
-  - Number of affected tables
-  - Maximum cascade depth
-  - Number of CASCADE actions
+1. Select table(s) to delete
+2. Click **"Delete Selected"**
+3. In the confirmation dialog, click **"Simulate Cascade Impact"**
+4. Simulator opens with analysis for entire table deletion
 
-- **Warnings System**
-  - **High Severity** - Large-scale cascades (>100 rows), deep cascades (>5 levels)
-  - **Medium Severity** - Moderate cascades (10-100 rows), medium depth (3-5 levels)
-  - **Low Severity** - Small-scale cascades (<10 rows)
+### From Bulk Delete Operations
 
-- **Affected Tables by Depth**
-  - Organized by cascade level (0, 1, 2, etc.)
-  - Before and after row counts
-  - Action type for each table
+When bulk deleting:
 
-- **Blocking Constraints**
-  - Lists tables with RESTRICT or NO ACTION constraints
-  - Shows why deletion might fail
+1. Select multiple tables or rows
+2. Click delete action
+3. Each item shows a **"Simulate"** button
+4. Click to analyze specific item's impact
 
-- **Circular Dependencies**
-  - Identifies tables with circular foreign key relationships
-  - Warns about potential issues
+## Interface Components
 
-### 4. Multi-Format Export
+### Main View
 
-Export the simulation results for documentation, auditing, or analysis:
+```
+┌────────────────────────────────────────────────────┐
+│ Cascade Impact Simulator               [Export ▼] │
+├────────────────────────────────────────────────────┤
+│                                                    │
+│  Impact Summary                  ┌───────────────┐│
+│  • Total Affected Rows: 203      │               ││
+│  • Maximum Depth: 2              │  Interactive  ││
+│  • Tables Affected: 3            │     Graph     ││
+│  • Warnings: 1 high severity     │  Visualization││
+│                                  │               ││
+│  ⚠️ Warning: High Impact         └───────────────┘│
+│  Deletion will cascade to 202                      │
+│  additional rows across 2 tables                   │
+│                                                    │
+│  [View Detailed Report]  [Close]                   │
+└────────────────────────────────────────────────────┘
+```
 
-- **CSV Export**
-  - Tabular format with all affected entities
-  - Includes table names, actions, row counts, depths, and severity
-  - Summary statistics appended
-  - Warnings and constraints sections included
+### Impact Summary Card
 
-- **JSON Export**
-  - Complete graph structure with metadata
-  - Statistics object
-  - All cascade paths, warnings, and constraints
-  - Machine-readable format for automation
+Shows key metrics at a glance:
 
-- **Text Export**
-  - Human-readable summary report
-  - Formatted with headers and sections
-  - Easy to read and share
-  - Includes all analysis details
+```
+┌──────────────────────────────────┐
+│ Impact Summary                   │
+├──────────────────────────────────┤
+│ Total Affected Rows: 203         │
+│ Maximum Cascade Depth: 2         │
+│ Tables Affected: 3               │
+│ Cascade Paths: 2                 │
+│                                  │
+│ ⚠️ 1 high severity warning       │
+└──────────────────────────────────┘
+```
 
-- **PDF Export**
-  - Visual graph screenshot
-  - Summary statistics
-  - Warnings and affected tables
-  - Professional format for documentation
+**Metrics Explained:**
 
-## Access Points
+**Total Affected Rows:**
+- Includes the target row(s)/table
+- Plus all cascaded deletions
+- Sum across all affected tables
 
-### Row Deletion (TableView)
+**Maximum Cascade Depth:**
+- How many "levels" of cascades
+- Depth 0: Target only
+- Depth 1: Direct dependencies
+- Depth 2+: Cascades of cascades
 
-When deleting a row from the table data browser:
+**Tables Affected:**
+- Number of distinct tables impacted
+- Includes target table
 
-1. Click the delete icon next to any row
-2. In the confirmation dialog, click **"Simulate Cascade Impact"**
-3. The simulator opens with analysis for that specific row
-4. Review the impact before proceeding with deletion
+**Cascade Paths:**
+- Number of distinct cascade relationships
+- Each foreign key with CASCADE creates a path
 
-**Technical Details:**
-- Automatically builds WHERE clause from primary key columns
-- Simulates deletion of single or multiple rows
-- Shows cascade impact specific to the selected row(s)
+### Interactive Graph Visualization
 
-### Table Deletion (DatabaseView)
+**Node Types:**
 
-When deleting an entire table:
+```
+┌─────────────┐
+│   posts     │  ← Red: Source (being deleted)
+│   1 row     │
+└─────────────┘
 
-1. Select a table and click the delete button
-2. In the confirmation dialog, click **"Simulate Cascade Impact"**
-3. The simulator shows impact of dropping the entire table
-4. Review before confirming table deletion
+┌─────────────┐
+│  comments   │  ← Yellow: CASCADE deletion
+│  87 rows    │
+└─────────────┘
 
-**Technical Details:**
-- Analyzes all foreign key relationships
-- Shows impact on all dependent tables
-- Calculates total row counts across entire table
+┌─────────────┐
+│   likes     │  ← Blue: SET NULL (not deleted)
+│  15 rows    │
+└─────────────┘
 
-## Usage Workflow
+┌─────────────┐
+│   tags      │  ← Gray: RESTRICT (blocks deletion)
+│  3 rows     │
+└─────────────┘
+```
 
-### Step 1: Initiate Simulation
+**Color Coding:**
+- 🔴 **Red** - Source table/row being deleted
+- 🟡 **Yellow** - CASCADE: Will be deleted
+- 🔵 **Blue** - SET NULL: Will be nullified
+- ⚪ **Gray** - RESTRICT/NO ACTION: Blocks deletion
 
-- Navigate to the delete operation (row or table)
-- Click the "Simulate Cascade Impact" button in the delete dialog
-- Wait for analysis to complete (usually <2 seconds)
+**Edge Labels:**
+- Show ON DELETE action (CASCADE, SET NULL, etc.)
+- Arrow direction shows dependency flow
+- Dashed lines for SET NULL actions
 
-### Step 2: Review Visualization
+**Graph Controls:**
+- **Zoom** - Mouse wheel or +/- buttons
+- **Pan** - Click and drag background
+- **Center** - Click "Fit View" button
+- **Minimap** - Overview of full graph (bottom-right corner)
 
-- **Graph Tab** - Examine the interactive dependency graph
-  - Red node is your deletion source
-  - Follow yellow paths to see CASCADE effects
-  - Check blue nodes for SET NULL operations
-  - Gray nodes indicate blocking constraints
+### Detailed Report
 
-- Use zoom and pan to explore large graphs
-- Hover over nodes to see details
-- Follow edges to understand relationships
+Expand to see complete analysis:
 
-### Step 3: Analyze Details
+```
+┌──────────────────────────────────────────────────┐
+│ Affected Tables                                  │
+├──────────────────────────────────────────────────┤
+│ posts                                            │
+│ • Action: DELETE (source)                        │
+│ • Rows Before: 1                                 │
+│ • Rows After: 0                                  │
+│ • Depth: 0                                       │
+│                                                  │
+│ comments                                         │
+│ • Action: CASCADE                                │
+│ • Rows Before: 87                                │
+│ • Rows After: 0                                  │
+│ • Depth: 1                                       │
+│ • ⚠️ High impact: 87 rows deleted                │
+│                                                  │
+│ likes                                            │
+│ • Action: CASCADE                                │
+│ • Rows Before: 15                                │
+│ • Rows After: 0                                  │
+│ • Depth: 1                                       │
+└──────────────────────────────────────────────────┘
+```
 
-- **Details Tab** - Review comprehensive analysis
-  - Check Impact Summary for overview
-  - Read all warnings carefully
-  - Review affected tables by depth
-  - Verify no unexpected CASCADE actions
-  - Check for blocking constraints
+### Warning System
 
-### Step 4: Export (Optional)
+Warnings are color-coded by severity:
 
-- **Export Tab** - Generate reports if needed
-  - Choose CSV for spreadsheet analysis
-  - Choose JSON for programmatic processing
-  - Choose Text for easy sharing
-  - Choose PDF for formal documentation
+**🔴 High Severity:**
+- Large number of rows affected (>100)
+- Deep cascade chains (depth >3)
+- RESTRICT blocking deletion
 
-### Step 5: Make Informed Decision
+**🟡 Medium Severity:**
+- Moderate row count (20-100)
+- Multiple cascade paths
+- SET NULL affecting many rows
 
-- Return to the delete dialog
-- Proceed with deletion if acceptable
-- Cancel if impact is too severe
-- Modify foreign key constraints if needed
+**🟢 Low Severity:**
+- Small row counts (<20)
+- Simple cascade (depth 1-2)
+- No blocking constraints
 
-## Technical Implementation
+**Example Warnings:**
 
-### Backend
+```
+⚠️ High Impact (Red)
+Deletion will cascade to 152 rows in table 'comments'
 
-**API Endpoint:** `POST /api/tables/:dbId/simulate-cascade`
+⚠️ Circular Dependency (Yellow)
+Tables 'users' and 'profiles' have circular foreign keys
 
-**Request Body:**
+⚠️ Constraint Violation (Red)
+Table 'audit_logs' has RESTRICT constraint preventing deletion
+```
+
+## How It Works
+
+### Simulation Process
+
+**Step 1: Analyze Foreign Keys**
+```sql
+-- For each affected table
+PRAGMA foreign_key_list(table_name);
+```
+
+**Step 2: Build Dependency Graph**
+- Identifies all foreign key relationships
+- Maps CASCADE, SET NULL, RESTRICT, NO ACTION
+- Creates directed graph of dependencies
+
+**Step 3: Calculate Row Counts**
+```sql
+-- For each dependent table
+SELECT COUNT(*) FROM dependent_table 
+WHERE foreign_key_column = target_value;
+```
+
+**Step 4: Traverse Graph Recursively**
+- Follows CASCADE relationships
+- Calculates depth at each level
+- Detects circular dependencies
+
+**Step 5: Generate Warnings**
+- Analyzes row counts
+- Checks cascade depth
+- Identifies constraints
+
+### Theoretical vs. Actual
+
+**Important:** The simulator performs a **theoretical analysis**:
+
+✅ **What It Does:**
+- Analyzes schema relationships
+- Counts affected rows
+- Predicts cascade behavior
+- Shows what **would** happen
+
+❌ **What It Doesn't Do:**
+- Actually delete data
+- Execute SQL commands
+- Modify database
+- Guarantee exact results (triggers may affect actual behavior)
+
+### Algorithm Details
+
+**Graph Traversal:**
+```
+1. Start at source node (target row/table)
+2. Find all outbound foreign keys (tables this references)
+3. Find all inbound foreign keys (tables that reference this)
+4. For each CASCADE relationship:
+   a. Count affected rows
+   b. Add to affected list
+   c. Recursively traverse from that node
+5. Detect cycles (visited nodes)
+6. Calculate maximum depth
+7. Generate warnings based on metrics
+```
+
+**Circular Dependency Handling:**
+```
+If node already visited:
+  - Mark as circular dependency
+  - Don't traverse again (prevent infinite loop)
+  - Warn user about cycle
+```
+
+## Export Formats
+
+### CSV Export
+
+Tabular format for spreadsheet analysis:
+
+```csv
+Table,Action,Rows Before,Rows After,Depth,Column,Referenced Table
+posts,DELETE,1,0,0,,,
+comments,CASCADE,87,0,1,post_id,posts
+likes,CASCADE,15,0,1,post_id,posts
+```
+
+**Use Cases:**
+- Import into Excel/Google Sheets
+- Data analysis
+- Reporting
+- Archiving
+
+### JSON Export
+
+Machine-readable format:
+
 ```json
 {
   "targetTable": "posts",
-  "whereClause": "id = 42"
+  "whereClause": "id = 42",
+  "totalAffectedRows": 103,
+  "maxDepth": 1,
+  "cascadePaths": [
+    {
+      "sourceTable": "posts",
+      "targetTable": "comments",
+      "action": "CASCADE",
+      "depth": 1,
+      "affectedRows": 87,
+      "column": "post_id"
+    }
+  ],
+  "affectedTables": [...],
+  "warnings": [...],
+  "timestamp": "2024-11-03T10:30:00Z"
 }
 ```
 
-**Algorithm:**
-1. Count rows matching WHERE clause (or all rows if no clause)
-2. Query `PRAGMA foreign_key_list()` for all tables
-3. Build dependency graph using BFS traversal
-4. Calculate row counts at each cascade level
-5. Detect circular dependencies
-6. Generate warnings based on thresholds
-7. Return structured simulation result
+**Use Cases:**
+- API integration
+- Automated processing
+- Custom analysis tools
+- Version control
 
-**Performance:**
-- Optimized for schemas with 100+ tables
-- Typical simulation completes in <2 seconds
-- Uses connection pooling and batch queries
-- Caches foreign key metadata
+### Text Report
 
-### Frontend
-
-**Components:**
-- `CascadeImpactSimulator.tsx` - Main dialog component with tabs
-- `CascadeSimulationEngine.ts` - Graph processing and layout
-- `CascadeExportService.ts` - Multi-format export functionality
-
-**Dependencies:**
-- **ReactFlow** (v11.10.4) - Interactive graph visualization
-- **dagre** - Hierarchical graph layout algorithm
-- **jsPDF** (v2.5.1) - PDF generation
-- **html2canvas** (v1.4.1) - Graph screenshot capture
-
-**Layout Algorithm:**
-- Nodes grouped by cascade depth
-- Horizontal spacing: 250px
-- Vertical spacing: 150px
-- Automatic center alignment
-- Dagre hierarchical layout for complex graphs
-
-## Examples
-
-### Example 1: Simple CASCADE
-
-**Scenario:** Deleting a user with CASCADE on posts
+Human-readable summary:
 
 ```
-users (1 row) [RED]
-  └─> posts (15 rows) [YELLOW] CASCADE
-       └─> comments (87 rows) [YELLOW] CASCADE
+Cascade Impact Analysis
+Generated: 2024-11-03 10:30:00
+
+Target: posts (id = 42)
+═══════════════════════════════════════
+
+SUMMARY
+-------
+Total Affected Rows: 103
+Maximum Cascade Depth: 1
+Tables Affected: 3
+Cascade Paths: 2
+
+AFFECTED TABLES
+---------------
+1. posts
+   Action: DELETE (source)
+   Rows: 1 → 0
+   Depth: 0
+
+2. comments
+   Action: CASCADE
+   Rows: 87 → 0
+   Depth: 1
+   ⚠️  High impact: 87 rows deleted
+
+3. likes
+   Action: CASCADE
+   Rows: 15 → 0
+   Depth: 1
+
+WARNINGS
+--------
+⚠️  High Impact: Deletion will cascade to 102 additional rows
 ```
 
-**Impact:**
-- Total: 103 rows affected
-- Depth: 2 levels
-- Severity: Medium
+**Use Cases:**
+- Documentation
+- Audit trails
+- Email reports
+- Review before deletion
 
-### Example 2: SET NULL Action
+### PDF Report
 
-**Scenario:** Deleting a post with SET NULL on user's last_post_id
+Professional report with graph visualization:
 
+**Includes:**
+- Cover page with summary
+- Embedded graph visualization (screenshot)
+- Detailed table breakdown
+- Warnings section
+- Timestamp and metadata
+
+**Use Cases:**
+- Compliance documentation
+- Management reports
+- Archival records
+- Change request documentation
+
+## Usage Workflows
+
+### Workflow 1: Safe Row Deletion
+
+**Scenario:** Delete a user account
+
+**Steps:**
+1. Navigate to `users` table
+2. Find user row to delete
+3. Click delete button
+4. Click **"Simulate Cascade Impact"**
+5. Review graph:
+   - See all related posts, comments, likes
+   - Check cascade depth
+   - Note total affected rows
+6. Review warnings
+7. Export PDF for records (optional)
+8. If acceptable, proceed with deletion
+9. If not, cancel and clean up dependencies first
+
+### Workflow 2: Table Deletion Analysis
+
+**Scenario:** Drop an unused table
+
+**Steps:**
+1. Navigate to database
+2. Select table to drop
+3. Click **"Delete"**
+4. Click **"Simulate Cascade Impact"**
+5. Check for:
+   - Unexpected dependencies
+   - RESTRICT constraints blocking deletion
+   - Circular references
+6. Review affected tables
+7. Export report for team review
+8. Proceed or adjust foreign keys first
+
+### Workflow 3: Impact Documentation
+
+**Scenario:** Document major schema change
+
+**Steps:**
+1. Simulate deletion impact
+2. Export to PDF
+3. Attach to change request
+4. Get approval from stakeholders
+5. Execute deletion
+6. Archive simulation report
+
+### Workflow 4: Dependency Discovery
+
+**Scenario:** Understand table relationships
+
+**Steps:**
+1. Simulate deletion of sample row
+2. View graph visualization
+3. Understand dependency chain
+4. Export JSON for documentation
+5. Cancel deletion (was just for analysis)
+
+## Real-World Examples
+
+### Example 1: Blog Post Deletion
+
+**Target:** Delete blog post (id = 42)
+
+**Simulation Results:**
 ```
-posts (1 row) [RED]
-  ├─> comments (12 rows) [YELLOW] CASCADE
-  └─> users (1 row) [BLUE] SET NULL (last_post_id)
+Total Affected: 203 rows
+Depth: 2
+
+Cascade Path 1:
+posts → comments (87 rows)
+
+Cascade Path 2:
+posts → likes (15 rows)
+
+Cascade Path 3:
+comments → comment_likes (101 rows)
 ```
 
-**Impact:**
-- Total: 13 rows deleted, 1 updated
-- Depth: 1 level
-- Severity: Low
+**Decision:** Proceed, but export comments first for potential restoration.
 
-### Example 3: RESTRICT Blocking
+### Example 2: User Account Deletion
 
-**Scenario:** Deleting a category with RESTRICT on products
+**Target:** Delete user (id = 123)
 
+**Simulation Results:**
 ```
-categories (1 row) [RED]
-  └─> products (5 rows) [GRAY] RESTRICT
-```
+Total Affected: 1,245 rows
+Depth: 3
 
-**Impact:**
-- Deletion will be blocked
-- Must delete or reassign products first
-- Severity: High (operation will fail)
+⚠️  RESTRICT Constraint Found!
+Table: invoices
+Cannot delete: RESTRICT on user_id
 
-### Example 4: Circular Dependency
-
-**Scenario:** Tables with mutual foreign keys
-
-```
-users (1 row) [RED]
-  └─> profiles (1 row) [YELLOW] CASCADE
-       └─> users (circular reference detected)
+Recommendation: Archive invoices or change foreign key to SET NULL
 ```
 
-**Impact:**
-- Circular dependency warning
-- Cascades resolved by SQLite
-- Review relationships carefully
+**Decision:** Cancel deletion, adjust schema first.
+
+### Example 3: Cleanup Operation
+
+**Target:** Delete old test data (status = 'test')
+
+**Simulation Results:**
+```
+Total Affected: 47 rows
+Depth: 1
+
+All CASCADE, no warnings
+```
+
+**Decision:** Safe to proceed with bulk deletion.
 
 ## Best Practices
 
-### 1. Always Simulate Before Deleting
+### Always Simulate Before Deleting
 
-- **Critical Operations** - Simulate every deletion in production
-- **Large Tables** - Simulate when deleting from tables with >1000 rows
-- **Foreign Keys** - Always simulate when foreign keys exist
+**Never delete without simulation when:**
+- Table has foreign keys
+- Deleting multiple rows
+- Working with production data
+- Unfamiliar with schema
 
-### 2. Review Warnings Carefully
+### Export Reports for Important Operations
 
-- **High Severity** - Consider alternatives to deletion
-- **Deep Cascades** - Verify relationships are correct
-- **Large Impact** - Export report for documentation
+**Export when:**
+- Deleting large amounts of data
+- Making schema changes
+- Need audit trail
+- Compliance requirements
 
-### 3. Export for Documentation
+### Review Warnings Carefully
 
-- **Audit Trail** - Save PDF reports for compliance
-- **Team Review** - Share reports before major deletions
-- **Historical Record** - Keep JSON exports for analysis
+**High severity warnings require:**
+- Extra attention
+- Stakeholder approval
+- Backup before proceeding
+- Consideration of alternatives
 
-### 4. Handle Blocking Constraints
+### Use for Schema Documentation
 
-- **RESTRICT** - Delete dependent rows first
-- **NO ACTION** - Similar to RESTRICT, resolve dependencies
-- **Modify Constraints** - Consider changing to CASCADE or SET NULL if appropriate
+**Benefits:**
+- Visualize relationships
+- Understand dependencies
+- Onboard new developers
+- Plan schema changes
 
-### 5. Performance Considerations
+### Test in Development First
 
-- **Large Databases** - Simulation may take longer (>2 seconds)
-- **Complex Schemas** - Deep hierarchies increase analysis time
-- **Timeout** - Simulator has 30-second timeout
+**Workflow:**
+1. Simulate in development environment
+2. Review and adjust
+3. Document expected behavior
+4. Simulate in production
+5. Compare results
+6. Proceed if consistent
 
 ## Limitations
 
-### Current Limitations
+### Triggers Not Included
 
-1. **Single Table Source** - Simulates one table/row at a time (not bulk)
-2. **Depth Limit** - Maximum 10 cascade levels to prevent infinite loops
-3. **Row Count Estimation** - Simplified calculation (assumes all rows reference parent)
-4. **Trigger Effects** - Does not simulate database triggers
-5. **Transaction Rollback** - Not a true "dry-run" with actual deletion
+**Note:** The simulation does not account for:
+- BEFORE DELETE triggers
+- AFTER DELETE triggers
+- Complex trigger logic
 
-### Future Enhancements
+**Impact:** Actual deletion may differ if triggers modify behavior.
 
-- **Bulk Simulation** - Simulate multiple table deletions at once
-- **Trigger Simulation** - Include trigger effects in analysis
-- **True Dry-Run** - Execute DELETE in transaction and rollback
-- **Performance Metrics** - Show estimated deletion time
-- **Comparison Mode** - Compare multiple deletion strategies
+**Workaround:** Review triggers manually and document separately.
+
+### Views Not Analyzed
+
+Views depending on deleted data are not shown in simulation.
+
+**Workaround:** Check view definitions manually:
+```sql
+SELECT sql FROM sqlite_master WHERE type = 'view';
+```
+
+### Application-Level Cascades
+
+If your application code handles cascades (not database), simulator won't detect them.
+
+**Workaround:** Document application-level logic separately.
+
+### Performance on Large Tables
+
+Simulating deletion on very large tables (millions of rows) may be slow due to COUNT queries.
+
+**Optimization:** Consider sampling for very large datasets.
 
 ## Troubleshooting
 
-### Simulation Takes Too Long
+### Graph Not Displaying
 
-**Problem:** Simulation doesn't complete within 30 seconds
-
-**Solutions:**
-- Check for very deep foreign key hierarchies
-- Verify no infinite circular dependencies
-- Simplify foreign key constraints if possible
-- Contact support if issue persists
-
-### Inaccurate Row Counts
-
-**Problem:** Simulated counts don't match actual results
-
-**Cause:** Simplified estimation algorithm
+**Cause:** ReactFlow library not loaded or rendering error.
 
 **Solution:**
-- Row counts are estimates, not exact
-- Use for understanding scale, not precision
-- Run actual COUNT queries for exact numbers
+1. Refresh page
+2. Check browser console for errors
+3. Try different browser
+4. Report issue if persistent
 
-### Graph Too Complex
+### Incorrect Row Counts
 
-**Problem:** Too many nodes to visualize effectively
+**Cause:** Counts cached or database changed.
 
-**Solutions:**
-- Use zoom and pan controls
-- Check minimap for overview
-- Focus on specific cascade paths
-- Export to JSON for programmatic analysis
+**Solution:**
+1. Re-run simulation
+2. Ensure database not modified during simulation
+3. Check for active transactions
 
-### Missing Dependencies
+### Circular Dependency Warning
 
-**Problem:** Some relationships not shown
+**Cause:** Tables reference each other (legitimate or design issue).
 
-**Causes:**
-- Foreign keys not properly defined
-- Constraints created without foreign keys
-- Indirect relationships through views
+**Example:**
+```sql
+-- users references profiles
+CREATE TABLE users (..., profile_id INT, FOREIGN KEY (profile_id) REFERENCES profiles(id));
 
-**Solutions:**
-- Verify foreign key definitions
-- Check PRAGMA foreign_key_list manually
-- Document indirect relationships separately
+-- profiles references users
+CREATE TABLE profiles (..., user_id INT, FOREIGN KEY (user_id) REFERENCES users(id));
+```
 
-## API Reference
+**Solution:**
+- Review schema design
+- Consider breaking circular reference
+- Document intentional circles
+
+### Export Fails
+
+**Cause:** Large dataset or browser memory limit.
+
+**Solution:**
+1. Try different export format
+2. Close other browser tabs
+3. Use CSV instead of PDF for large reports
+4. Export in smaller chunks
+
+## API Endpoint
 
 ### Simulate Cascade Impact
 
-**Endpoint:** `POST /api/tables/:dbId/simulate-cascade`
+```http
+POST /api/tables/:dbId/simulate-cascade
+Content-Type: application/json
 
-**Parameters:**
-- `dbId` (path) - Database UUID
-- `targetTable` (body) - Table name being deleted from
-- `whereClause` (body, optional) - WHERE clause for row deletion
+{
+  "targetTable": "posts",
+  "whereClause": "id = 42"  // Optional, omit for table deletion
+}
+```
 
 **Response:**
 ```json
@@ -388,34 +667,31 @@ users (1 row) [RED]
   "targetTable": "posts",
   "whereClause": "id = 42",
   "totalAffectedRows": 103,
-  "maxDepth": 2,
+  "maxDepth": 1,
   "cascadePaths": [...],
   "affectedTables": [...],
   "warnings": [...],
-  "constraints": [...],
-  "circularDependencies": [...]
+  "circularDependencies": []
 }
 ```
 
-**Error Codes:**
-- `400` - Invalid request (missing targetTable)
-- `404` - Database or table not found
-- `500` - Simulation failed
+See **[[API Reference]]** for complete documentation.
 
-## Related Features
+## Future Enhancements
 
-- **[[Foreign Key Dependencies]]** - View basic dependencies before simulator
-- **[[Table Operations]]** - Table deletion operations
-- **[[Database Management]]** - Database-level operations
-- **[[Bulk Operations]]** - Multi-table operations
+Planned features:
+- **What-If Analysis** - Test different deletion strategies
+- **Undo Simulation** - Preview restoration after deletion
+- **Historical Reports** - Track deletion patterns over time
+- **Batch Simulation** - Analyze multiple deletions at once
 
-## See Also
+## Next Steps
 
-- [[API Reference]] - Complete API documentation
-- [[Architecture]] - Technical architecture details
-- [[Troubleshooting]] - Common issues and solutions
+- **[[Foreign Key Dependencies]]** - Understanding relationships
+- **[[Table Operations]]** - Delete operations
+- **[[Database Management]]** - Schema management
+- **[[API Reference]]** - Simulation API details
 
 ---
 
-**Last Updated:** November 3, 2025  
-**Feature Status:** ✅ Production Ready
+**Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).

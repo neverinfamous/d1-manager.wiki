@@ -14,17 +14,39 @@
 - [[Column Management]]
 - [[Bulk Operations]]
 - [[Cascade Impact Simulator]]
+- [[Schema Designer]]
+- [[Row Level Filtering]]
+- [[Foreign Key Dependencies]]
 
 ## ⚙️ Development
 - [[Architecture]]
 - [[API Reference]]
 - [[Technology Stack]]
+- [[Local Development]]
+- [[Worker Implementation]]
+- [[Frontend Architecture]]
+- [[Development Workflow]]
+- [[Code Style Guide]]
+- [[Testing Guide]]
+
+## 🔧 Advanced Features
+- [[Cross Database Search]]
+- [[Database Comparison]]
+- [[Migration Wizard]]
+- [[Database Optimization]]
 
 ## 🌐 Deployment
 - [[Production Deployment]]
+- [[Docker Deployment]]
 - [[Troubleshooting]]
 
 ## 📖 Reference
+- [[File Structure]]
+- [[Security Best Practices]]
+- [[Environment Variables]]
+- [[Changelog]]
+- [[Roadmap]]
+- [[Contributing Guide]]
 - [GitHub Repo](https://github.com/neverinfamous/d1-manager)
 - [Live Demo](https://d1.adamic.tech/)
 
