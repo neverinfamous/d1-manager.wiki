@@ -31,7 +31,6 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - **[[Cross Database Search]]** - Search across multiple databases
 - **[[Database Comparison]]** - Compare schemas between databases
 - **[[Migration Wizard]]** - Transfer data between databases
-- **[[Database Optimization]]** - ANALYZE and performance tuning
 
 ### Development
 - **[[Architecture]]** - Technical architecture and design patterns
@@ -43,9 +42,9 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 ### Deployment & Operations
 - **[[Production Deployment]]** - Deploy to Cloudflare Workers
 - **[[Docker Deployment]]** - Run D1 Manager in Docker
+- **[[Database Optimization]]** - Indexing, ANALYZE, and performance tuning
 - **[[Security Best Practices]]** - Secure your deployment
 - **[[Troubleshooting]]** - Common issues and solutions
-- **[[Performance Optimization]]** - Tips for optimal performance
 
 ### Reference
 - **[[Technology Stack]]** - Complete list of technologies used
