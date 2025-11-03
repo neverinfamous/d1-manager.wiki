@@ -1,0 +1,1111 @@
+# API Reference
+
+Complete API endpoint documentation for D1 Database Manager.
+
+## Base URL
+
+```
+Production: https://d1.yourdomain.com
+Local Dev:  http://localhost:8787
+```
+
+## Authentication
+
+All API requests require authentication via Cloudflare Access JWT.
+
+**Headers:**
+```http
+Cookie: CF_Authorization=<jwt-token>
+```
+
+Local development bypasses authentication automatically.
+
+## Response Format
+
+### Success Response
+
+```json
+{
+  "result": { ... },
+  "success": true
+}
+```
+
+### Error Response
+
+```json
+{
+  "error": "Error message",
+  "success": false
+}
+```
+
+## Database Endpoints
+
+### List Databases
+
+Get all D1 databases in the account.
+
+```http
+GET /api/databases
+```
+
+**Response:**
+```json
+{
+  "result": [
+    {
+      "uuid": "a1b2c3d4-...",
+      "name": "my-database",
+      "version": "production",
+      "created_at": "2024-11-02T12:00:00.000Z",
+      "file_size": 2457600,
+      "num_tables": 12
+    }
+  ],
+  "success": true
+}
+```
+
+### Get Database Info
+
+Get detailed information about a specific database.
+
+```http
+GET /api/databases/:dbId/info
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Response:**
+```json
+{
+  "result": {
+    "uuid": "a1b2c3d4-...",
+    "name": "my-database",
+    "version": "production",
+    "created_at": "2024-11-02T12:00:00.000Z",
+    "file_size": 2457600,
+    "num_tables": 12
+  },
+  "success": true
+}
+```
+
+### Create Database
+
+Create a new D1 database.
+
+```http
+POST /api/databases
+Content-Type: application/json
+```
+
+**Body:**
+```json
+{
+  "name": "my-database"
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "uuid": "new-uuid-...",
+    "name": "my-database",
+    "version": "production",
+    "created_at": "2024-11-03T10:30:00.000Z"
+  },
+  "success": true
+}
+```
+
+### Rename Database
+
+Rename a database using migration-based approach.
+
+```http
+POST /api/databases/:dbId/rename
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Body:**
+```json
+{
+  "newName": "new-database-name"
+}
+```
+
+**Process:**
+1. Creates new database
+2. Exports data
+3. Imports to new database
+4. Deletes original
+
+**Response:**
+```json
+{
+  "result": {
+    "newDatabaseId": "new-uuid-...",
+    "name": "new-database-name"
+  },
+  "success": true
+}
+```
+
+### Delete Database
+
+Delete a D1 database permanently.
+
+```http
+DELETE /api/databases/:dbId
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Database deleted successfully"
+  },
+  "success": true
+}
+```
+
+### Bulk Export Databases
+
+Export multiple databases as SQL dumps.
+
+```http
+POST /api/databases/export
+Content-Type: application/json
+```
+
+**Body:**
+```json
+{
+  "databases": [
+    {"uuid": "uuid-1", "name": "db1"},
+    {"uuid": "uuid-2", "name": "db2"}
+  ]
+}
+```
+
+**Response:**
+Returns SQL content for each database to be zipped client-side.
+
+```json
+{
+  "result": {
+    "db1.sql": "CREATE TABLE ...",
+    "db2.sql": "CREATE TABLE ..."
+  },
+  "success": true
+}
+```
+
+### Import Database
+
+Import SQL file to create new or update existing database.
+
+```http
+POST /api/databases/import
+Content-Type: multipart/form-data
+```
+
+**Body:**
+- `file` (file) - SQL file to import
+- `createNew` (boolean) - Create new database if true
+- `databaseName` (string) - Name for new database (if createNew)
+- `targetDatabaseId` (string) - Target database UUID (if !createNew)
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Database imported successfully",
+    "databaseId": "uuid-..."
+  },
+  "success": true
+}
+```
+
+### Optimize Databases
+
+Run ANALYZE on databases to update query statistics.
+
+```http
+POST /api/databases/optimize
+Content-Type: application/json
+```
+
+**Body:**
+```json
+{
+  "databaseIds": ["uuid-1", "uuid-2", "uuid-3"]
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "succeeded": ["uuid-1", "uuid-2"],
+    "failed": [
+      {
+        "id": "uuid-3",
+        "error": "Error message"
+      }
+    ]
+  },
+  "success": true
+}
+```
+
+## Table Endpoints
+
+### List Tables
+
+Get all tables in a database.
+
+```http
+GET /api/tables/:dbId/list
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Response:**
+```json
+{
+  "result": [
+    {
+      "name": "users",
+      "type": "table",
+      "ncol": 5,
+      "wr": 0,
+      "strict": 0
+    }
+  ],
+  "success": true
+}
+```
+
+### Get Table Schema
+
+Get column definitions for a table.
+
+```http
+GET /api/tables/:dbId/schema/:tableName
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Table name
+
+**Response:**
+```json
+{
+  "result": [
+    {
+      "cid": 0,
+      "name": "id",
+      "type": "INTEGER",
+      "notnull": 1,
+      "dflt_value": null,
+      "pk": 1
+    },
+    {
+      "cid": 1,
+      "name": "name",
+      "type": "TEXT",
+      "notnull": 1,
+      "dflt_value": null,
+      "pk": 0
+    }
+  ],
+  "success": true
+}
+```
+
+### Get Table Data
+
+Get rows from a table with pagination and filtering.
+
+```http
+GET /api/tables/:dbId/data/:tableName?limit=50&offset=0
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Table name
+- `limit` (query) - Number of rows per page (default: 50)
+- `offset` (query) - Number of rows to skip (default: 0)
+- `filter_<column>` (query) - Filter type for column
+- `filterValue_<column>` (query) - Filter value for column
+
+**Filter Types:**
+- `contains` - TEXT contains value
+- `equals` - Exact match
+- `notEquals` - Not equal to value
+- `gt` - Greater than (numeric)
+- `gte` - Greater than or equal (numeric)
+- `lt` - Less than (numeric)
+- `lte` - Less than or equal (numeric)
+- `isNull` - IS NULL
+- `isNotNull` - IS NOT NULL
+- `startsWith` - TEXT starts with value
+- `endsWith` - TEXT ends with value
+
+**Example:**
+```http
+GET /api/tables/:dbId/data/users?limit=50&offset=0&filter_email=contains&filterValue_email=gmail
+```
+
+**Response:**
+```json
+{
+  "result": [
+    {
+      "id": 1,
+      "name": "Alice",
+      "email": "alice@gmail.com",
+      "created_at": "2024-11-01T00:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "total": 1,
+    "limit": 50,
+    "offset": 0
+  },
+  "success": true
+}
+```
+
+### Get Table Indexes
+
+Get indexes for a table.
+
+```http
+GET /api/tables/:dbId/indexes/:tableName
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Table name
+
+**Response:**
+```json
+{
+  "result": [
+    {
+      "seq": 0,
+      "name": "idx_users_email",
+      "unique": 1,
+      "origin": "c",
+      "partial": 0
+    }
+  ],
+  "success": true
+}
+```
+
+### Get Table Dependencies
+
+Get foreign key dependencies for tables.
+
+```http
+GET /api/tables/:dbId/dependencies?tables=users,posts
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tables` (query) - Comma-separated list of table names
+
+**Response:**
+```json
+{
+  "result": {
+    "users": {
+      "outbound": [],
+      "inbound": [
+        {
+          "table": "posts",
+          "column": "user_id",
+          "onDelete": "CASCADE",
+          "onUpdate": "NO ACTION",
+          "rowCount": 152
+        }
+      ]
+    },
+    "posts": {
+      "outbound": [
+        {
+          "table": "users",
+          "column": "user_id",
+          "onDelete": "CASCADE",
+          "onUpdate": "NO ACTION",
+          "rowCount": 0
+        }
+      ],
+      "inbound": []
+    }
+  },
+  "success": true
+}
+```
+
+### Simulate Cascade Impact
+
+Preview the cascade impact of deleting rows or tables.
+
+```http
+POST /api/tables/:dbId/simulate-cascade
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Body:**
+```json
+{
+  "targetTable": "posts",
+  "whereClause": "id = 42"
+}
+```
+
+- `targetTable` (required) - Table name being deleted from
+- `whereClause` (optional) - WHERE clause for row deletion (omit for table deletion)
+
+**Response:**
+```json
+{
+  "result": {
+    "targetTable": "posts",
+    "whereClause": "id = 42",
+    "totalAffectedRows": 103,
+    "maxDepth": 2,
+    "cascadePaths": [
+      {
+        "id": "path-1",
+        "sourceTable": "posts",
+        "targetTable": "comments",
+        "action": "CASCADE",
+        "depth": 1,
+        "affectedRows": 87,
+        "column": "post_id"
+      },
+      {
+        "id": "path-2",
+        "sourceTable": "posts",
+        "targetTable": "likes",
+        "action": "CASCADE",
+        "depth": 1,
+        "affectedRows": 15,
+        "column": "post_id"
+      }
+    ],
+    "affectedTables": [
+      {
+        "tableName": "posts",
+        "action": "DELETE",
+        "rowsBefore": 1,
+        "rowsAfter": 0,
+        "depth": 0
+      },
+      {
+        "tableName": "comments",
+        "action": "CASCADE",
+        "rowsBefore": 87,
+        "rowsAfter": 0,
+        "depth": 1
+      },
+      {
+        "tableName": "likes",
+        "action": "CASCADE",
+        "rowsBefore": 15,
+        "rowsAfter": 0,
+        "depth": 1
+      }
+    ],
+    "warnings": [
+      {
+        "type": "high_impact",
+        "message": "Deletion will cascade to 102 additional rows across 2 tables",
+        "severity": "high"
+      }
+    ],
+    "constraints": [],
+    "circularDependencies": []
+  },
+  "success": true
+}
+```
+
+**Use Cases:**
+- Row deletion from TableView - provides `whereClause` to simulate specific row(s)
+- Table deletion from DatabaseView - omit `whereClause` to simulate entire table deletion
+- Impact analysis before destructive operations
+
+**See Also:** [[Cascade Impact Simulator]] for the full feature documentation.
+
+### Create Table
+
+Create a new table.
+
+```http
+POST /api/tables/:dbId/create
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Body:**
+```json
+{
+  "tableName": "users",
+  "columns": [
+    {
+      "name": "id",
+      "type": "INTEGER",
+      "primaryKey": true,
+      "notNull": true
+    },
+    {
+      "name": "name",
+      "type": "TEXT",
+      "notNull": true
+    },
+    {
+      "name": "email",
+      "type": "TEXT",
+      "notNull": true,
+      "unique": true
+    }
+  ]
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Table created successfully"
+  },
+  "success": true
+}
+```
+
+### Rename Table
+
+Rename a table.
+
+```http
+PATCH /api/tables/:dbId/:tableName/rename
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Current table name
+
+**Body:**
+```json
+{
+  "newName": "customers"
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Table renamed successfully"
+  },
+  "success": true
+}
+```
+
+### Clone Table
+
+Clone a table (structure + data + indexes).
+
+```http
+POST /api/tables/:dbId/:tableName/clone
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Table name to clone
+
+**Body:**
+```json
+{
+  "newTableName": "users_copy"
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Table cloned successfully",
+    "newTableName": "users_copy"
+  },
+  "success": true
+}
+```
+
+### Export Table
+
+Export table as SQL or CSV.
+
+```http
+GET /api/tables/:dbId/:tableName/export?format=sql
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Table name
+- `format` (query) - Export format: `sql` or `csv`
+
+**Response:**
+Returns file content directly.
+
+**SQL Format:**
+```sql
+CREATE TABLE users (...);
+INSERT INTO users VALUES (...);
+```
+
+**CSV Format:**
+```csv
+id,name,email
+1,Alice,alice@example.com
+```
+
+### Delete Table
+
+Delete a table.
+
+```http
+DELETE /api/tables/:dbId/:tableName
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Table name
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Table deleted successfully"
+  },
+  "success": true
+}
+```
+
+## Column Endpoints
+
+### Add Column
+
+Add a new column to a table.
+
+```http
+POST /api/tables/:dbId/:tableName/columns/add
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Table name
+
+**Body:**
+```json
+{
+  "columnName": "phone",
+  "columnType": "TEXT",
+  "notNull": false,
+  "defaultValue": null
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Column added successfully"
+  },
+  "success": true
+}
+```
+
+### Rename Column
+
+Rename a column.
+
+```http
+PATCH /api/tables/:dbId/:tableName/columns/:columnName/rename
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Table name
+- `columnName` (path) - Current column name
+
+**Body:**
+```json
+{
+  "newName": "full_name"
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Column renamed successfully"
+  },
+  "success": true
+}
+```
+
+### Modify Column
+
+Modify column type or constraints.
+
+```http
+PATCH /api/tables/:dbId/:tableName/columns/:columnName/modify
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Table name
+- `columnName` (path) - Column name
+
+**Body:**
+```json
+{
+  "newType": "REAL",
+  "notNull": true,
+  "defaultValue": "0.0"
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Column modified successfully"
+  },
+  "success": true
+}
+```
+
+### Drop Column
+
+Remove a column from a table.
+
+```http
+DELETE /api/tables/:dbId/:tableName/columns/:columnName
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Table name
+- `columnName` (path) - Column name
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Column dropped successfully"
+  },
+  "success": true
+}
+```
+
+## Query Endpoints
+
+### Execute Query
+
+Execute a SQL query.
+
+```http
+POST /api/query/:dbId/execute
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Body:**
+```json
+{
+  "query": "SELECT * FROM users WHERE id = 1;",
+  "skipValidation": false
+}
+```
+
+**Response:**
+```json
+{
+  "results": [
+    {
+      "id": 1,
+      "name": "Alice",
+      "email": "alice@example.com"
+    }
+  ],
+  "meta": {
+    "duration": 15,
+    "rows_read": 1,
+    "rows_written": 0,
+    "changes": 0
+  },
+  "success": true
+}
+```
+
+### Execute Batch Queries
+
+Execute multiple queries in a batch.
+
+```http
+POST /api/query/:dbId/batch
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Body:**
+```json
+{
+  "queries": [
+    "INSERT INTO users (name, email) VALUES ('Alice', 'alice@example.com');",
+    "INSERT INTO users (name, email) VALUES ('Bob', 'bob@example.com');"
+  ]
+}
+```
+
+**Response:**
+```json
+{
+  "results": [
+    {
+      "success": true,
+      "meta": {
+        "changes": 1,
+        "last_row_id": 1
+      }
+    },
+    {
+      "success": true,
+      "meta": {
+        "changes": 1,
+        "last_row_id": 2
+      }
+    }
+  ],
+  "success": true
+}
+```
+
+### Get Query History
+
+Get query execution history for a database.
+
+```http
+GET /api/query/:dbId/history?limit=100
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `limit` (query) - Number of history entries (default: 100)
+
+**Response:**
+```json
+{
+  "result": [
+    {
+      "id": 1,
+      "database_id": "uuid-...",
+      "query": "SELECT * FROM users;",
+      "executed_at": "2024-11-03T10:30:00.000Z",
+      "duration_ms": 15,
+      "rows_affected": 10,
+      "error": null,
+      "user_email": "user@example.com"
+    }
+  ],
+  "success": true
+}
+```
+
+## Saved Queries Endpoints
+
+### List Saved Queries
+
+Get all saved queries for current user.
+
+```http
+GET /api/saved-queries?dbId=:dbId
+```
+
+**Parameters:**
+- `dbId` (query, optional) - Filter by database UUID
+
+**Response:**
+```json
+{
+  "result": [
+    {
+      "id": 1,
+      "name": "Active Users",
+      "description": "Users active in last 30 days",
+      "database_id": "uuid-...",
+      "query": "SELECT * FROM users WHERE last_login > date('now', '-30 days');",
+      "created_at": "2024-11-01T00:00:00.000Z",
+      "updated_at": "2024-11-01T00:00:00.000Z",
+      "user_email": "user@example.com"
+    }
+  ],
+  "success": true
+}
+```
+
+### Save Query
+
+Save a query for reuse.
+
+```http
+POST /api/saved-queries
+Content-Type: application/json
+```
+
+**Body:**
+```json
+{
+  "name": "Active Users",
+  "description": "Users active in last 30 days",
+  "database_id": "uuid-...",
+  "query": "SELECT * FROM users WHERE last_login > date('now', '-30 days');"
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "id": 1,
+    "message": "Query saved successfully"
+  },
+  "success": true
+}
+```
+
+### Update Saved Query
+
+Update an existing saved query.
+
+```http
+PATCH /api/saved-queries/:queryId
+Content-Type: application/json
+```
+
+**Parameters:**
+- `queryId` (path) - Saved query ID
+
+**Body:**
+```json
+{
+  "name": "Active Users (Updated)",
+  "description": "New description",
+  "query": "SELECT * FROM users WHERE last_login > date('now', '-7 days');"
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Query updated successfully"
+  },
+  "success": true
+}
+```
+
+### Delete Saved Query
+
+Delete a saved query.
+
+```http
+DELETE /api/saved-queries/:queryId
+```
+
+**Parameters:**
+- `queryId` (path) - Saved query ID
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Query deleted successfully"
+  },
+  "success": true
+}
+```
+
+## Error Codes
+
+| Status Code | Description |
+|-------------|-------------|
+| 200 | Success |
+| 400 | Bad Request - Invalid parameters |
+| 401 | Unauthorized - Authentication required |
+| 403 | Forbidden - Insufficient permissions |
+| 404 | Not Found - Resource doesn't exist |
+| 500 | Internal Server Error |
+
+## Rate Limiting
+
+Cloudflare Workers have built-in rate limiting:
+- **Free Plan:** 100,000 requests/day
+- **Paid Plan:** Unlimited requests
+
+No custom rate limiting implemented in D1 Manager.
+
+## CORS
+
+CORS is configured to allow requests from:
+- Same origin (production)
+- `http://localhost:5173` (local development)
+- `http://localhost:8787` (local Worker)
+
+Custom origins can be added in `worker/utils/cors.ts`.
+
+## Next Steps
+
+- **[[Database Management]]** - Using the API for databases
+- **[[Table Operations]]** - Using the API for tables
+- **[[Query Console]]** - Execute queries programmatically
+- **[[Local Development]]** - Test API locally
+
+---
+
+**Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
+
