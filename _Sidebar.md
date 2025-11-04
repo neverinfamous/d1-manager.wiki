@@ -13,6 +13,7 @@
 - [[Query Console]]
 - [[Column Management]]
 - [[Bulk Operations]]
+- [[Foreign Key Navigation]]
 - [[Foreign Key Visualizer]]
 - [[Foreign Key Dependencies]]
 - [[Cascade Impact Simulator]]

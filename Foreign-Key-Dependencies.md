@@ -700,8 +700,49 @@ If your app enforces relationships in code (not database), the dependency viewer
 
 **Workaround:** Document application-level relationships separately.
 
+## Quick Navigation
+
+From the dependencies viewer, you can quickly navigate to any referenced or referencing table by clicking the table name. The navigation maintains a breadcrumb trail and applies relevant filters automatically.
+
+### How It Works
+
+When viewing dependencies before a table deletion:
+
+1. **Click a referenced table name** - Navigate to that table
+2. **Breadcrumb updates** - Shows your navigation path
+3. **Context preserved** - You can return to the delete dialog
+4. **Explore relationships** - Verify data before committing to deletion
+
+### Use Cases
+
+**Verify Dependencies Before Deletion**
+
+Before deleting a table:
+1. View the dependency analysis
+2. Click an inbound dependency table name
+3. See which records reference your table
+4. Decide if it's safe to delete
+
+**Explore Relationship Chains**
+
+Starting from one table:
+1. View its dependencies
+2. Navigate to a referenced table
+3. View that table's dependencies
+4. Continue exploring the relationship graph
+
+**Data Auditing**
+
+When investigating data integrity:
+1. Start at a suspicious table
+2. Click through dependencies to find the root cause
+3. Use breadcrumbs to trace back your investigation path
+
+For comprehensive navigation features, see the **[[Foreign Key Navigation]]** guide.
+
 ## Next Steps
 
+- **[[Foreign Key Navigation]]** - Navigate between tables via FK values
 - **[[Foreign Key Visualizer]]** - Visual constraint management and interactive graph
 - **[[Cascade Impact Simulator]]** - Detailed cascade analysis
 - **[[Table Operations]]** - Delete operations

@@ -804,8 +804,73 @@ DELETE /api/tables/:dbId/:tableName
 GET /api/tables/:dbId/dependencies?tables=table1,table2
 ```
 
+## Foreign Key Navigation
+
+When viewing table data, columns that are foreign keys are automatically detected and displayed as clickable links. Clicking a foreign key value navigates to the referenced table with an automatic filter applied to show only related records.
+
+### Features
+
+**🔗 Clickable FK Values with Visual Indicators**
+
+Foreign key columns display with:
+- Link icon (🔗) indicating the column is a foreign key
+- Blue border and primary color styling
+- Hover tooltips showing the referenced table (e.g., "References customers.id")
+- Click to navigate to the referenced table
+
+**🍞 Breadcrumb Trail Showing Navigation Path**
+
+The breadcrumb navigation appears when you navigate via foreign keys:
+```
+Database > orders > customers > addresses
+```
+
+- Click any table name to jump back to that point
+- Shows last 5 tables (older tables indicated with "...")
+- Current table is highlighted and non-clickable
+
+**🔍 Auto-Filtering on Referenced Column**
+
+When navigating via FK:
+1. Target table opens automatically
+2. Filter applied to the referenced column matching your clicked value
+3. Only relevant related records are shown
+4. Filter bar displays with the auto-applied filter
+
+**⌨️ Keyboard Shortcut: Alt+Left to Go Back**
+
+Press Alt+Left Arrow to navigate back through your table history.
+
+### Navigation Example
+
+**Scenario**: View an order and explore its related customer
+
+1. Browse `orders` table
+2. Click `customer_id = 42` (FK value appears as blue link with icon)
+3. Automatically navigates to `customers` table
+4. Auto-filters to `WHERE id = 42`
+5. Breadcrumb shows: `Database > orders > customers`
+6. Click "orders" in breadcrumb or press Alt+Left to return
+
+### Edge Cases
+
+- **NULL Values**: NULL foreign keys are not clickable and display as gray text
+- **Self-Referential FKs**: Works correctly (e.g., employees.manager_id → employees.id)
+- **Composite FKs**: Each column clickable individually
+- **No FK Constraints**: If table has no foreign keys defined, all values display normally
+
+### Tips
+
+1. **Use breadcrumbs** to quickly jump to any previous table instead of clicking back multiple times
+2. **Combine with filters**: FK navigation adds an initial filter, but you can add more filters to narrow results
+3. **Clear FK filter**: After navigating, click "Clear All" in the filter bar to see the entire target table
+4. **Watch the indicator**: Table subtitle shows "• Navigated from FK" when in FK navigation mode
+
+For comprehensive details, see the **[[Foreign Key Navigation]]** guide.
+
 ## Next Steps
 
+- **[[Foreign Key Navigation]]** - Complete guide to FK navigation
 - **[[Column Management]]** - Manage table columns
 - **[[Row Level Filtering]]** - Filter table data
 - **[[Foreign Key Dependencies]]** - Understand relationships
