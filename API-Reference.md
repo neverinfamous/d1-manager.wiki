@@ -1461,6 +1461,7 @@ Custom origins can be added in `worker/utils/cors.ts`.
 - **[[Database Management]]** - Using the API for databases
 - **[[Table Operations]]** - Using the API for tables
 - **[[Query Console]]** - Execute queries programmatically
+- **[[FTS5 API Reference]]** - Full-text search API endpoints
 - **[[Local Development]]** - Test API locally
 
 ---
