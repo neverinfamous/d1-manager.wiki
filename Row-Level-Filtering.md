@@ -157,6 +157,96 @@ Operator: is null
 Result: All users where avatar_url IS NULL
 ```
 
+### BETWEEN Operator
+
+Range queries for numeric and date columns:
+
+|| Operator | Description | Input Fields | Example | SQL Generated |
+||----------|-------------|--------------|---------|---------------|
+|| **between** | Value within range (inclusive) | Min and Max | `10` to `50` | `WHERE age BETWEEN 10 AND 50` |
+|| **not between** | Value outside range | Min and Max | `0` to `18` | `WHERE age NOT BETWEEN 0 AND 18` |
+
+**Examples:**
+
+Find adults:
+```
+Column: age
+Operator: between
+Min: 18
+Max: 65
+Result: WHERE age BETWEEN 18 AND 65
+```
+
+Find products in price range:
+```
+Column: price
+Operator: between
+Min: 10.00
+Max: 100.00
+Result: WHERE price BETWEEN 10.00 AND 100.00
+```
+
+Find dates in current month:
+```
+Column: created_at
+Operator: between
+Min: 2024-11-01
+Max: 2024-11-30
+Result: WHERE created_at BETWEEN '2024-11-01' AND '2024-11-30'
+```
+
+**Benefits:**
+- More efficient than two separate filters (`>= AND <=`)
+- Clearer intent for range queries
+- Works with numeric, date, and text columns
+
+### IN Operator
+
+Filter by multiple specific values:
+
+|| Operator | Description | Input Format | Example | SQL Generated |
+||----------|-------------|--------------|---------|---------------|
+|| **in** | Value matches any in list | Comma-separated | `active, pending, review` | `WHERE status IN ('active', 'pending', 'review')` |
+|| **not in** | Value doesn't match any in list | Comma-separated | `deleted, archived` | `WHERE status NOT IN ('deleted', 'archived')` |
+
+**Examples:**
+
+Find multiple user IDs:
+```
+Column: id
+Operator: in
+Values: 1, 5, 10, 25, 100
+Result: WHERE id IN (1, 5, 10, 25, 100)
+```
+
+Find specific statuses:
+```
+Column: status
+Operator: in
+Values: active, pending, review
+Result: WHERE status IN ('active', 'pending', 'review')
+```
+
+Exclude test users:
+```
+Column: email
+Operator: not in
+Values: test@example.com, admin@example.com
+Result: WHERE email NOT IN ('test@example.com', 'admin@example.com')
+```
+
+**Input Format:**
+- Comma-separated values: `value1, value2, value3`
+- Automatic trimming of whitespace
+- Numeric detection for numeric columns
+- Limit: 100 values maximum (for performance)
+- Counter shows: `5/100` values entered
+
+**Benefits:**
+- Cleaner than multiple OR conditions
+- Efficient for filtering by specific sets
+- Works with any column type
+
 ## Using Multiple Filters
 
 Filters combine with **AND** logic:
@@ -401,23 +491,108 @@ Users cannot inject raw SQL through filter interface.
 
 For raw SQL, use **[[Query Console]]** with skip validation.
 
-## Limitations
+## OR Logic Support
 
-### OR Logic Not Supported
+Filters can be combined with **AND** or **OR** operators:
 
-Filters combine with AND only:
+### AND Logic (Default)
+
+All conditions must be true:
 
 ```
-email: contains "gmail"
-AND
-name: contains "alice"
+email: contains "gmail"  [AND]
+name: contains "alice"   [AND]
+age: > 18
+
+SQL: WHERE email LIKE '%gmail%' AND name LIKE '%alice%' AND age > 18
 ```
 
-**Workaround:** Use Query Console for OR:
-```sql
-SELECT * FROM users 
-WHERE email LIKE '%gmail%' 
-   OR email LIKE '%yahoo%';
+### OR Logic
+
+Any condition can be true:
+
+```
+email: contains "gmail"  [OR]
+email: contains "yahoo"  [AND]
+age: > 18
+
+SQL: WHERE (email LIKE '%gmail%' OR email LIKE '%yahoo%') AND age > 18
+```
+
+### Using the Logic Toggle
+
+1. Apply a filter to any column
+2. Click **AND** or **OR** toggle buttons above the column name
+3. The operator applies between this filter and the next one
+4. Filters with OR are grouped in parentheses in SQL
+5. Default is AND when no operator is selected
+
+**Example Grouping:**
+```
+status: equals "active"    [OR]
+status: equals "pending"   [AND]
+priority: > 5
+
+Generates: WHERE (status = 'active' OR status = 'pending') AND priority > 5
+```
+
+## Filter Presets
+
+Quick-apply common filter patterns with built-in and custom presets.
+
+### Built-In Presets
+
+**Empty Values:**
+- Shows rows with NULL values in any column
+- Uses OR logic across first 5 columns
+- Useful for finding incomplete records
+
+**Non-Empty Values:**
+- Shows rows with all columns filled
+- Uses AND logic to require all values
+- Useful for finding complete records
+
+**Date-Based Presets:**
+- **Last 7 Days** - Rows from past week
+- **Last 30 Days** - Rows from past month
+- **This Month** - Rows from current month start
+- **This Year** - Rows from current year start
+- Automatically detects DATE/TIME columns
+
+**Numeric Range Presets:**
+- **Range 0-100** - Values between 0 and 100
+- **Positive Values** - Values greater than 0
+- Automatically detects numeric columns
+
+### Custom Presets
+
+**Saving a Preset:**
+1. Apply your desired filters
+2. Click **"Save Preset"** button
+3. Enter preset name (e.g., "Active Gmail Users")
+4. Enter description (optional)
+5. Click **Save**
+
+**Applying a Preset:**
+1. Click **"Apply preset..."** dropdown
+2. Select from built-in or custom presets
+3. Filters instantly applied to table
+
+**Managing Custom Presets:**
+- Stored in browser localStorage
+- Per-user, per-browser
+- Delete icon next to each custom preset
+- Survives page reloads
+- Not shared across browsers/devices
+
+**Example Custom Preset:**
+```
+Name: High Priority Active Tasks
+Description: Tasks that need immediate attention
+Filters:
+  - status: equals "active"
+  - priority: >= 8
+  - due_date: <= today
 ```
 
 ### Complex Expressions
@@ -430,19 +605,21 @@ Cannot filter by:
 
 **Workaround:** Use Query Console for complex queries.
 
-### Single Value Per Filter
+### ~~Single Value Per Filter~~ ✅ Now Supported
 
-Cannot filter by multiple values in one filter:
+Use the **IN** operator for multiple values:
 
 ```
-❌ email: equals "alice@example.com, bob@example.com"
+✅ email: in "alice@example.com, bob@example.com, charlie@example.com"
 ```
 
-**Workaround:** Use Query Console with IN:
+Generates:
 ```sql
 SELECT * FROM users 
-WHERE email IN ('alice@example.com', 'bob@example.com');
+WHERE email IN ('alice@example.com', 'bob@example.com', 'charlie@example.com');
 ```
+
+**Limit:** 100 values maximum per IN filter
 
 ### Case Sensitivity
 
