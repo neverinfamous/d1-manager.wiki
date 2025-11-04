@@ -333,6 +333,8 @@ FTS5 indexes can be large (often 30-50% of original data size).
 3. **Selective Columns**: Only index searchable fields
 4. **Optimize Regularly**: Run `INSERT INTO fts_table(fts_table) VALUES('optimize');`
 
+> **Note on Statistics:** The D1 Manager displays estimated index sizes for FTS5 tables. Due to Cloudflare D1's REST API limitations (specifically, `PRAGMA page_size` is not reliably exposed), the index size and average row size are calculated using a conservative estimate of ~500 bytes per row. While not exact, these estimates are useful for capacity planning and monitoring index growth trends.
+
 ### Query Performance
 
 **Fast Queries:**
