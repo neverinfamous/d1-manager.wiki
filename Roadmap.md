@@ -15,8 +15,10 @@ See **README.md** in the main repository for the complete list of implemented fe
 - ✅ **Cascade Impact Simulator** (v1.0.0)
 - ✅ **Undo/Rollback System** (v1.0.0)
 - ✅ **Foreign Key Visualizer/Editor** (v1.0.0)
+- ✅ **ER Relationship Diagram** (v1.0.0)
 - ✅ **FTS5 Full-Text Search** (v1.0.0)
 - ✅ **Constraint Validator** (v1.0.0)
+- ✅ **Index Analyzer** (v1.0.0)
 - ✅ Cross-database search
 - ✅ Database comparison
 - ✅ Migration wizard
@@ -28,49 +30,35 @@ See **README.md** in the main repository for the complete list of implemented fe
 
 From **README.md** in the main repository:
 
-### 1. Index Analyzer ⭐⭐⭐½
-
-**Benefit:** Medium-High  
-**Difficulty:** 🟡 Medium
-
-Suggest missing or suboptimal indexes based on schema and query patterns.
-
-### 2. Relationship Diagram ⭐⭐⭐½
-
-**Benefit:** Medium-High  
-**Difficulty:** 🟡 Medium
-
-Auto-generate an ER-style diagram showing all table relationships.
-
-### 3. Advanced Row Filters ⭐⭐⭐
+### 1. Advanced Row Filters ⭐⭐⭐
 
 **Benefit:** Medium  
 **Difficulty:** 🟡 Medium
 
 Add OR logic, BETWEEN, IN, and preset filters in the data browser.
 
-### 4. Quick Navigation Links ⭐⭐½
+### 2. Quick Navigation Links ⭐⭐½
 
 **Benefit:** Medium  
 **Difficulty:** 🟢 Low
 
 Add direct navigation between dependent tables with breadcrumbs.
 
-### 5. Circular Dependency Detector ⭐⭐½
+### 3. Circular Dependency Detector ⭐⭐½
 
 **Benefit:** Medium  
 **Difficulty:** 🟡 Medium
 
 Detect and warn users about circular foreign key chains.
 
-### 6. Dependency Export ⭐⭐
+### 4. Dependency Export ⭐⭐
 
 **Benefit:** Low-Medium  
 **Difficulty:** 🟢 Low
 
 Export schema relationships as JSON or documentation files.
 
-### 7. Force Delete Mode ⭐
+### 5. Force Delete Mode ⭐
 
 **Benefit:** Low  
 **Difficulty:** 🟢 Low

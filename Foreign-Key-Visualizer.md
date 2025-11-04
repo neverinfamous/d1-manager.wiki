@@ -2,6 +2,8 @@
 
 Interactive graph-based foreign key relationship management with visual editing capabilities.
 
+> **Note:** For read-only schema visualization and documentation, see **[[ER Diagram]]**. This page covers the interactive editor for adding, modifying, and deleting foreign key constraints.
+
 ## Overview
 
 The Foreign Key Visualizer/Editor provides a comprehensive visual interface for managing foreign key constraints in your D1 databases. Using an interactive graph powered by ReactFlow, you can see all table relationships at a glance, add new constraints, modify existing ones, and delete relationships - all through an intuitive visual interface.
@@ -22,14 +24,16 @@ The Foreign Key Visualizer/Editor provides a comprehensive visual interface for 
 
 ### In DatabaseView
 
-The Foreign Key Visualizer is accessible as a dedicated tab in the database view:
+The Foreign Key Visualizer is accessible within the Relationships tab:
 
 1. Navigate to a database
 2. Click the **"Relationships"** tab (alongside "Tables" and "Query Builder")
-3. The graph loads automatically showing all foreign key relationships
+3. Ensure **"Foreign Key Editor"** is selected in the view toggle (default)
+4. The graph loads automatically showing all foreign key relationships
 
-**Tab Icon:** Network/Graph icon
-**Location:** Database-level navigation tabs
+**Tab Icon:** Network/Graph icon  
+**Location:** Database-level navigation tabs  
+**View Toggle:** "Foreign Key Editor" (editable) vs "ER Diagram" (read-only)
 
 ## Graph Visualization
 

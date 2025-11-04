@@ -2,7 +2,7 @@
 
 ## Wiki Files Created
 
-This wiki contains **33 comprehensive documentation files** covering all aspects of D1 Database Manager.
+This wiki contains **35 comprehensive documentation files** covering all aspects of D1 Database Manager.
 
 ### Core Documentation Files
 
@@ -104,27 +104,39 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
     - One-click index creation
     - Existing index display
 
+19. **Foreign-Key-Visualizer.md** - Interactive FK constraint editor
+    - Interactive graph-based relationship management
+    - Add, modify, and delete foreign key constraints
+    - Type validation and orphan detection
+    - Dual layout system (hierarchical/force-directed)
+
+20. **ER-Diagram.md** - Visual entity-relationship diagram
+    - Read-only schema visualization
+    - Primary key and foreign key indicators
+    - Interactive navigation to tables
+    - Multi-format export (PNG, SVG, JSON)
+
 ### Advanced Features Section (4 pages)
 
-19. **Cross-Database-Search.md** - Multi-database search
+21. **Cross-Database-Search.md** - Multi-database search
     - Search across all databases
     - Configurable search scope
     - Unified results display
     - Performance considerations
 
-20. **Database-Comparison.md** - Schema comparison tool
+22. **Database-Comparison.md** - Schema comparison tool
     - Side-by-side schema diff
     - Table and column comparison
     - Visual indicators
     - Migration planning
 
-21. **Migration-Wizard.md** - Database migration tool
+23. **Migration-Wizard.md** - Database migration tool
     - Guided workflow
     - Schema and data transfer
     - Conflict resolution
     - Progress tracking
 
-22. **Database-Optimization.md** - Performance optimization
+24. **Database-Optimization.md** - Performance optimization
     - Indexing strategies
     - ANALYZE command
     - Schema design best practices
@@ -132,59 +144,59 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
 
 ### Development Section (9 pages)
 
-23. **Architecture.md** - Technical architecture
+25. **Architecture.md** - Technical architecture
     - System overview and design patterns
     - Frontend and backend architecture
     - Data flow examples
     - Performance and security considerations
 
-24. **API-Reference.md** - Complete REST API documentation
+26. **API-Reference.md** - Complete REST API documentation
     - All database endpoints
     - All table endpoints
     - Column and query endpoints
     - Request/response formats with examples
 
-25. **Technology-Stack.md** - Technologies and tools
+27. **Technology-Stack.md** - Technologies and tools
     - Frontend technologies (React, TypeScript, Vite)
     - Backend technologies (Workers, D1, Access)
     - Libraries and dependencies
     - Development tools and alternatives considered
 
-26. **Local-Development.md** - Local development setup
+28. **Local-Development.md** - Local development setup
     - No Cloudflare account required
     - Mock D1 data
     - Hot module replacement
     - Full UI testing
 
-27. **Worker-Implementation.md** - Cloudflare Worker backend
+29. **Worker-Implementation.md** - Cloudflare Worker backend
     - Worker entry point
     - Authentication flow
     - CORS handling
     - D1 database access
     - Route handlers
 
-28. **Frontend-Architecture.md** - React frontend structure
+30. **Frontend-Architecture.md** - React frontend structure
     - Component hierarchy
     - State management
     - Client-side routing
     - API client
     - Theme system
 
-29. **Development-Workflow.md** - Git workflow and practices
+31. **Development-Workflow.md** - Git workflow and practices
     - Branch strategy
     - Commit conventions
     - Pull request process
     - Code review
     - Common scenarios
 
-30. **Code-Style-Guide.md** - Coding standards
+32. **Code-Style-Guide.md** - Coding standards
     - TypeScript standards
     - React conventions
     - Naming conventions
     - Code organization
     - Best practices
 
-31. **Testing-Guide.md** - Testing procedures
+33. **Testing-Guide.md** - Testing procedures
     - Manual testing checklist
     - Cross-browser testing
     - Responsive testing
@@ -193,19 +205,19 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
 
 ### Deployment Section (3 pages)
 
-32. **Production-Deployment.md** - Deploy to Cloudflare Workers
+34. **Production-Deployment.md** - Deploy to Cloudflare Workers
     - Step-by-step deployment guide
     - Environment management
     - Custom domain setup
     - Monitoring and troubleshooting
 
-33. **Docker-Deployment.md** - Docker deployment guide
+35. **Docker-Deployment.md** - Docker deployment guide
     - Docker image usage
     - Environment configuration
     - Volume management
     - Production considerations
 
-34. **Troubleshooting.md** - Common problems and solutions
+36. **Troubleshooting.md** - Common problems and solutions
     - Installation issues
     - Authentication issues
     - Database and table issues
@@ -214,38 +226,38 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
 
 ### Reference Section (6 pages)
 
-35. **File-Structure.md** - Project organization
+37. **File-Structure.md** - Project organization
     - Directory layout
     - File naming conventions
     - Key files explained
     - Navigation guide
 
-36. **Security-Best-Practices.md** - Security guidelines
+38. **Security-Best-Practices.md** - Security guidelines
     - Authentication security
     - API security
     - Input validation
     - Data protection
     - Deployment security
 
-37. **Environment-Variables.md** - Configuration reference
+39. **Environment-Variables.md** - Configuration reference
     - Frontend variables
     - Worker secrets
     - Development vs. production
     - Variable precedence
 
-38. **Changelog.md** - Version history
+40. **Changelog.md** - Version history
     - Release notes
     - Feature additions
     - Bug fixes
     - Breaking changes
 
-39. **Roadmap.md** - Future plans
+41. **Roadmap.md** - Future plans
     - Completed features
     - Planned features
     - Feature priorities
     - Contribution opportunities
 
-40. **Contributing-Guide.md** - Contribution guidelines
+42. **Contributing-Guide.md** - Contribution guidelines
     - How to contribute
     - Development setup
     - Pull request process
