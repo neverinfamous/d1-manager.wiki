@@ -1070,6 +1070,193 @@ DELETE /api/saved-queries/:queryId
 }
 ```
 
+## Undo Endpoints
+
+### Get Undo History
+
+Get undo/rollback history for a database.
+
+```http
+GET /api/undo/:dbId/history
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Response:**
+```json
+{
+  "success": true,
+  "history": [
+    {
+      "id": 1,
+      "database_id": "uuid-...",
+      "operation_type": "DROP_TABLE",
+      "target_table": "users",
+      "target_column": null,
+      "description": "Dropped table 'users' with 152 rows",
+      "snapshot_data": "{...}",
+      "executed_at": "2025-11-04T14:30:00.000Z",
+      "user_email": "user@example.com"
+    },
+    {
+      "id": 2,
+      "database_id": "uuid-...",
+      "operation_type": "DROP_COLUMN",
+      "target_table": "posts",
+      "target_column": "author",
+      "description": "Dropped column 'author' from table 'posts'",
+      "snapshot_data": "{...}",
+      "executed_at": "2025-11-04T13:15:00.000Z",
+      "user_email": "user@example.com"
+    },
+    {
+      "id": 3,
+      "database_id": "uuid-...",
+      "operation_type": "DELETE_ROW",
+      "target_table": "comments",
+      "target_column": null,
+      "description": "Deleted 5 rows from 'comments'",
+      "snapshot_data": "{...}",
+      "executed_at": "2025-11-04T12:00:00.000Z",
+      "user_email": "user@example.com"
+    }
+  ]
+}
+```
+
+**Operation Types:**
+- `DROP_TABLE` - Table deletion with full snapshot
+- `DROP_COLUMN` - Column deletion with data snapshot
+- `DELETE_ROW` - Row deletion with data snapshot
+
+**Limit:** Returns last 10 operations per database.
+
+### Restore Undo Operation
+
+Restore a specific undo operation.
+
+```http
+POST /api/undo/:dbId/restore/:undoId
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `undoId` (path) - Undo history entry ID
+
+**Response (Success):**
+```json
+{
+  "success": true,
+  "message": "Operation restored successfully",
+  "details": {
+    "operation_type": "DROP_TABLE",
+    "target_table": "users",
+    "rows_restored": 152
+  }
+}
+```
+
+**Response (Conflict):**
+```json
+{
+  "success": false,
+  "error": "Restore operation failed",
+  "message": "Table 'users' already exists. Cannot restore."
+}
+```
+
+**Response (Not Found):**
+```json
+{
+  "success": false,
+  "error": "Undo entry not found",
+  "message": "The requested undo operation does not exist."
+}
+```
+
+**Restoration Behavior:**
+
+**DROP_TABLE:**
+- Recreates table with original schema
+- Restores all indexes
+- Restores all data rows
+- Fails if table name already exists
+
+**DROP_COLUMN:**
+- Adds column back to table
+- Restores column data for all rows
+- Fails if column name already exists
+
+**DELETE_ROW:**
+- Re-inserts deleted rows
+- Uses original WHERE clause for reference
+- May fail if primary key conflicts exist
+
+### Clear Undo History
+
+Clear all undo history for a database.
+
+```http
+DELETE /api/undo/:dbId/clear
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Response:**
+```json
+{
+  "success": true,
+  "cleared": 10
+}
+```
+
+**Notes:**
+- Permanently deletes all undo snapshots for the database
+- Cannot be undone
+- Frees up space in metadata database
+
+### Delete Rows with Undo
+
+Delete rows from a table with automatic snapshot capture.
+
+```http
+POST /api/tables/:dbId/:tableName/rows/delete
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `tableName` (path) - Table name
+
+**Body:**
+```json
+{
+  "whereClause": "id = 42"
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Rows deleted successfully",
+    "changes": 1,
+    "undoId": 123
+  },
+  "success": true
+}
+```
+
+**Process:**
+1. Captures snapshot of rows matching WHERE clause
+2. Saves snapshot to undo history
+3. Executes DELETE operation
+4. Returns undo ID for reference
+
+**See Also:** [[Undo Rollback]] for complete documentation.
+
 ## Error Codes
 
 | Status Code | Description |

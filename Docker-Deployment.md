@@ -6,7 +6,10 @@ Run D1 Database Manager in Docker containers.
 
 D1 Manager can be deployed using Docker for local development, testing, or self-hosted environments. The Docker setup provides an isolated, reproducible environment.
 
-**Important Note:** Docker deployment is primarily for the frontend interface. The Cloudflare Worker backend still requires deployment to Cloudflare's edge network for production use with real D1 databases.
+**Important Notes:** 
+- Docker deployment is primarily for the frontend interface
+- The Cloudflare Worker backend still requires deployment to Cloudflare's edge network for production use with real D1 databases
+- You must set up the **d1-manager-metadata** database in Cloudflare D1 (see below)
 
 ## Use Cases
 
@@ -26,12 +29,49 @@ D1 Manager can be deployed using Docker for local development, testing, or self-
 
 - **Docker** installed ([download](https://www.docker.com/))
 - **Docker Compose** (included with Docker Desktop)
+- **Cloudflare Account** with D1 access
+- **Wrangler CLI** for metadata database setup
 
 **Verify Installation:**
 ```bash
 docker --version    # Should show Docker version
 docker-compose --version  # Should show compose version
+wrangler --version  # Should show wrangler version
 ```
+
+### Metadata Database Setup
+
+Before running the Docker container, you must create and initialize the metadata database in Cloudflare D1:
+
+```bash
+# 1. Login to Cloudflare
+wrangler login
+
+# 2. Create the metadata database
+wrangler d1 create d1-manager-metadata
+
+# 3. Clone the repository to get schema.sql
+git clone https://github.com/neverinfamous/d1-manager.git
+cd d1-manager
+
+# 4. Initialize the schema
+wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
+```
+
+**Note for existing users upgrading:** If you're upgrading from an earlier version, run the schema command again to add new tables (like `undo_history` for the rollback feature). Existing tables won't be affected:
+
+```bash
+# Safe to run on existing metadata database
+wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
+```
+
+**Verify:**
+```bash
+wrangler d1 execute d1-manager-metadata --remote \
+  --command="SELECT name FROM sqlite_master WHERE type='table';"
+```
+
+You should see: `query_history`, `saved_queries`, and `undo_history`
 
 ### Pull Image from Docker Hub
 

@@ -14,6 +14,7 @@
 - [[Column Management]]
 - [[Bulk Operations]]
 - [[Cascade Impact Simulator]]
+- [[Undo Rollback]]
 - [[Schema Designer]]
 - [[Row Level Filtering]]
 - [[Foreign Key Dependencies]]

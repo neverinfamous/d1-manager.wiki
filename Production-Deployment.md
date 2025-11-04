@@ -112,10 +112,19 @@ database_id = "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
 wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
 ```
 
+**Note for existing users upgrading:** If you're upgrading from an earlier version, run this command again to add new tables (like `undo_history` for the rollback feature). Existing tables won't be affected:
+
+```bash
+# Safe to run on existing metadata database
+wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
+```
+
 **Verify:**
 ```bash
 wrangler d1 execute d1-manager-metadata --remote --command="SELECT name FROM sqlite_master WHERE type='table';"
 ```
+
+You should see tables including: `query_history`, `saved_queries`, and `undo_history`.
 
 ### Step 5: Set Up Cloudflare Access
 

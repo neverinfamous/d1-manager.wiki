@@ -36,6 +36,7 @@ Version history and updates for D1 Database Manager.
 - Row-level filtering (type-aware)
 - Foreign key dependency analysis
 - **Cascade Impact Simulator** with interactive graph
+- **Undo/Rollback System** with 10-operation history per database
 - Cross-database search
 - Database comparison
 - Migration wizard

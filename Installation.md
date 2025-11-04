@@ -146,6 +146,13 @@ wrangler d1 create d1-manager-metadata
 wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
 ```
 
+**Note for existing users upgrading:** If you're upgrading from an earlier version, run the schema command again to add new tables (like `undo_history` for the rollback feature). Existing tables won't be affected:
+
+```bash
+# Safe to run on existing metadata database
+wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
+```
+
 5. **Set up Cloudflare Access** - See [[Authentication Setup]]
 
 6. **Configure secrets** - See [[Production Deployment]]

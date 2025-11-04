@@ -416,7 +416,7 @@ Content-Type: application/json
 
 ## Deleting Tables
 
-Delete tables with foreign key dependency analysis and cascade impact simulation.
+Delete tables with foreign key dependency analysis, cascade impact simulation, and **automatic undo snapshots**.
 
 ### Delete Single Table
 
@@ -427,6 +427,14 @@ Delete tables with foreign key dependency analysis and cascade impact simulation
 4. Read warnings about cascade impacts
 5. Check confirmation checkbox (if dependencies exist)
 6. Click **"Delete Table"**
+
+**Undo/Rollback Support:**
+- ✅ **Automatic snapshot** - Table schema, indexes, and data are captured before deletion
+- ✅ **Restore capability** - Click "Undo History" button in header to restore
+- ✅ **10-operation history** - Last 10 deletions per database are kept
+- ✅ **Full restoration** - Table, indexes, and all rows are restored
+
+See [[Undo Rollback]] for complete documentation.
 
 ### Cascade Impact Simulator
 

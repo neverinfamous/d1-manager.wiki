@@ -1,6 +1,6 @@
 # D1 Database Manager Wiki
 
-* Last Updated November 3, 2025 *
+*Last Updated November 4, 2025*
 
 Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-featured web application for managing Cloudflare D1 databases with enterprise-grade authentication.
 
@@ -24,6 +24,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - **[[Query Console]]** - Execute SQL queries with advanced features
 - **[[Schema Designer]]** - Visual table creation tool
 - **[[Column Management]]** - Add, modify, rename, and delete columns
+- **[[Undo Rollback]]** - Restore dropped tables, columns, or deleted rows
 
 ### Advanced Features
 - **[[Bulk Operations]]** - Multi-select operations for databases and tables
@@ -82,6 +83,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - ✅ Row-level filtering with type-aware operators
 - ✅ Foreign key relationship analysis
 - ✅ **Cascade Impact Simulator** with interactive graph visualization
+- ✅ **Undo/Rollback System** with 10-operation history per database
 - ✅ SQL query console with syntax highlighting
 - ✅ Visual schema designer
 - ✅ Column management (add, modify, delete)
