@@ -14,6 +14,9 @@ See **README.md** in the main repository for the complete list of implemented fe
 - ✅ Foreign key dependency analysis
 - ✅ **Cascade Impact Simulator** (v1.0.0)
 - ✅ **Undo/Rollback System** (v1.0.0)
+- ✅ **Foreign Key Visualizer/Editor** (v1.0.0)
+- ✅ **FTS5 Full-Text Search** (v1.0.0)
+- ✅ **Constraint Validator** (v1.0.0)
 - ✅ Cross-database search
 - ✅ Database comparison
 - ✅ Migration wizard
@@ -25,70 +28,49 @@ See **README.md** in the main repository for the complete list of implemented fe
 
 From **README.md** in the main repository:
 
-### 1. Foreign Key Visualizer / Editor ⭐⭐⭐⭐½
-
-**Benefit:** High  
-**Difficulty:** 🔴 High
-
-Interactive graph to view and edit table relationships in real time.
-
-### 2. FTS5 Virtual Table Management ⭐⭐⭐⭐
-
-**Benefit:** High  
-**Difficulty:** 🔴 High
-
-Create and manage full-text search indexes (FTS5) with tokenizers, ranking (bm25), highlighting, and query performance metrics.
-
-### 3. Constraint Validator ⭐⭐⭐⭐
-
-**Benefit:** High  
-**Difficulty:** 🟡 Medium
-
-Detect orphaned records and broken foreign key references before destructive operations.
-
-### 4. Index Analyzer ⭐⭐⭐½
+### 1. Index Analyzer ⭐⭐⭐½
 
 **Benefit:** Medium-High  
 **Difficulty:** 🟡 Medium
 
 Suggest missing or suboptimal indexes based on schema and query patterns.
 
-### 5. Relationship Diagram ⭐⭐⭐½
+### 2. Relationship Diagram ⭐⭐⭐½
 
 **Benefit:** Medium-High  
 **Difficulty:** 🟡 Medium
 
 Auto-generate an ER-style diagram showing all table relationships.
 
-### 6. Advanced Row Filters ⭐⭐⭐
+### 3. Advanced Row Filters ⭐⭐⭐
 
 **Benefit:** Medium  
 **Difficulty:** 🟡 Medium
 
 Add OR logic, BETWEEN, IN, and preset filters in the data browser.
 
-### 7. Quick Navigation Links ⭐⭐½
+### 4. Quick Navigation Links ⭐⭐½
 
 **Benefit:** Medium  
 **Difficulty:** 🟢 Low
 
 Add direct navigation between dependent tables with breadcrumbs.
 
-### 8. Circular Dependency Detector ⭐⭐½
+### 5. Circular Dependency Detector ⭐⭐½
 
 **Benefit:** Medium  
 **Difficulty:** 🟡 Medium
 
 Detect and warn users about circular foreign key chains.
 
-### 9. Dependency Export ⭐⭐
+### 6. Dependency Export ⭐⭐
 
 **Benefit:** Low-Medium  
 **Difficulty:** 🟢 Low
 
 Export schema relationships as JSON or documentation files.
 
-### 10. Force Delete Mode ⭐
+### 7. Force Delete Mode ⭐
 
 **Benefit:** Low  
 **Difficulty:** 🟢 Low

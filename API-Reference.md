@@ -716,6 +716,154 @@ DELETE /api/tables/:dbId/:tableName
 }
 ```
 
+## Constraint Validation Endpoints
+
+### Validate Full Database
+
+Run constraint validation on all tables in the database.
+
+```http
+POST /api/constraints/:dbId/validate
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Response:**
+```json
+{
+  "result": {
+    "database": "my-database",
+    "timestamp": "2025-11-04T19:30:00.000Z",
+    "totalViolations": 3,
+    "violationsByType": {
+      "foreign_key": 2,
+      "not_null": 1,
+      "unique": 0
+    },
+    "violations": [
+      {
+        "id": "fk-posts-user_id-0",
+        "type": "foreign_key",
+        "severity": "warning",
+        "table": "posts",
+        "column": "user_id",
+        "affectedRows": 5,
+        "details": "5 orphaned records reference non-existent users",
+        "fixable": true,
+        "fixStrategies": ["delete", "set_null"],
+        "metadata": {
+          "parentTable": "users",
+          "parentColumn": "id",
+          "fkId": 0
+        }
+      },
+      {
+        "id": "nn-users-email",
+        "type": "not_null",
+        "severity": "critical",
+        "table": "users",
+        "column": "email",
+        "affectedRows": 1,
+        "details": "1 row has NULL value in NOT NULL column \"email\"",
+        "fixable": false,
+        "fixStrategies": ["manual"]
+      }
+    ],
+    "isHealthy": false
+  },
+  "success": true
+}
+```
+
+**Constraint Types Validated:**
+- **Foreign Key** - Orphaned records with broken references
+- **NOT NULL** - NULL values in NOT NULL columns
+- **UNIQUE** - Duplicate values in unique columns
+
+**Severity Levels:**
+- `critical` - Major violation (>50 rows or NOT NULL)
+- `warning` - Moderate violation (10-50 rows)
+- `info` - Minor violation (<10 rows)
+
+### Validate Table
+
+Run constraint validation on a specific table.
+
+```http
+POST /api/constraints/:dbId/validate-table
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Body:**
+```json
+{
+  "tableName": "posts"
+}
+```
+
+**Response:** Same format as full validation, but limited to specified table.
+
+### Apply Fixes
+
+Apply fixes to detected constraint violations.
+
+```http
+POST /api/constraints/:dbId/fix
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Body:**
+```json
+{
+  "violations": ["fk-posts-user_id-0", "fk-comments-post_id-0"],
+  "fixStrategy": "delete"
+}
+```
+
+**Required Fields:**
+- `violations` - Array of violation IDs to fix
+- `fixStrategy` - Fix method: `delete` or `set_null`
+
+**Fix Strategies:**
+
+**`delete`** - Delete orphaned records
+```sql
+DELETE FROM table WHERE fk_column NOT IN (SELECT pk FROM parent_table)
+```
+
+**`set_null`** - Set foreign keys to NULL (requires nullable column)
+```sql
+UPDATE table SET fk_column = NULL WHERE fk_column NOT IN (SELECT pk FROM parent_table)
+```
+
+**Response:**
+```json
+{
+  "result": [
+    {
+      "violationId": "fk-posts-user_id-0",
+      "success": true,
+      "rowsAffected": 5
+    },
+    {
+      "violationId": "fk-comments-post_id-0",
+      "success": true,
+      "rowsAffected": 12
+    }
+  ],
+  "success": true
+}
+```
+
+**Note:** Only Foreign Key violations are automatically fixable. NOT NULL and UNIQUE violations require manual intervention.
+
 ## Foreign Key Endpoints
 
 ### Get All Foreign Keys

@@ -92,21 +92,27 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
     - ON DELETE behaviors
     - Dependency visualization
 
+17. **Constraint-Validator.md** - Data integrity validation
+    - Foreign key validation
+    - NOT NULL and UNIQUE checks
+    - Guided fix workflow
+    - Automatic pre-operation validation
+
 ### Advanced Features Section (4 pages)
 
-17. **Cross-Database-Search.md** - Multi-database search
+18. **Cross-Database-Search.md** - Multi-database search
     - Search across all databases
     - Configurable search scope
     - Unified results display
     - Performance considerations
 
-18. **Database-Comparison.md** - Schema comparison tool
+19. **Database-Comparison.md** - Schema comparison tool
     - Side-by-side schema diff
     - Table and column comparison
     - Visual indicators
     - Migration planning
 
-19. **Migration-Wizard.md** - Database migration tool
+20. **Migration-Wizard.md** - Database migration tool
     - Guided workflow
     - Schema and data transfer
     - Conflict resolution
