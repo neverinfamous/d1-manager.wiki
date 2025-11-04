@@ -98,27 +98,33 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
     - Guided fix workflow
     - Automatic pre-operation validation
 
+18. **Index-Analyzer.md** - Performance optimization tool
+    - Schema analysis and query pattern detection
+    - Priority scoring and impact estimation
+    - One-click index creation
+    - Existing index display
+
 ### Advanced Features Section (4 pages)
 
-18. **Cross-Database-Search.md** - Multi-database search
+19. **Cross-Database-Search.md** - Multi-database search
     - Search across all databases
     - Configurable search scope
     - Unified results display
     - Performance considerations
 
-19. **Database-Comparison.md** - Schema comparison tool
+20. **Database-Comparison.md** - Schema comparison tool
     - Side-by-side schema diff
     - Table and column comparison
     - Visual indicators
     - Migration planning
 
-20. **Migration-Wizard.md** - Database migration tool
+21. **Migration-Wizard.md** - Database migration tool
     - Guided workflow
     - Schema and data transfer
     - Conflict resolution
     - Progress tracking
 
-20. **Database-Optimization.md** - Performance optimization
+22. **Database-Optimization.md** - Performance optimization
     - Indexing strategies
     - ANALYZE command
     - Schema design best practices
@@ -126,59 +132,59 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
 
 ### Development Section (9 pages)
 
-21. **Architecture.md** - Technical architecture
+23. **Architecture.md** - Technical architecture
     - System overview and design patterns
     - Frontend and backend architecture
     - Data flow examples
     - Performance and security considerations
 
-22. **API-Reference.md** - Complete REST API documentation
+24. **API-Reference.md** - Complete REST API documentation
     - All database endpoints
     - All table endpoints
     - Column and query endpoints
     - Request/response formats with examples
 
-23. **Technology-Stack.md** - Technologies and tools
+25. **Technology-Stack.md** - Technologies and tools
     - Frontend technologies (React, TypeScript, Vite)
     - Backend technologies (Workers, D1, Access)
     - Libraries and dependencies
     - Development tools and alternatives considered
 
-24. **Local-Development.md** - Local development setup
+26. **Local-Development.md** - Local development setup
     - No Cloudflare account required
     - Mock D1 data
     - Hot module replacement
     - Full UI testing
 
-25. **Worker-Implementation.md** - Cloudflare Worker backend
+27. **Worker-Implementation.md** - Cloudflare Worker backend
     - Worker entry point
     - Authentication flow
     - CORS handling
     - D1 database access
     - Route handlers
 
-26. **Frontend-Architecture.md** - React frontend structure
+28. **Frontend-Architecture.md** - React frontend structure
     - Component hierarchy
     - State management
     - Client-side routing
     - API client
     - Theme system
 
-27. **Development-Workflow.md** - Git workflow and practices
+29. **Development-Workflow.md** - Git workflow and practices
     - Branch strategy
     - Commit conventions
     - Pull request process
     - Code review
     - Common scenarios
 
-28. **Code-Style-Guide.md** - Coding standards
+30. **Code-Style-Guide.md** - Coding standards
     - TypeScript standards
     - React conventions
     - Naming conventions
     - Code organization
     - Best practices
 
-29. **Testing-Guide.md** - Testing procedures
+31. **Testing-Guide.md** - Testing procedures
     - Manual testing checklist
     - Cross-browser testing
     - Responsive testing
@@ -187,19 +193,19 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
 
 ### Deployment Section (3 pages)
 
-30. **Production-Deployment.md** - Deploy to Cloudflare Workers
+32. **Production-Deployment.md** - Deploy to Cloudflare Workers
     - Step-by-step deployment guide
     - Environment management
     - Custom domain setup
     - Monitoring and troubleshooting
 
-31. **Docker-Deployment.md** - Docker deployment guide
+33. **Docker-Deployment.md** - Docker deployment guide
     - Docker image usage
     - Environment configuration
     - Volume management
     - Production considerations
 
-32. **Troubleshooting.md** - Common problems and solutions
+34. **Troubleshooting.md** - Common problems and solutions
     - Installation issues
     - Authentication issues
     - Database and table issues
@@ -208,38 +214,38 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
 
 ### Reference Section (6 pages)
 
-33. **File-Structure.md** - Project organization
+35. **File-Structure.md** - Project organization
     - Directory layout
     - File naming conventions
     - Key files explained
     - Navigation guide
 
-34. **Security-Best-Practices.md** - Security guidelines
+36. **Security-Best-Practices.md** - Security guidelines
     - Authentication security
     - API security
     - Input validation
     - Data protection
     - Deployment security
 
-35. **Environment-Variables.md** - Configuration reference
+37. **Environment-Variables.md** - Configuration reference
     - Frontend variables
     - Worker secrets
     - Development vs. production
     - Variable precedence
 
-36. **Changelog.md** - Version history
+38. **Changelog.md** - Version history
     - Release notes
     - Feature additions
     - Bug fixes
     - Breaking changes
 
-37. **Roadmap.md** - Future plans
+39. **Roadmap.md** - Future plans
     - Completed features
     - Planned features
     - Feature priorities
     - Contribution opportunities
 
-38. **Contributing-Guide.md** - Contribution guidelines
+40. **Contributing-Guide.md** - Contribution guidelines
     - How to contribute
     - Development setup
     - Pull request process
@@ -249,7 +255,7 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
 ## Documentation Statistics
 
 ### Coverage
-- **Total Pages**: 38 comprehensive documents (35 content pages + 3 meta pages)
+- **Total Pages**: 40 comprehensive documents (37 content pages + 3 meta pages)
 - **Total Word Count**: ~80,000+ words
 - **Code Examples**: 400+ code snippets
 - **API Endpoints**: 30+ documented endpoints
@@ -264,7 +270,7 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
 - Configuration
 - Authentication
 
-**Core Features** (24% - 9 pages)
+**Core Features** (26% - 10 pages)
 - Database operations
 - Table operations
 - Query console
@@ -274,6 +280,7 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
 - Schema designer
 - Row-level filtering
 - Foreign key dependencies
+- Index analyzer
 
 **Advanced Features** (11% - 4 pages)
 - Cross-database search
@@ -343,6 +350,7 @@ This wiki contains **33 comprehensive documentation files** covering all aspects
 ✅ **Row-level Filtering** (type-aware, URL-persisted)  
 ✅ **Foreign Key Dependencies** (analysis and visualization)  
 ✅ **Cascade Impact Simulator** (interactive graph, multi-format export)  
+✅ **Index Analyzer** (intelligent index recommendations)  
 ✅ **Cross-Database Search** (search across all databases)  
 ✅ **Database Comparison** (schema diff tool)  
 ✅ **Migration Wizard** (guided data transfer)  
@@ -398,7 +406,8 @@ Home
 │   ├── Cascade Impact Simulator
 │   ├── Schema Designer
 │   ├── Row Level Filtering
-│   └── Foreign Key Dependencies
+│   ├── Foreign Key Dependencies
+│   └── Index Analyzer
 ├── Advanced Features (4 pages)
 │   ├── Cross Database Search
 │   ├── Database Comparison

@@ -1035,6 +1035,66 @@ DELETE /api/tables/:dbId/foreign-keys/:constraintName
 
 **See Also:** [[Foreign Key Visualizer]] for the visual interface to these endpoints.
 
+## Index Analyzer Endpoint
+
+### Analyze Indexes
+
+Analyze database schema and query patterns to recommend optimal indexes.
+
+```http
+GET /api/indexes/:dbId/analyze
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Response:**
+```json
+{
+  "recommendations": [
+    {
+      "tableName": "posts",
+      "columnName": "user_id",
+      "indexType": "single",
+      "priority": "high",
+      "rationale": "Foreign key column referencing users.id. Indexes on foreign keys significantly improve JOIN performance.",
+      "estimatedImpact": "High - Foreign key lookups will be much faster, especially for JOINs",
+      "suggestedSQL": "CREATE INDEX idx_posts_user_id ON posts(user_id);"
+    }
+  ],
+  "existingIndexes": [
+    {
+      "tableName": "users",
+      "indexes": [
+        {
+          "name": "sqlite_autoindex_users_1",
+          "columns": ["id"],
+          "unique": true
+        }
+      ]
+    }
+  ],
+  "statistics": {
+    "totalRecommendations": 4,
+    "tablesWithoutIndexes": 2,
+    "averageQueryEfficiency": 0.65
+  },
+  "success": true
+}
+```
+
+**Analysis Approach:**
+1. **Schema Analysis** - Detects foreign keys, unique constraints, and commonly queried column types
+2. **Query Pattern Detection** - Analyzes last 100 queries to find frequently filtered/joined columns
+3. **Priority Scoring** - Weights recommendations by query frequency and relationship importance
+
+**Priority Levels:**
+- `high` - Critical for performance (foreign keys, frequently queried columns)
+- `medium` - Moderate impact (occasionally queried columns, sort columns)
+- `low` - Optional improvements (rarely queried columns)
+
+**See Also:** [[Index Analyzer]] for detailed usage guide and best practices.
+
 ## Column Endpoints
 
 ### Add Column

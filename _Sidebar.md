@@ -17,6 +17,7 @@
 - [[Foreign Key Dependencies]]
 - [[Cascade Impact Simulator]]
 - [[Constraint Validator]]
+- [[Index Analyzer]]
 - [[Undo Rollback]]
 - [[Schema Designer]]
 - [[Row Level Filtering]]

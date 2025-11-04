@@ -33,6 +33,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - **[[Foreign Key Dependencies]]** - Relationship analysis and dependency viewer
 - **[[Cascade Impact Simulator]]** - Preview deletion cascades with visual graph
 - **[[Constraint Validator]]** - Detect and fix data integrity violations
+- **[[Index Analyzer]]** - Intelligent index recommendations for optimal performance
 - **[[Cross Database Search]]** - Search across multiple databases
 - **[[Database Comparison]]** - Compare schemas between databases
 - **[[Migration Wizard]]** - Transfer data between databases
