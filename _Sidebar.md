@@ -13,11 +13,12 @@
 - [[Query Console]]
 - [[Column Management]]
 - [[Bulk Operations]]
+- [[Foreign Key Visualizer]]
+- [[Foreign Key Dependencies]]
 - [[Cascade Impact Simulator]]
 - [[Undo Rollback]]
 - [[Schema Designer]]
 - [[Row Level Filtering]]
-- [[Foreign Key Dependencies]]
 
 ## ⚙️ Development
 - [[Architecture]]

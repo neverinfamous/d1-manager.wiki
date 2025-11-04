@@ -29,6 +29,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 ### Advanced Features
 - **[[Bulk Operations]]** - Multi-select operations for databases and tables
 - **[[Row Level Filtering]]** - Type-aware filtering with SQL WHERE clauses
+- **[[Foreign Key Visualizer]]** - Interactive graph-based relationship management with visual editing
 - **[[Foreign Key Dependencies]]** - Relationship analysis and dependency viewer
 - **[[Cascade Impact Simulator]]** - Preview deletion cascades with visual graph
 - **[[Cross Database Search]]** - Search across multiple databases
@@ -81,6 +82,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 
 ### Advanced Capabilities
 - ✅ Row-level filtering with type-aware operators
+- ✅ **Foreign Key Visualizer/Editor** - Interactive graph with visual constraint management
 - ✅ Foreign key relationship analysis
 - ✅ **Cascade Impact Simulator** with interactive graph visualization
 - ✅ **Undo/Rollback System** with 10-operation history per database

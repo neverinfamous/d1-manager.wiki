@@ -14,6 +14,10 @@ Foreign Key Dependencies viewer helps you understand table relationships before 
 - **Visual Indicators** - Color-coded by severity
 - **Mandatory Confirmation** - Prevents accidental data loss
 
+**Related Features:**
+- **[[Foreign Key Visualizer]]** - Interactive graph-based constraint management with visual editing
+- **[[Cascade Impact Simulator]]** - Detailed cascade preview with multi-format export
+
 ## What Are Foreign Keys?
 
 ### Definition
@@ -698,6 +702,7 @@ If your app enforces relationships in code (not database), the dependency viewer
 
 ## Next Steps
 
+- **[[Foreign Key Visualizer]]** - Visual constraint management and interactive graph
 - **[[Cascade Impact Simulator]]** - Detailed cascade analysis
 - **[[Table Operations]]** - Delete operations
 - **[[Query Console]]** - Create foreign keys

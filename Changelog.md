@@ -34,6 +34,7 @@ Version history and updates for D1 Database Manager.
 
 **Advanced Features:**
 - Row-level filtering (type-aware)
+- **Foreign Key Visualizer/Editor** - Interactive graph-based relationship management
 - Foreign key dependency analysis
 - **Cascade Impact Simulator** with interactive graph
 - **Undo/Rollback System** with 10-operation history per database

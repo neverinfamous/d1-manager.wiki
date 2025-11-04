@@ -716,6 +716,177 @@ DELETE /api/tables/:dbId/:tableName
 }
 ```
 
+## Foreign Key Endpoints
+
+### Get All Foreign Keys
+
+Get all foreign keys for a database as graph structure.
+
+```http
+GET /api/tables/:dbId/foreign-keys
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Response:**
+```json
+{
+  "result": {
+    "nodes": [
+      {
+        "id": "users",
+        "label": "users",
+        "columns": [
+          {"name": "id", "type": "INTEGER", "isPK": true},
+          {"name": "name", "type": "TEXT", "isPK": false}
+        ],
+        "rowCount": 152
+      },
+      {
+        "id": "posts",
+        "label": "posts",
+        "columns": [
+          {"name": "id", "type": "INTEGER", "isPK": true},
+          {"name": "user_id", "type": "INTEGER", "isPK": false}
+        ],
+        "rowCount": 487
+      }
+    ],
+    "edges": [
+      {
+        "id": "fk_posts_user_id_users_id",
+        "source": "posts",
+        "target": "users",
+        "sourceColumn": "user_id",
+        "targetColumn": "id",
+        "onDelete": "CASCADE",
+        "onUpdate": "NO ACTION"
+      }
+    ]
+  },
+  "success": true
+}
+```
+
+### Add Foreign Key
+
+Add a new foreign key constraint.
+
+```http
+POST /api/tables/:dbId/foreign-keys/add
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Body:**
+```json
+{
+  "sourceTable": "posts",
+  "sourceColumn": "user_id",
+  "targetTable": "users",
+  "targetColumn": "id",
+  "onDelete": "CASCADE",
+  "onUpdate": "NO ACTION",
+  "constraintName": "fk_posts_user_id"
+}
+```
+
+**Required Fields:**
+- `sourceTable` - Table containing the foreign key
+- `sourceColumn` - Column with foreign key
+- `targetTable` - Referenced table
+- `targetColumn` - Referenced column
+- `onDelete` - ON DELETE action (CASCADE, RESTRICT, SET NULL, SET DEFAULT, NO ACTION)
+- `onUpdate` - ON UPDATE action (CASCADE, RESTRICT, SET NULL, SET DEFAULT, NO ACTION)
+
+**Optional Fields:**
+- `constraintName` - Custom constraint name (auto-generated if omitted)
+
+**Validation:**
+- Column types must be compatible
+- Target column must be PRIMARY KEY or have UNIQUE constraint
+- No orphaned rows in source table
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Foreign key constraint added successfully"
+  },
+  "success": true
+}
+```
+
+**Error Response:**
+```json
+{
+  "error": "Column type mismatch (INTEGER vs TEXT)",
+  "success": false
+}
+```
+
+### Modify Foreign Key
+
+Modify ON DELETE/ON UPDATE behavior of existing foreign key.
+
+```http
+PATCH /api/tables/:dbId/foreign-keys/:constraintName
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `constraintName` (path) - Foreign key constraint name
+
+**Body:**
+```json
+{
+  "onDelete": "RESTRICT",
+  "onUpdate": "NO ACTION"
+}
+```
+
+**Note:** Source/target tables and columns cannot be changed. Delete and recreate the constraint if needed.
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Foreign key constraint modified successfully"
+  },
+  "success": true
+}
+```
+
+### Delete Foreign Key
+
+Remove a foreign key constraint.
+
+```http
+DELETE /api/tables/:dbId/foreign-keys/:constraintName
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `constraintName` (path) - Foreign key constraint name (e.g., `fk_posts_user_id_users_id`)
+
+**Response:**
+```json
+{
+  "result": {
+    "message": "Foreign key constraint deleted successfully"
+  },
+  "success": true
+}
+```
+
+**Warning:** Referential integrity will no longer be enforced after deletion.
+
+**See Also:** [[Foreign Key Visualizer]] for the visual interface to these endpoints.
+
 ## Column Endpoints
 
 ### Add Column
