@@ -26,10 +26,12 @@ D1 Manager is a full-stack web application built on Cloudflare's edge platform.
        │                     └──────────────────┐
        │                                        │
 ┌──────▼───────────────────┐    ┌──────────────▼──────┐
-│  Cloudflare D1 (User DBs)│    │ d1-manager-metadata │
-│  • User databases        │    │ • Query history     │
-│  • User tables & data    │    │ • Saved queries     │
-│  • Managed via REST API  │    │ • Database tracking │
+│  Cloudflare D1 (User DBs)│    │ Protected Metadata  │
+│  • User databases        │    │ • d1-manager-metadata│
+│  • User tables & data    │    │ • kv-manager-metadata│
+│  • Managed via REST API  │    │ • Query history     │
+│                          │    │ • Saved queries     │
+│                          │    │ • Database tracking │
 └──────────────────────────┘    └─────────────────────┘
 ```
 
@@ -714,6 +716,12 @@ Layer 3: Authorization (future enhancement)
 4. **CSRF Protection:**
    - Same-origin policy
    - CORS restrictions
+
+5. **Protected System Databases:**
+   - Pattern-based protection for `*-metadata` databases
+   - Blocks: list visibility, table operations, query execution
+   - Prevents corruption of KV Manager, D1 Manager, and other system applications
+   - Returns 403 Forbidden for unauthorized access attempts
 
 ## Next Steps
 

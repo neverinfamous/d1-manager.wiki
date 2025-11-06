@@ -372,6 +372,82 @@ CREATE TABLE query_history (
 - Version information in headers
 - Directory listings
 
+## Protected System Databases
+
+D1 Manager automatically protects system metadata databases from user access to prevent accidental corruption of dependent applications.
+
+### Pattern-Based Protection
+
+**Automatically protected databases:**
+- Any database name ending with `-metadata` or `-metadata-dev`
+- Examples: `d1-manager-metadata`, `kv-manager-metadata`, `app-metadata`
+
+**Protection scope:**
+- Hidden from database list
+- Blocked table operations
+- Blocked query execution
+- Blocked export operations
+- Returns 403 Forbidden error
+
+### Why This Matters
+
+**Cross-application safety:**
+```
+Demo Site Example:
+├── d1.adamic.tech (D1 Manager)
+│   └── Uses d1-manager-metadata for query history
+├── kv.adamic.tech (KV Manager)
+│   └── Uses kv-manager-metadata for tags & audit logs
+└── Both visible in same Cloudflare account
+```
+
+**Without protection:**
+- Users could view/edit KV Manager's metadata
+- Deleting tables would break KV Manager
+- Corrupted data causes application failures
+
+**With protection:**
+- Metadata databases invisible to users
+- Operations return 403 Forbidden
+- Applications remain functional and isolated
+
+### Implementation
+
+The protection is enforced at the Worker level:
+
+```typescript
+// Automatic protection in all route handlers
+if (!isLocalDev) {
+  const dbInfo = await getDatabaseInfo(dbId, env);
+  if (dbInfo && isProtectedDatabase(dbInfo.name)) {
+    return createProtectedDatabaseResponse(corsHeaders);
+  }
+}
+```
+
+**Local development:**
+- Protection bypassed for localhost
+- Allows testing without restrictions
+- Mock data used when credentials absent
+
+### Best Practices
+
+**Naming conventions:**
+```bash
+# ✅ Good (automatically protected)
+app-name-metadata
+service-metadata-dev
+
+# ❌ Bad (not protected)
+metadata-app-name
+app-metadata-backup
+```
+
+**For custom applications:**
+- Use the `-metadata` suffix for system databases
+- Benefits from automatic protection
+- Works with the D1 Manager ecosystem
+
 ## Data Security
 
 ### At Rest
@@ -380,6 +456,7 @@ CREATE TABLE query_history (
 - Encrypted at rest by Cloudflare
 - Automatic backups
 - Geographic replication
+- System databases protected from user operations
 
 ### In Transit
 
