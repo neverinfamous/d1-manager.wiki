@@ -211,6 +211,45 @@ curl -X GET \
   -H "Authorization: Bearer ${API_KEY}"
 ```
 
+### "Cannot rename database with FTS5 tables"
+
+**Symptoms:**
+- Error message: "Cannot rename database with FTS5 tables"
+- Lists specific FTS5 table names
+- Rename operation fails immediately
+
+**Cause:**
+Cloudflare D1's export API does not support virtual tables (FTS5). Databases containing Full-Text Search tables cannot be exported/imported, which is required for the rename operation.
+
+**Solution:**
+
+**Option 1: Manual Migration (Recommended)**
+1. Create a new database with the desired name
+2. Use the Migration Wizard to migrate non-FTS5 tables
+3. Manually recreate FTS5 tables in the new database:
+   ```sql
+   CREATE VIRTUAL TABLE articles_fts USING fts5(title, content);
+   INSERT INTO articles_fts SELECT title, content FROM articles;
+   ```
+4. Verify data integrity
+5. Delete the original database
+
+**Option 2: Remove FTS5 Tables Temporarily**
+1. Backup your FTS5 data
+2. Drop FTS5 tables from the database
+3. Perform rename operation
+4. Recreate FTS5 tables
+5. Restore FTS5 data
+
+**Verification:**
+Check if your database has FTS5 tables:
+```sql
+SELECT name FROM sqlite_master 
+WHERE type='table' AND sql LIKE '%USING fts5%';
+```
+
+See **[[FTS5-Full-Text-Search]]** and **[[Database Management#FTS5 Limitations]]** for more details.
+
 ### "Mock Data in Production"
 
 **Symptoms:**

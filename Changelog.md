@@ -2,6 +2,31 @@
 
 Version history and updates for D1 Database Manager.
 
+## Unreleased
+
+**Status:** Development
+
+### Added
+- **Database Rename Verification** - Comprehensive integrity verification before deleting original database
+  - Validates table counts match between source and target
+  - Verifies row counts for all tables  
+  - Checks schema structure (column counts)
+  - Automatic rollback if verification fails
+  - Real-time progress indicator with verification step
+
+### Changed
+- **Database Rename Error Handling** - Enhanced error messages with multi-line support
+- **FTS5 Detection** - Added immediate detection and blocking for databases with FTS5 tables
+
+### Fixed
+- **FTS5 Export Limitation** - Databases with FTS5 (Full-Text Search) virtual tables cannot be renamed
+  - D1's export API does not support virtual tables (FTS5)
+  - Now provides immediate, clear error message instead of 2-minute timeout
+  - Lists specific FTS5 tables that prevent export
+  - See **[[Database Management#FTS5 Limitations]]** for details
+
+---
+
 ## Version 1.0.0 (November 2, 2025)
 
 **Status:** Production/Stable

@@ -127,12 +127,48 @@ D1 doesn't natively support database renaming, so D1 Manager uses a migration-ba
 The rename dialog shows real-time progress:
 
 ```
-Step 1/5: Validating and preparing...        20%
-Step 2/5: Creating new database...           40%
-Step 3/5: Exporting data...                  60%
-Step 4/5: Importing data...                  80%
-Step 5/5: Cleaning up...                    100%
+Step 1/6: Validating and preparing...        16%
+Step 2/6: Creating new database...           33%
+Step 3/6: Exporting data...                  50%
+Step 4/6: Importing data...                  66%
+Step 5/6: Verifying data integrity...        83%
+Step 6/6: Cleaning up...                    100%
 ```
+
+### Verification Process
+
+After importing data, the system automatically verifies integrity:
+
+✅ **Table Count Verification**
+- Ensures all tables were migrated
+- Checks source and target table counts match
+
+✅ **Row Count Verification**
+- Validates row counts for each table
+- Confirms no data loss during migration
+
+✅ **Schema Verification**
+- Checks column counts match
+- Ensures table structures are identical
+
+**If Verification Fails:**
+- New database is automatically deleted
+- Original database remains untouched
+- Detailed error message shows what failed
+
+### FTS5 Limitations
+
+🚫 **Databases with FTS5 tables cannot be renamed**
+
+Cloudflare D1's export API does not support virtual tables (FTS5). If your database contains FTS5 (Full-Text Search) tables, the rename operation will be immediately blocked with a clear error message listing the FTS5 tables.
+
+**Workaround:**
+1. Create a new database manually
+2. Migrate non-FTS5 tables using the migration wizard
+3. Recreate FTS5 tables manually in the new database
+4. Delete the original database
+
+See **[[FTS5-Full-Text-Search]]** for more information about FTS5 tables.
 
 ### Important Warnings
 
