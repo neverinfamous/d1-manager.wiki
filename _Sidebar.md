@@ -16,6 +16,7 @@
 - [[Foreign Key Navigation]]
 - [[Foreign Key Visualizer]]
 - [[Foreign Key Dependencies]]
+- [[Circular Dependency Detector]]
 - [[Cascade Impact Simulator]]
 - [[Constraint Validator]]
 - [[Index Analyzer]]
