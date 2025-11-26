@@ -7,6 +7,20 @@ Version history and updates for D1 Database Manager.
 **Status:** Development
 
 ### Added
+- **Job History** - Track and monitor bulk operations with comprehensive job history
+  - View all bulk operations (export, import, delete, rename, optimize) in a dedicated page
+  - Filter jobs by status, operation type, database, date range, job ID, and minimum errors
+  - Sort jobs by started time, completed time, total items, or error count
+  - View detailed event timeline for each job with progress milestones
+  - Job events include timestamps, processed items, errors, and contextual details
+  - Database schema with `bulk_jobs` and `job_audit_events` tables
+  - Migration file for existing installations
+  - See **[[Job History]]** for details
+- **Circular Dependency Detector** - Proactive schema analysis for circular FK chains
+  - DFS-based cycle detection algorithm
+  - Severity classification (Low/Medium/High)
+  - Interactive visualization of cycles
+  - Pre-add validation and breaking suggestions
 - **Database Rename Verification** - Comprehensive integrity verification before deleting original database
   - Validates table counts match between source and target
   - Verifies row counts for all tables  
@@ -19,11 +33,19 @@ Version history and updates for D1 Database Manager.
 - **FTS5 Detection** - Added immediate detection and blocking for databases with FTS5 tables
 
 ### Fixed
-- **FTS5 Export Limitation** - Databases with FTS5 (Full-Text Search) virtual tables cannot be renamed
+- **Database Export Timeout** - Fixed bulk database export hanging indefinitely
+  - Export now correctly handles immediate completion from D1 API
+  - Small databases export instantly without unnecessary polling
+  - Added proper polling parameters for larger databases
+- **FTS5 Export UI Notice** - Clear dialog when databases are skipped due to FTS5 tables
+  - Shows which databases were skipped and why
+  - Lists specific FTS5 table names
+  - Non-FTS5 databases export normally
+  - See **[[Bulk Operations#FTS5 Limitation]]** for details
+- **FTS5 Export Limitation (Rename)** - Databases with FTS5 virtual tables cannot be renamed
   - D1's export API does not support virtual tables (FTS5)
   - Now provides immediate, clear error message instead of 2-minute timeout
   - Lists specific FTS5 tables that prevent export
-  - See **[[Database Management#FTS5 Limitations]]** for details
 
 ---
 
@@ -116,7 +138,21 @@ See **[[Roadmap]]** for planned features.
 
 ## Migration Guides
 
-No migrations needed for v1.0.0 release.
+### Upgrading to Latest (from v1.0.0)
+
+If you're upgrading from v1.0.0, run the following to add new features like Job History:
+
+**Update the schema:**
+
+```bash
+npx wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
+```
+
+This command is safe to run multiple times. It uses `CREATE TABLE IF NOT EXISTS` to add new tables without affecting existing data.
+
+### v1.0.0 Release
+
+No migrations needed for initial v1.0.0 release.
 
 ## Contributing
 
@@ -125,6 +161,6 @@ See **[[Contributing Guide]]** for how to contribute.
 ---
 
 **Current Version:** 1.0.0  
-**Last Updated:** November 2, 2025  
+**Last Updated:** November 26, 2025  
 **Status:** Production/Stable
 

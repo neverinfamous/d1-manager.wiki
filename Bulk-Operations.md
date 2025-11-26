@@ -90,6 +90,23 @@ CREATE INDEX idx_users_name ON users(name);
 - Development snapshots
 - Archive old databases
 
+**FTS5 Limitation:**
+
+Databases containing FTS5 (Full-Text Search) virtual tables cannot be exported via the D1 REST API. This is a Cloudflare platform limitation.
+
+When exporting multiple databases:
+- Databases with FTS5 tables will be skipped
+- A dialog shows which databases were skipped and why
+- The specific FTS5 table names are displayed
+- Other databases export normally
+
+**Workaround:**
+1. Drop the FTS5 tables from the database
+2. Export the database
+3. Recreate the FTS5 tables
+
+See [[FTS5 Full Text Search]] for more information about FTS5 tables.
+
 ### Bulk Delete
 
 Delete multiple databases with progress tracking and error reporting.
@@ -471,6 +488,7 @@ Complete: 3 tables deleted ✓
 - **Quota Limits**: Account-wide D1 quotas apply
 - **Size Limits**: Large databases may timeout
 - **Protected Databases**: System database excluded
+- **FTS5 Virtual Tables**: Databases with FTS5 tables cannot be exported (D1 API limitation)
 
 ### Table Operations
 

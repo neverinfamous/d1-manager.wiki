@@ -25,33 +25,14 @@ See **README.md** in the main repository for the complete list of implemented fe
 - ✅ Column management
 - ✅ Bulk operations
 - ✅ Theme support
+- ✅ **Advanced Row Filters** - OR logic, BETWEEN, IN operators, preset templates
+- ✅ **Foreign Key Navigation** - Direct navigation between tables with breadcrumbs
+- ✅ **Circular Dependency Detector** - DFS-based cycle detection with severity classification
+- ✅ **Job History** - Track bulk operations with event timelines
 
 ## Planned Features (Prioritized)
 
-From **README.md** in the main repository:
-
-### 1. Advanced Row Filters ⭐⭐⭐
-
-**Benefit:** Medium  
-**Difficulty:** 🟡 Medium
-
-Add OR logic, BETWEEN, IN, and preset filters in the data browser.
-
-### 2. Quick Navigation Links ⭐⭐½
-
-**Benefit:** Medium  
-**Difficulty:** 🟢 Low
-
-Add direct navigation between dependent tables with breadcrumbs.
-
-### 3. Circular Dependency Detector ⭐⭐½
-
-**Benefit:** Medium  
-**Difficulty:** 🟡 Medium
-
-Detect and warn users about circular foreign key chains.
-
-### 4. Dependency Export ⭐⭐
+### 1. Dependency Export ⭐⭐
 
 **Benefit:** Low-Medium  
 **Difficulty:** 🟢 Low
@@ -76,6 +57,6 @@ Want to implement a feature? See **[[Contributing Guide]]** for guidelines.
 ---
 
 **Version:** 1.0.0  
-**Last Updated:** November 2, 2025  
+**Last Updated:** November 26, 2025  
 **Status:** Active Development
 

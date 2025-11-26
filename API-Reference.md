@@ -1636,6 +1636,158 @@ Content-Type: application/json
 
 **See Also:** [[Undo Rollback]] for complete documentation.
 
+## Job History Endpoints
+
+### List Jobs
+
+Get a paginated list of bulk operation jobs.
+
+```http
+GET /api/jobs
+```
+
+**Query Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `status` | string | Filter by status (queued, running, completed, failed, cancelled) |
+| `operation` | string | Filter by operation type (database_export, database_import, etc.) |
+| `databaseId` | string | Filter by database UUID |
+| `startDate` | string | Filter by start date (ISO 8601) |
+| `endDate` | string | Filter by end date (ISO 8601) |
+| `jobId` | string | Search by job ID |
+| `minErrors` | number | Minimum error count |
+| `sortBy` | string | Sort field (started_at, completed_at, total_items, error_count) |
+| `sortOrder` | string | Sort direction (asc, desc) |
+| `limit` | number | Results per page (default: 20) |
+| `offset` | number | Pagination offset |
+
+**Response:**
+```json
+{
+  "success": true,
+  "result": {
+    "jobs": [
+      {
+        "job_id": "database_export-abc123-xyz789",
+        "database_id": "uuid-...",
+        "operation_type": "database_export",
+        "status": "completed",
+        "total_items": 4,
+        "processed_items": 3,
+        "error_count": 1,
+        "percentage": 100,
+        "started_at": "2025-11-26T15:30:00.000Z",
+        "completed_at": "2025-11-26T15:30:15.000Z",
+        "user_email": "user@example.com",
+        "metadata": null
+      }
+    ],
+    "total": 25,
+    "limit": 20,
+    "offset": 0
+  }
+}
+```
+
+### Get Job Details
+
+Get details for a specific job.
+
+```http
+GET /api/jobs/:jobId
+```
+
+**Parameters:**
+- `jobId` (path) - Job ID
+
+**Response:**
+```json
+{
+  "success": true,
+  "result": {
+    "job_id": "database_export-abc123-xyz789",
+    "database_id": "uuid-...",
+    "operation_type": "database_export",
+    "status": "completed",
+    "total_items": 4,
+    "processed_items": 3,
+    "error_count": 1,
+    "percentage": 100,
+    "started_at": "2025-11-26T15:30:00.000Z",
+    "completed_at": "2025-11-26T15:30:15.000Z",
+    "user_email": "user@example.com",
+    "metadata": null
+  }
+}
+```
+
+### Get Job Events
+
+Get the event timeline for a specific job.
+
+```http
+GET /api/jobs/:jobId/events
+```
+
+**Parameters:**
+- `jobId` (path) - Job ID
+
+**Response:**
+```json
+{
+  "success": true,
+  "result": {
+    "events": [
+      {
+        "id": 1,
+        "job_id": "database_export-abc123-xyz789",
+        "event_type": "started",
+        "user_email": "user@example.com",
+        "timestamp": "2025-11-26T15:30:00.000Z",
+        "details": { "message": "Processing 4 databases" }
+      },
+      {
+        "id": 2,
+        "job_id": "database_export-abc123-xyz789",
+        "event_type": "progress_25",
+        "user_email": "user@example.com",
+        "timestamp": "2025-11-26T15:30:05.000Z",
+        "details": { "processed": 1, "database": "tt-1" }
+      },
+      {
+        "id": 3,
+        "job_id": "database_export-abc123-xyz789",
+        "event_type": "failed",
+        "user_email": "user@example.com",
+        "timestamp": "2025-11-26T15:30:10.000Z",
+        "details": { "error": "FTS5 tables not supported", "database": "test-new" }
+      },
+      {
+        "id": 4,
+        "job_id": "database_export-abc123-xyz789",
+        "event_type": "completed",
+        "user_email": "user@example.com",
+        "timestamp": "2025-11-26T15:30:15.000Z",
+        "details": { "processed": 3, "errors": 1 }
+      }
+    ]
+  }
+}
+```
+
+**Event Types:**
+| Type | Description |
+|------|-------------|
+| `started` | Job began processing |
+| `progress_25` | 25% complete milestone |
+| `progress_50` | 50% complete milestone |
+| `progress_75` | 75% complete milestone |
+| `completed` | Job finished successfully |
+| `failed` | Job encountered an error |
+| `cancelled` | Job was cancelled |
+
+**See Also:** [[Job History]] for complete documentation.
+
 ## Error Codes
 
 | Status Code | Description |
@@ -1669,6 +1821,7 @@ Custom origins can be added in `worker/utils/cors.ts`.
 - **[[Database Management]]** - Using the API for databases
 - **[[Table Operations]]** - Using the API for tables
 - **[[Query Console]]** - Execute queries programmatically
+- **[[Job History]]** - Track and monitor bulk operations
 - **[[FTS5 API Reference]]** - Full-text search API endpoints
 - **[[Local Development]]** - Test API locally
 

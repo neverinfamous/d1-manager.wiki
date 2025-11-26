@@ -13,6 +13,7 @@
 - [[Query Console]]
 - [[Column Management]]
 - [[Bulk Operations]]
+- [[Job History]]
 - [[Foreign Key Navigation]]
 - [[Foreign Key Visualizer]]
 - [[Foreign Key Dependencies]]
