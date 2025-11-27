@@ -26,6 +26,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - **[[Column Management]]** - Add, modify, rename, and delete columns
 - **[[Bulk Operations]]** - Multi-select operations for databases and tables
 - **[[Job History]]** - Track and monitor bulk operations with event timelines
+- **[[Time Travel]]** - View bookmarks, checkpoint history, and CLI restore commands
 - **[[Undo Rollback]]** - Restore dropped tables, columns, or deleted rows
 
 ### Advanced Features
@@ -92,6 +93,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - ✅ **ER Relationship Diagram** - Visual schema documentation with multi-format export
 - ✅ Foreign key relationship analysis
 - ✅ **Cascade Impact Simulator** with interactive graph visualization
+- ✅ **Time Travel** - Database bookmarks, checkpoint history, and CLI restore guidance
 - ✅ **Undo/Rollback System** with 10-operation history per database
 - ✅ SQL query console with syntax highlighting
 - ✅ Visual schema designer

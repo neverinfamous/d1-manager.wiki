@@ -65,6 +65,7 @@ src/
 │   ├── CrossDatabaseSearch.tsx
 │   ├── MigrationWizard.tsx
 │   ├── CascadeImpactSimulator.tsx
+│   ├── TimeTravelInfo.tsx        # Time Travel tab
 │   └── ...
 ├── contexts/                 # React contexts
 │   └── ThemeContext.tsx      # Theme state management
@@ -116,12 +117,17 @@ worker/
 │   ├── databases.ts          # Database operations
 │   ├── tables.ts             # Table operations
 │   ├── queries.ts            # Query execution
-│   └── saved-queries.ts      # Saved queries
+│   ├── saved-queries.ts      # Saved queries
+│   ├── undo.ts               # Undo/rollback operations
+│   ├── jobs.ts               # Job history and events
+│   └── time-travel.ts        # Time Travel bookmarks
 ├── utils/                    # Utility functions
 │   ├── auth.ts               # JWT validation
 │   ├── cors.ts               # CORS headers
 │   ├── helpers.ts            # Helper functions
-│   └── database-tracking.ts  # DB access tracking
+│   ├── database-tracking.ts  # DB access tracking
+│   ├── undo.ts               # Undo/rollback helpers
+│   └── time-travel.ts        # Time Travel helpers
 ├── types/                    # TypeScript types
 │   └── index.ts              # Type definitions
 ├── index.ts                  # Worker entry point

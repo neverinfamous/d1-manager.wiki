@@ -7,6 +7,17 @@ Version history and updates for D1 Database Manager.
 **Status:** Development
 
 ### Added
+- **Time Travel** - View database bookmarks and manage checkpoints for point-in-time recovery
+  - Display current database bookmark with copy-to-clipboard functionality
+  - Generate CLI restore commands for Wrangler (`wrangler d1 time-travel restore`)
+  - Checkpoint history showing bookmarks captured before destructive operations
+  - Manual checkpoint creation for on-demand state snapshots
+  - Automatic bookmark capture before DROP TABLE, DROP COLUMN, and DELETE operations
+  - Retention period information (30 days Paid / 7 days Free)
+  - Dedicated "Time Travel" tab in database view
+  - New API endpoints: GET/POST `/api/time-travel/:dbId/bookmark`, `/history`, `/capture`
+  - Database schema with `bookmark_history` table for persistent storage
+  - See **[[Time Travel]]** for details
 - **Job History** - Track and monitor bulk operations with comprehensive job history
   - View all bulk operations (export, import, delete, rename, optimize) in a dedicated page
   - Filter jobs by status, operation type, database, date range, job ID, and minimum errors

@@ -104,12 +104,17 @@ d1-manager/
 │   │   ├── databases.ts          # Database CRUD
 │   │   ├── tables.ts             # Table operations
 │   │   ├── queries.ts            # Query execution
-│   │   └── saved-queries.ts      # Saved queries
+│   │   ├── saved-queries.ts      # Saved queries
+│   │   ├── undo.ts               # Undo/rollback operations
+│   │   ├── jobs.ts               # Job history and events
+│   │   └── time-travel.ts        # Time Travel bookmarks
 │   ├── utils/                    # Worker utilities
 │   │   ├── auth.ts               # JWT validation
 │   │   ├── cors.ts               # CORS headers
 │   │   ├── helpers.ts            # Helper functions
-│   │   └── database-tracking.ts  # DB access tracking
+│   │   ├── database-tracking.ts  # DB access tracking
+│   │   ├── undo.ts               # Undo/rollback helpers
+│   │   └── time-travel.ts        # Time Travel helpers
 │   ├── types/                    # TypeScript types
 │   │   └── index.ts              # Type definitions
 │   ├── index.ts                  # Worker entry point
@@ -370,6 +375,9 @@ export async function handleDatabaseRoutes(
 - `tables.ts` - Table operations + column management
 - `queries.ts` - Query execution + history
 - `saved-queries.ts` - Saved queries management
+- `undo.ts` - Undo/rollback operations
+- `jobs.ts` - Job history and events
+- `time-travel.ts` - Time Travel bookmarks and checkpoints
 
 ### Authentication Flow
 

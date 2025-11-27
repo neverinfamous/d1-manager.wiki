@@ -29,6 +29,7 @@ See **README.md** in the main repository for the complete list of implemented fe
 - ✅ **Foreign Key Navigation** - Direct navigation between tables with breadcrumbs
 - ✅ **Circular Dependency Detector** - DFS-based cycle detection with severity classification
 - ✅ **Job History** - Track bulk operations with event timelines
+- ✅ **Time Travel** - Database bookmarks, checkpoint history, and CLI restore guidance
 
 ## Planned Features (Prioritized)
 
@@ -39,7 +40,14 @@ See **README.md** in the main repository for the complete list of implemented fe
 
 Export schema relationships as JSON or documentation files.
 
-### 5. Force Delete Mode ⭐
+### 2. Read Replication ⭐⭐
+
+**Benefit:** Medium  
+**Difficulty:** 🟡 Medium
+
+Support for D1 Sessions API for read replication across regions.
+
+### 3. Force Delete Mode ⭐
 
 **Benefit:** Low  
 **Difficulty:** 🟢 Low

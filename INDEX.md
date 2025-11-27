@@ -362,6 +362,7 @@ This wiki contains **35 comprehensive documentation files** covering all aspects
 ✅ **Row-level Filtering** (type-aware, URL-persisted)  
 ✅ **Foreign Key Dependencies** (analysis and visualization)  
 ✅ **Cascade Impact Simulator** (interactive graph, multi-format export)  
+✅ **Time Travel** (database bookmarks, checkpoint history, CLI restore)  
 ✅ **Index Analyzer** (intelligent index recommendations)  
 ✅ **Cross-Database Search** (search across all databases)  
 ✅ **Database Comparison** (schema diff tool)  

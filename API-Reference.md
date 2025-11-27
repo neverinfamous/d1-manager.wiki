@@ -1788,6 +1788,132 @@ GET /api/jobs/:jobId/events
 
 **See Also:** [[Job History]] for complete documentation.
 
+## Time Travel Endpoints
+
+### Get Current Bookmark
+
+Get the current bookmark (point-in-time state) for a database.
+
+```http
+GET /api/time-travel/:dbId/bookmark
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Response:**
+```json
+{
+  "success": true,
+  "result": {
+    "bookmark": "00000085-0000024c-00004c6d-8e611177d83f7fb2f0396d0847be2cc62eaa94debb2f65eae0a58c44c4cf6a74",
+    "capturedAt": "2025-11-27T10:30:00.000Z",
+    "databaseId": "uuid-...",
+    "databaseName": "my-database",
+    "restoreCommand": "wrangler d1 time-travel restore my-database --bookmark=00000085-..."
+  }
+}
+```
+
+**Note:** The bookmark is fetched from the D1 Export API (`at_bookmark` field).
+
+### Get Checkpoint History
+
+Get stored checkpoint history for a database.
+
+```http
+GET /api/time-travel/:dbId/history?limit=50
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `limit` (query, optional) - Maximum entries to return (default: 50)
+
+**Response:**
+```json
+{
+  "success": true,
+  "result": [
+    {
+      "id": 1,
+      "database_id": "uuid-...",
+      "database_name": "my-database",
+      "bookmark": "00000085-0000024c-...",
+      "operation_type": "pre_drop_table",
+      "description": "Before dropping table: users",
+      "captured_at": "2025-11-27T10:00:00.000Z",
+      "user_email": "user@example.com",
+      "restoreCommand": "wrangler d1 time-travel restore my-database --bookmark=..."
+    }
+  ]
+}
+```
+
+**Operation Types:**
+| Type | Description |
+|------|-------------|
+| `manual` | User-initiated checkpoint |
+| `pre_drop_table` | Before DROP TABLE |
+| `pre_drop_column` | Before DROP COLUMN |
+| `pre_delete_rows` | Before DELETE rows |
+
+### Capture Manual Checkpoint
+
+Create a manual checkpoint for a database.
+
+```http
+POST /api/time-travel/:dbId/capture
+Content-Type: application/json
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Body:**
+```json
+{
+  "description": "Before schema migration"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "result": {
+    "bookmark": "00000085-0000024c-...",
+    "capturedAt": "2025-11-27T10:30:00.000Z",
+    "databaseId": "uuid-...",
+    "databaseName": "my-database",
+    "restoreCommand": "wrangler d1 time-travel restore my-database --bookmark=..."
+  }
+}
+```
+
+### Delete Checkpoint
+
+Delete a checkpoint from history.
+
+```http
+DELETE /api/time-travel/:dbId/history/:id
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+- `id` (path) - Checkpoint history entry ID
+
+**Response:**
+```json
+{
+  "success": true,
+  "deleted": true
+}
+```
+
+**Note:** This only removes the checkpoint record, not the actual database state. Time Travel recovery remains available until the retention period expires.
+
+**See Also:** [[Time Travel]] for complete documentation.
+
 ## Error Codes
 
 | Status Code | Description |
@@ -1822,6 +1948,7 @@ Custom origins can be added in `worker/utils/cors.ts`.
 - **[[Table Operations]]** - Using the API for tables
 - **[[Query Console]]** - Execute queries programmatically
 - **[[Job History]]** - Track and monitor bulk operations
+- **[[Time Travel]]** - Database bookmarks and checkpoint history
 - **[[FTS5 API Reference]]** - Full-text search API endpoints
 - **[[Local Development]]** - Test API locally
 

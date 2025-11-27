@@ -92,7 +92,10 @@ worker/routes/
 ├── databases.ts     # Database CRUD operations
 ├── tables.ts        # Table operations + columns
 ├── queries.ts       # SQL query execution
-└── saved-queries.ts # Saved queries management
+├── saved-queries.ts # Saved queries management
+├── undo.ts          # Undo/rollback operations
+├── jobs.ts          # Job history and events
+└── time-travel.ts   # Time Travel bookmarks and checkpoints
 ```
 
 ### databases.ts

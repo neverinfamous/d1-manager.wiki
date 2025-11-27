@@ -14,6 +14,7 @@
 - [[Column Management]]
 - [[Bulk Operations]]
 - [[Job History]]
+- [[Time Travel]]
 - [[Foreign Key Navigation]]
 - [[Foreign Key Visualizer]]
 - [[Foreign Key Dependencies]]
