@@ -42,6 +42,7 @@
 - [[Database Comparison]]
 - [[Migration Wizard]]
 - [[Database Optimization]]
+- [[Read Replication]]
 
 ## 🌐 Deployment
 - [[Production Deployment]]
