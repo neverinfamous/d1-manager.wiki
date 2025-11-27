@@ -1,6 +1,6 @@
 # D1 Database Manager Wiki
 
-*Last Updated November 26, 2025*
+*Last Updated November 27, 2025*
 
 Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-featured web application for managing Cloudflare D1 databases with enterprise-grade authentication.
 
@@ -27,6 +27,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - **[[Bulk Operations]]** - Multi-select operations for databases and tables
 - **[[Job History]]** - Track and monitor bulk operations with event timelines
 - **[[Time Travel]]** - View bookmarks, checkpoint history, and CLI restore commands
+- **[[Read Replication]]** - Enable/disable global read replicas with D1 Sessions API info
 - **[[Undo Rollback]]** - Restore dropped tables, columns, or deleted rows
 
 ### Advanced Features
@@ -94,6 +95,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - ✅ Foreign key relationship analysis
 - ✅ **Cascade Impact Simulator** with interactive graph visualization
 - ✅ **Time Travel** - Database bookmarks, checkpoint history, and CLI restore guidance
+- ✅ **Read Replication** - Enable/disable global read replicas with D1 Sessions API info
 - ✅ **Undo/Rollback System** with 10-operation history per database
 - ✅ SQL query console with syntax highlighting
 - ✅ Visual schema designer
@@ -110,8 +112,8 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 
 ## 🚀 Version Information
 
-**Current Version:** 1.0.0  
-**Last Updated:** November 26, 2025  
+**Current Version:** 1.1.0  
+**Last Updated:** November 27, 2025  
 **Status:** Production/Stable
 
 ### Technology Stack

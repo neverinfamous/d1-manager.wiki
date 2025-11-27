@@ -30,6 +30,7 @@ See **README.md** in the main repository for the complete list of implemented fe
 - ✅ **Circular Dependency Detector** - DFS-based cycle detection with severity classification
 - ✅ **Job History** - Track bulk operations with event timelines
 - ✅ **Time Travel** - Database bookmarks, checkpoint history, and CLI restore guidance
+- ✅ **Read Replication** (v1.1.0) - Enable/disable global read replicas with D1 Sessions API info
 
 ## Planned Features (Prioritized)
 
@@ -40,14 +41,7 @@ See **README.md** in the main repository for the complete list of implemented fe
 
 Export schema relationships as JSON or documentation files.
 
-### 2. Read Replication ⭐⭐
-
-**Benefit:** Medium  
-**Difficulty:** 🟡 Medium
-
-Support for D1 Sessions API for read replication across regions.
-
-### 3. Force Delete Mode ⭐
+### 2. Force Delete Mode ⭐
 
 **Benefit:** Low  
 **Difficulty:** 🟢 Low
@@ -64,7 +58,7 @@ Want to implement a feature? See **[[Contributing Guide]]** for guidelines.
 
 ---
 
-**Version:** 1.0.0  
-**Last Updated:** November 26, 2025  
+**Version:** 1.1.0  
+**Last Updated:** November 27, 2025  
 **Status:** Active Development
 

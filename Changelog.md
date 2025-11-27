@@ -2,11 +2,19 @@
 
 Version history and updates for D1 Database Manager.
 
-## Unreleased
+## Version 1.1.0 (November 27, 2025)
 
-**Status:** Development
+**Status:** Production/Stable
 
 ### Added
+- **Read Replication** - Enable/disable global read replicas with D1 Sessions API support
+  - View read replication status for each database in database list (globe badge)
+  - Enable/disable read replication via dedicated Replication tab
+  - See which region served your queries in Query Console
+  - Educational content about Sessions API for user applications
+  - Sessions API wrapper for metadata database operations (sequential consistency)
+  - New API endpoint: PUT `/api/databases/:dbId/replication`
+  - See **[[Read Replication]]** for details
 - **Time Travel** - View database bookmarks and manage checkpoints for point-in-time recovery
   - Display current database bookmark with copy-to-clipboard functionality
   - Generate CLI restore commands for Wrangler (`wrangler d1 time-travel restore`)
@@ -40,6 +48,9 @@ Version history and updates for D1 Database Manager.
   - Real-time progress indicator with verification step
 
 ### Changed
+- **TypeScript Strict Mode** - Full codebase now passes the most aggressive TypeScript and ESLint strict settings
+  - Enabled `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess`
+  - Fixed 100+ type errors across frontend and worker for full strict compliance
 - **Database Rename Error Handling** - Enhanced error messages with multi-line support
 - **FTS5 Detection** - Added immediate detection and blocking for databases with FTS5 tables
 
@@ -171,7 +182,7 @@ See **[[Contributing Guide]]** for how to contribute.
 
 ---
 
-**Current Version:** 1.0.0  
-**Last Updated:** November 26, 2025  
+**Current Version:** 1.1.0  
+**Last Updated:** November 27, 2025  
 **Status:** Production/Stable
 

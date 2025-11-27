@@ -305,7 +305,7 @@ What actually happens
 ## Environment
 - OS: Windows 10
 - Browser: Chrome 120
-- Version: 1.0.0
+- Version: 1.1.0
 
 ## Screenshots
 (if applicable)

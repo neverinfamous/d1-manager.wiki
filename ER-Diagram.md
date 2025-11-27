@@ -292,7 +292,7 @@ Exports complete schema metadata as structured JSON.
   ],
   "metadata": {
     "exportDate": "2025-11-04T12:00:00.000Z",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "layoutType": "hierarchical"
   }
 }
