@@ -43,6 +43,11 @@ Version history and updates for D1 Database Manager.
 - **Advanced Tokenizer Configuration** - Section now properly shows/hides based on tokenizer capabilities
 - **Accessibility Improvements** - Fixed form field label associations in Convert Table, FTS5 Schema Designer, and Schema Designer dialogs
 
+### Security
+- **Stack Trace Exposure** - Removed internal stack traces from FTS5 error responses (now logged server-side only)
+- **Docker: Busybox CVEs** - Upgraded busybox 1.37.0-r19 → 1.37.0-r20 fixing CVE-2025-46394 and CVE-2024-58251
+- **Docker: ARM64 Build** - Switched to native ARM64 runners to fix QEMU emulation failures
+
 ---
 
 ## Version 1.1.0 (November 27, 2025)
