@@ -45,17 +45,25 @@ Navigate to a database to see all its tables.
 - **Export** - Download as SQL/CSV
 - **More Menu (⋮)** - Rename, Clone, Delete
 
-### Search Tables
+### Search & Filter Tables
 
-Use the search bar to filter tables by name:
+Use the search bar to quickly find tables by name:
 
 ```
-┌─────────────────────────────────┐
-│ 🔍 Search tables...             │
-└─────────────────────────────────┘
+┌─────────────────────────────────────────────────┐
+│ 🔍 Search tables...                              │
+└─────────────────────────────────────────────────┘
 
-Showing 3 of 12 tables
+Showing 3 of 12 tables matching "user"
 ```
+
+**Features:**
+- **Instant filtering** - Results update as you type
+- **Case-insensitive** - "USERS", "users", and "Users" all match
+- **Partial matching** - Search "user" matches "users", "user_logs", "admin_users", etc.
+- **Clear button** - Click X to clear the search
+
+**Pro Tip:** Combine table search with [[Row Level Filtering]] to quickly navigate large databases - first find your table, then filter the rows within it.
 
 ## Viewing Table Data
 

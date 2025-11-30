@@ -16,6 +16,26 @@ D1 Manager provides comprehensive database management capabilities:
 
 ## Database List View
 
+### Search & Filter Databases
+
+Use the search box to quickly find databases by name:
+
+```
+┌─────────────────────────────────────────────────┐
+│ 🔍 Search databases...                           │
+└─────────────────────────────────────────────────┘
+
+Showing 3 of 12 databases matching "prod"
+```
+
+**Features:**
+- **Instant filtering** - Results update as you type
+- **Case-insensitive** - "PROD", "prod", and "Prod" all match
+- **Partial matching** - Search "app" matches "my-app-db", "app-data", etc.
+- **Clear button** - Click X to clear the search and show all databases
+
+This is particularly useful when managing many databases, helping you quickly locate specific databases without scrolling through a long list.
+
 ### Database Cards
 
 Each database is displayed as a card showing:

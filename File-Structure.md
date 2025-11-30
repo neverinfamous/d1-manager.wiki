@@ -35,7 +35,7 @@ d1-manager/
 ├── CONTRIBUTING.md           # Contribution guide
 ├── CODE_OF_CONDUCT.md        # Community standards
 ├── DOCKER_README.md          # Docker deployment guide
-└── VERSION                   # Version number (1.1.0)
+└── VERSION                   # Version number (1.1.1)
 ```
 
 ## Frontend Structure (`src/`)
@@ -183,7 +183,7 @@ worker/
 
 **Key sections:**
 - `name`: "d1-manager"
-- `version`: "1.1.0"
+- `version`: "1.1.1"
 - `scripts`: Build and dev commands
 - `dependencies`: Runtime dependencies
 - `devDependencies`: Development tools
@@ -348,7 +348,7 @@ dist/
 
 **Purpose:** Single source of truth for version number
 
-**Contents:** `1.1.0`
+**Contents:** `1.1.1`
 
 ## Git Files
 

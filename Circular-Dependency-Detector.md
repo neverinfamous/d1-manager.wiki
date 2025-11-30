@@ -173,7 +173,7 @@ Interactive ReactFlow graph showing the cycle:
 - **Animated edges** - Foreign key relationships forming the loop
 - **Edge labels** - Shows ON DELETE action for each constraint
 - **Pan & Zoom** - Navigate large cycles
-- **Mini-map** - Overview of cycle structure
+- **Zoom Controls** - Custom dark-mode compatible buttons
 
 **Legend:**
 - 🔴 **Red edges** - High severity cycles

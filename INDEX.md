@@ -114,7 +114,7 @@ This wiki contains **35 comprehensive documentation files** covering all aspects
     - Read-only schema visualization
     - Primary key and foreign key indicators
     - Interactive navigation to tables
-    - Multi-format export (PNG, SVG, JSON)
+    - Multi-format export (PNG, JSON)
 
 ### Advanced Features Section (4 pages)
 

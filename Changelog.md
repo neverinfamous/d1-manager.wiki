@@ -2,6 +2,49 @@
 
 Version history and updates for D1 Database Manager.
 
+## Version 1.1.1 (November 30, 2025)
+
+**Status:** Production/Stable
+
+### Added
+- **Database Search Filter** - Quickly find databases by name with search box on database list page
+
+### Changed
+- **TypeScript Strictest Mode** - Achieved full compliance with TypeScript's strictest compiler options
+  - `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess` fully enforced
+  - Zero errors across frontend and worker codebases
+  - Improved type safety for API responses and state management
+
+### Fixed
+- **Insert Row NOT NULL Constraint** - Fixed insert failing with "NOT NULL constraint failed" for columns with default values
+  - Columns with NOT NULL + default are now omitted from INSERT so SQLite applies the default
+  - Previously failed because NULL was explicitly inserted instead of omitting the column
+- **WAF-Blocked Request Error Handling** - Improved error messages when Cloudflare WAF blocks requests
+  - 403 Forbidden now shows friendly message instead of JSON parse error
+  - Handles cases where WAF returns HTML error page instead of JSON
+- **Database Rename** - Fixed rename operation failing with "Database operation failed" error
+  - Updated to use D1's new multi-step import API (init → upload → ingest → poll)
+  - Added proper handling for immediate export completion on small databases
+- **Database Upload (JSON)** - Fixed database upload failing when importing JSON format files
+- **Foreign Key Visualizer/Editor** - Fixed multiple issues preventing FK operations:
+  - Edges now render properly between tables (added ReactFlow Handle components)
+  - Edit/Delete panel repositioned to be visible and clickable
+  - Fixed constraint parsing for column names with underscores (e.g., `user_email`)
+  - Fixed table recreation regex for quoted identifiers and CONSTRAINT prefix
+  - Removed broken Controls/MiniMap components causing layout issues
+  - Added dashed line styling for ON UPDATE actions
+  - Added hint: "Click on a line/edge to edit or delete a constraint"
+  - Added tooltip for Add FK button
+- **ER Diagram** - Removed non-functional SVG export, removed MiniMap, improved Legend styling
+- **Circular Dependency Detector** - Custom dark-mode controls, fixed navigation button
+- **FTS5 Search** - Fixed regex escaping bug in query sanitizer that caused "Invalid regular expression" errors
+- **Porter Stemmer Tokenizer** - Fixed tokenizer constructor error by properly wrapping unicode61
+- **FTS5 "Convert Table" Button** - Now only appears when there are regular tables AND no existing FTS5 tables
+- **Advanced Tokenizer Configuration** - Section now properly shows/hides based on tokenizer capabilities
+- **Accessibility Improvements** - Fixed form field label associations in Convert Table, FTS5 Schema Designer, and Schema Designer dialogs
+
+---
+
 ## Version 1.1.0 (November 27, 2025)
 
 **Status:** Production/Stable
@@ -182,7 +225,7 @@ See **[[Contributing Guide]]** for how to contribute.
 
 ---
 
-**Current Version:** 1.1.0  
-**Last Updated:** November 27, 2025  
+**Current Version:** 1.1.1  
+**Last Updated:** November 30, 2025  
 **Status:** Production/Stable
 

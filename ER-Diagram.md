@@ -11,7 +11,7 @@ The ER (Entity-Relationship) Diagram provides a read-only, visual representation
 - **Primary & Foreign Key Indicators** - 🔑 for primary keys, 🔗 for foreign keys
 - **Interactive Navigation** - Click tables to view their data
 - **Multiple Layouts** - Hierarchical (top-down) and force-directed (clustered)
-- **Multi-Format Export** - PNG images, SVG vectors, and JSON data
+- **Multi-Format Export** - PNG images and JSON data
 - **Color-Coded Relationships** - Visual distinction by CASCADE, RESTRICT, SET NULL
 - **Read-Only Mode** - Focused on understanding, not editing
 - **Zoom & Pan Controls** - Navigate large schemas easily
@@ -154,17 +154,10 @@ Use the layout selector in the top-left control panel to toggle between layouts.
 
 ### Navigation Controls
 
-**ReactFlow Built-In Controls:**
-- **Zoom In** - Click (+) button or scroll up
-- **Zoom Out** - Click (-) button or scroll down
-- **Fit View** - Click fit button (⊡) to see all nodes
+**Navigation:**
+- **Zoom In/Out** - Use mouse wheel or scroll gestures
 - **Pan** - Click and drag on empty space
-- **MiniMap** - Small overview map in bottom-left
-
-**Zoom Range:**
-- Minimum: 0.1x (10% - see entire large schema)
-- Maximum: 2x (200% - detailed view)
-- Smooth zoom with mouse wheel
+- **Zoom Range** - 0.1x (10%) to 2x (200%)
 
 ### Table Navigation
 
@@ -179,20 +172,6 @@ Use the layout selector in the top-left control panel to toggle between layouts.
 - Navigate between related tables
 - Verify data relationships
 - Inspect specific columns
-
-### MiniMap
-
-Small overview map showing:
-- Entire graph at a glance
-- Current viewport (highlighted rectangle)
-- Node positions (simplified)
-- Click to jump to area
-
-**MiniMap Features:**
-- Auto-hides on small screens
-- Drag viewport rectangle to pan
-- Click area to center viewport
-- Always shows full schema
 
 ## Export Options
 
@@ -218,30 +197,6 @@ Exports the current diagram view as a high-quality PNG image.
 - Embedding in wikis
 
 **File Size:** Typically 100KB - 2MB depending on schema complexity
-
-### SVG Vector Export
-
-Exports as scalable SVG with embedded PNG image.
-
-**Process:**
-1. Click **"Export as SVG"** button
-2. Captures canvas as PNG
-3. Embeds in SVG wrapper
-4. Downloads as `{database-name}-er-diagram.svg`
-
-**Specifications:**
-- Format: SVG (Scalable Vector Graphics)
-- Embedded: High-resolution PNG bitmap
-- Scalable: No quality loss when resizing
-- Includes: XML metadata (title, dimensions)
-
-**Best For:**
-- Professional documentation
-- Print materials (scales infinitely)
-- Design software import
-- Web embedding
-
-**Note:** The SVG contains an embedded PNG (hybrid approach) rather than pure vector paths. This ensures visual consistency while maintaining scalability.
 
 ### JSON Data Export
 
@@ -292,7 +247,7 @@ Exports complete schema metadata as structured JSON.
   ],
   "metadata": {
     "exportDate": "2025-11-04T12:00:00.000Z",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "layoutType": "hierarchical"
   }
 }
@@ -438,7 +393,7 @@ CREATE TABLE employees (
 4. Note RESTRICT edges for protected relationships
 
 **For Documentation:**
-1. Export as SVG for technical documentation
+1. Export as PNG for technical documentation
 2. Export as JSON for automated documentation tools
 3. Include diagram in onboarding materials
 4. Update diagrams when schema changes
@@ -504,12 +459,11 @@ wrangler d1 execute <db-name> --remote --command "PRAGMA foreign_key_list(table_
 **Solutions:**
 1. Switch to hierarchical layout
 2. Zoom out to see full schema
-3. Use minimap to navigate
-4. Consider breaking database into smaller databases
+3. Consider breaking database into smaller databases
 
 ### Export Fails
 
-**PNG/SVG Export Issues:**
+**PNG Export Issues:**
 
 **Problem:** "Failed to export" error
 **Solution:**
@@ -625,7 +579,7 @@ See **[[API Reference]]** for complete documentation.
 |---------|-----------|---------------|
 | **Purpose** | Visualization & documentation | Interactive editing |
 | **Editable** | No (read-only) | Yes (add/modify/delete FKs) |
-| **Export** | PNG, SVG, JSON | None |
+| **Export** | PNG, JSON | None |
 | **Navigation** | Click to view table data | Optional callback |
 | **Focus** | Understanding schema | Managing constraints |
 | **Node Display** | All columns with PK/FK icons | First 10 columns |

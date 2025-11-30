@@ -4,6 +4,16 @@ Type-aware filtering with SQL WHERE clauses for precise data browsing.
 
 ## Overview
 
+D1 Manager provides **filtering at every level**:
+
+| Level | Location | Features |
+|-------|----------|----------|
+| **Databases** | Database list page | Search by name, instant results |
+| **Tables** | Table list view | Search by name, partial matching |
+| **Rows** | Table data view | Type-aware operators, SQL WHERE clauses |
+
+This page covers **row-level filtering** - the most powerful filtering capability. For database and table search, see [[Database Management]] and [[Table Operations]].
+
 Row-level filtering allows you to search and filter table data using type-aware operators that generate SQL WHERE clauses on the backend. This provides:
 
 - **Precise Filtering** - Find exactly what you need

@@ -58,7 +58,7 @@ Want to implement a feature? See **[[Contributing Guide]]** for guidelines.
 
 ---
 
-**Version:** 1.1.0  
-**Last Updated:** November 27, 2025  
+**Version:** 1.1.1  
+**Last Updated:** November 30, 2025  
 **Status:** Active Development
 

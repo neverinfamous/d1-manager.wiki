@@ -44,14 +44,18 @@ On the home page, you'll see database cards showing:
 - File size
 - Number of tables
 
+**💡 Tip:** Use the **search box** to quickly filter databases by name - great when you have many databases!
+
 **Try it:** Click on any database card to explore its tables.
 
 ### 2. View Tables
 
 Inside a database, you'll see:
 - List of all tables
-- Search bar to filter tables
+- **Search bar** to filter tables by name
 - Quick actions (Browse, Schema, Export)
+
+**💡 Tip:** Type in the search bar to instantly filter tables - partial matches work too!
 
 **Try it:** Click the "Browse" button on any table to view its data.
 

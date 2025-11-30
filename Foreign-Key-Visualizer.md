@@ -120,14 +120,8 @@ posts ──CASCADE──> users
 **Pan & Zoom:**
 - **Mouse Wheel** - Zoom in/out
 - **Click & Drag** - Pan across graph
-- **Mini-map** - Navigate large graphs
-- **Fit View** - Reset to see all nodes
 
-**Controls:**
-- Zoom In (+)
-- Zoom Out (-)
-- Fit View (⊡)
-- Lock/Unlock (🔒)
+**Tip:** Click on a relationship line (edge) to edit or delete a constraint.
 
 **Background:**
 - Dotted grid pattern
@@ -757,7 +751,6 @@ Solution: Add UNIQUE constraint or use a different column
 **Solution:**
 - Zoom in/out to see all edges
 - Switch to hierarchical layout
-- Use mini-map to navigate
 - Click on node to highlight connections
 
 ## Limitations
