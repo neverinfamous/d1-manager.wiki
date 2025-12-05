@@ -4,30 +4,64 @@ Comprehensive guide to the undo and rollback system in D1 Database Manager.
 
 ## Overview
 
-The **Undo/Rollback System** provides safety and confidence when performing destructive operations by automatically capturing snapshots before changes are made. This allows you to quickly restore dropped tables, deleted columns, or removed rows with a single click.
+The **Undo/Rollback System** (also called "Quick Restore") provides safety and confidence when performing destructive operations by automatically capturing snapshots before changes are made. This allows you to quickly restore dropped tables, deleted columns, or removed rows with a single click.
 
 **Key Features:**
 - 🕐 **10-Operation History** - Last 10 operations per database
 - 📸 **Automatic Snapshots** - Captures table schemas, indexes, and data
 - 🗄️ **Per-Database Storage** - Undo history stored in metadata database
 - 🌍 **Global Undo Button** - Badge count shows available operations
-- 📋 **Detailed History Dialog** - View all past operations with timestamps
+- 📋 **Unified Backup & Restore Hub** - Combined view of undo history and R2 backups
 - ⚡ **Smart Restoration** - Conflict detection and clear warnings
+
+## Quick Restore vs R2 Backups
+
+D1 Manager offers two complementary backup systems, both accessible from the **Backup & Restore Hub**:
+
+| Feature | Quick Restore (Undo) | R2 Backups |
+|---------|---------------------|------------|
+| **Purpose** | Recover from accidental deletions | Full database recovery |
+| **Scope** | Individual tables, columns, rows | Entire database |
+| **Storage** | Metadata database (D1) | R2 cloud storage |
+| **Retention** | Last 10 operations per database | Unlimited (depends on R2 storage) |
+| **Best For** | "Oops" moments, quick recovery | Disaster recovery, point-in-time restores |
+| **Automatic** | Yes, on destructive operations | Manual or before specific operations |
+| **FTS5 Support** | Yes | No (D1 export API limitation) |
+
+**Recommendation**: Use Quick Restore for recent mistakes and R2 Backups for critical data protection.
 
 ## Supported Operations
 
 ### DROP TABLE
-When you delete a table, D1 Manager captures:
+When you delete a table (regular or FTS5 virtual table), D1 Manager captures:
 - ✅ Complete table schema (CREATE statement)
 - ✅ All indexes
 - ✅ All data rows
 - ✅ Table metadata
+
+**Sources:**
+- Manual table deletion from Tables view
+- FTS5 table deletion from FTS5 Manager
+- FTS5 table deleted during "Convert to Regular Table" operation
 
 **Restoration:**
 - Recreates the table with exact schema
 - Restores all indexes
 - Restores all data rows
 - Warns if table name already exists
+
+### STRICT Mode Conversion
+When you convert a table to STRICT mode, D1 Manager captures:
+- ✅ Original non-STRICT table schema
+- ✅ All indexes
+- ✅ All data rows
+
+**Note:** STRICT mode conversion drops the original table and creates a new STRICT version. The undo snapshot allows you to restore the original non-STRICT table if needed.
+
+**Restoration:**
+- Restores the original non-STRICT table
+- Restores all original data
+- Useful if STRICT mode causes compatibility issues
 
 ### DROP COLUMN
 When you delete a column, D1 Manager captures:
@@ -55,9 +89,9 @@ When you delete rows, D1 Manager captures:
 
 ## Using the Undo System
 
-### Global Undo Button
+### Global Backup & Restore Button
 
-Located in the application header:
+Located in the application header, **always visible**:
 
 ```
 ┌────────────────────────────────────┐
@@ -66,17 +100,37 @@ Located in the application header:
 ```
 
 **Badge Count:**
-- Shows number of available undo operations for current database
+- When viewing a database/table: Shows undo count for that database
+- On database list view: Shows total undo count across all databases
 - Updates automatically after destructive operations
-- Click to open undo history dialog
+- Click to open the **Backup & Restore Hub**
 
-### Undo History Dialog
-
-**View All Operations:**
+**From List View:**
+When clicking the undo button from the database list view, a database picker dialog appears:
 
 ```
 ┌─────────────────────────────────────────────────┐
-│ Undo History for database: my-database          │
+│ Select Database                                  │
+├─────────────────────────────────────────────────┤
+│ 🗄️ production-db                    3 items     │
+│ 🗄️ staging-db                       1 item      │
+│ 🗄️ test-db                          No history  │
+└─────────────────────────────────────────────────┘
+```
+
+This allows you to view any database's backup & restore options without navigating to it first.
+
+### Backup & Restore Hub
+
+The hub provides a **tabbed interface** with two sections:
+
+**Tab 1: Quick Restore (Undo History)**
+
+```
+┌─────────────────────────────────────────────────┐
+│ 🗄️ Backup & Restore - my-database              │
+├─────────────────────────────────────────────────┤
+│ [Quick Restore]  [R2 Backups]                   │
 ├─────────────────────────────────────────────────┤
 │ ⬇ DROP_TABLE: users                             │
 │   Dropped table 'users' with 152 rows           │
@@ -93,7 +147,29 @@ Located in the application header:
 │   November 4, 2025 at 12:00 PM                  │
 │   [Restore]                                     │
 └─────────────────────────────────────────────────┘
-│ [Clear All History]                             │
+│ [Clear History]                        [Close]  │
+└─────────────────────────────────────────────────┘
+```
+
+**Tab 2: R2 Backups**
+
+```
+┌─────────────────────────────────────────────────┐
+│ 🗄️ Backup & Restore - my-database              │
+├─────────────────────────────────────────────────┤
+│ [Quick Restore]  [R2 Backups]                   │
+├─────────────────────────────────────────────────┤
+│ [2 selected]     [Download] [Delete]            │
+├─────────────────────────────────────────────────┤
+│ ☑ [Manual Backup] Dec 3, 2025, 9:15 AM          │
+│   Size: 2.4 MB                                  │
+│   [⬇] [🗑] [Restore]                            │
+├─────────────────────────────────────────────────┤
+│ ☑ [Before Rename] Dec 2, 2025, 3:30 PM          │
+│   Size: 2.1 MB                                  │
+│   [⬇] [🗑] [Restore]                            │
+└─────────────────────────────────────────────────┘
+│ [Refresh]                              [Close]  │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -499,8 +575,9 @@ Undo snapshots contain full row data:
 - Badge in `App.tsx` header - Shows undo count
 
 **Integration:**
-- `DatabaseView.tsx` - Notifies after table deletion
+- `DatabaseView.tsx` - Notifies after table deletion, STRICT mode conversion
 - `TableView.tsx` - Notifies after row/column deletion
+- `FTS5Manager.tsx` - Notifies after FTS5 table deletion
 - `onUndoableOperation()` callback - Refreshes undo count
 
 ## Performance Considerations

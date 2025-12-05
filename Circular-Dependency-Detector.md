@@ -467,7 +467,6 @@ SELECT * FROM pragma_foreign_key_list('table_name');
 - **[[Foreign Key Dependencies]]** - Pre-deletion dependency analysis
 - **[[Foreign Key Navigation]]** - Navigate between related tables
 - **[[Cascade Impact Simulator]]** - Detailed deletion impact preview
-- **[[Constraint Validator]]** - Check data integrity violations
 
 ## Next Steps
 

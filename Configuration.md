@@ -84,6 +84,21 @@ binding = "DB"
 database_name = "d1-manager-metadata"
 database_id = "your-database-id-here"
 
+# R2 Backup Bucket (optional - enables cloud backups)
+[[r2_buckets]]
+binding = "BACKUP_BUCKET"
+bucket_name = "d1-manager-backups"
+
+# Durable Objects for async backup processing
+[[durable_objects.bindings]]
+name = "BACKUP_DO"
+class_name = "BackupDO"
+script_name = "d1-manager"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["BackupDO"]
+
 # Observability
 [observability]
 enabled = true
@@ -134,6 +149,25 @@ zone_name = "yourdomain.com"         # Cloudflare zone
 binding = "DB"                                    # Binding name
 database_name = "d1-manager-metadata"             # Database name
 database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxx"  # Database UUID
+```
+
+**r2_buckets** - R2 storage for backups (optional)
+```toml
+[[r2_buckets]]
+binding = "BACKUP_BUCKET"                         # Binding name
+bucket_name = "d1-manager-backups"                # R2 bucket name
+```
+
+**durable_objects** - Async backup processing (required if using R2)
+```toml
+[[durable_objects.bindings]]
+name = "BACKUP_DO"
+class_name = "BackupDO"
+script_name = "d1-manager"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["BackupDO"]
 ```
 
 **observability** - Logging and monitoring

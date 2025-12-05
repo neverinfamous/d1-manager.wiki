@@ -6,12 +6,14 @@ Complete guide to managing Cloudflare D1 databases with D1 Database Manager.
 
 D1 Manager provides comprehensive database management capabilities:
 
-- 📋 List and browse all databases
+- 📋 Grid/List database views with search, badges (FTS5), and color tags
 - ➕ Create new databases
-- ✏️ Rename databases (with migration)
-- 🗑️ Delete databases
+- ✏️ Rename databases (migration-based with automatic safety backups)
+- 🗑️ Delete databases (with optional R2 safety backup)
+- ☁️ **R2 Backup/Restore + Backup Hub** - Cloud backups with multi-select restore/download and orphaned-backup visibility
+- ⏰ **Scheduled R2 Backups** - Daily/weekly/monthly schedules with next-run/last-run tracking
 - 📦 Bulk operations (download, delete, optimize)
-- 📤 Upload/import SQL files
+- 📤 Upload/import SQL files (upload or paste)
 - ⚡ Optimize database performance
 
 ## Database List View
@@ -36,9 +38,9 @@ Showing 3 of 12 databases matching "prod"
 
 This is particularly useful when managing many databases, helping you quickly locate specific databases without scrolling through a long list.
 
-### Database Cards
+### Database Cards and List View
 
-Each database is displayed as a card showing:
+Toggle between grid and list layouts. Each database entry shows:
 
 ```
 ┌─────────────────────────────────┐
@@ -53,19 +55,21 @@ Each database is displayed as a card showing:
 └─────────────────────────────────┘
 ```
 
-**Card Information:**
+**Card/List Information:**
 - **Checkbox** - For bulk operations
 - **Name** - Database name
-- **Badge** - Version (production/alpha/beta)
+- **Badges** - FTS5 indicator, replication, STRICT/FTS5 counts, version
+- **Color** - Custom color tag (where set)
 - **UUID** - Unique identifier
 - **Created** - Creation date
 - **Size** - Database file size
 - **Tables** - Number of tables
 
-**Quick Actions:**
-- **Browse** - View tables
-- **Query** - Open SQL console
-- **Rename** - Rename the database
+**Quick Actions (grid and list):**
+- **Browse / Query / Rename / Clone** - Primary actions
+- **Import / Download / Optimize / Delete** - Secondary actions
+- **Backup/Restore (R2)** - Create or restore backups (when R2 is configured)
+- **Backup & Restore Hub** - Open unified hub to see undo + R2 backups (includes backup counts and orphaned backups)
 
 ### Multi-Select
 
@@ -120,7 +124,7 @@ Content-Type: application/json
 
 ## Renaming a Database
 
-D1 doesn't natively support database renaming, so D1 Manager uses a migration-based approach.
+D1 doesn't natively support database renaming, so D1 Manager uses a migration-based approach with built-in safety backups (undo snapshot and optional R2 backup).
 
 ### Rename Process
 
@@ -135,11 +139,11 @@ D1 doesn't natively support database renaming, so D1 Manager uses a migration-ba
 
 ### How to Rename
 
-1. Click **"Rename"** button on database card
+1. Click **"Rename"** on a database card or row (grid/list)
 2. Review the important warnings
-3. **Download a backup** (strongly recommended)
+3. Choose backup option (R2 backup, download, or skip) — automatic R2 backup is recommended
 4. Enter the new database name
-5. Check the confirmation: "I have backed up this database"
+5. Check the confirmation boxes
 6. Click **"Rename Database"**
 
 ### Progress Tracking
@@ -210,14 +214,12 @@ See **[[FTS5-Full-Text-Search]]** for more information about FTS5 tables.
 
 ### Backup Before Rename
 
-Click **"Download Backup Now"** to export the database as SQL:
+You have two backup options before renaming:
 
-```sql
--- Downloads: my-database.sql
-CREATE TABLE users (...);
-INSERT INTO users VALUES (...);
--- ... all tables and data
-```
+- **Automatic R2 backup (recommended)** — shown inline in the dialog; stored in R2 with `Before Rename` source tag and visible in the Backup & Restore hub (including orphaned backups)
+- **Download backup** — export as SQL for an offline copy
+
+See **[[R2-Backup-Restore]]** for complete backup documentation.
 
 ### Rollback on Failure
 
@@ -245,6 +247,7 @@ Content-Type: application/json
 2. Click **"Delete Selected"**
 3. Review the confirmation dialog
 4. Click **"Delete Database"**
+5. (Optional, recommended) Create an R2 backup from the dialog before confirming
 
 ### Delete Multiple Databases
 
@@ -264,6 +267,10 @@ Deleting database 3 of 3...
 ```
 
 Progress bar shows completion percentage.
+
+**Safety Backups:**
+- Delete dialogs offer an R2 backup option (when configured) and automatically create an undo snapshot
+- Backups appear in the Backup & Restore hub with `Delete Database` source tags, including orphaned backups for deleted databases
 
 ### Protected System Database
 
@@ -600,6 +607,7 @@ test-app-main
    - On-demand for development
 
 3. **Backup Methods:**
+   - **R2 Cloud Backup** - Recommended for production (see [[R2-Backup-Restore]])
    - Bulk download as ZIP
    - Individual SQL exports
    - Wrangler CLI exports

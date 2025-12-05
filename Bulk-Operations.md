@@ -252,6 +252,82 @@ File: additional-data.sql (1.2 MB)
 - ✅ **Validation**: SQL syntax validated before execution
 - 🔄 **Progress**: Upload progress shown during import
 
+### Clone Database
+
+Duplicate an entire database with all its tables and data.
+
+**Steps:**
+1. Find the database you want to clone
+2. Click the **"Clone"** button on the database card
+3. Enter a name for the new database
+4. Click **"Clone Database"**
+5. Wait for the clone to complete
+
+**Clone Dialog:**
+```
+┌─────────────────────────────────────────────┐
+│ 📋 Clone Database                           │
+├─────────────────────────────────────────────┤
+│ Create a copy of my-database with all its   │
+│ tables and data.                            │
+│                                             │
+│ New Database Name:                          │
+│ [my-database-copy                  ]        │
+│                                             │
+│ Lowercase letters, numbers, and hyphens     │
+│ only. Must start with a letter.             │
+│                                             │
+│ [Cancel] [Clone Database]                   │
+└─────────────────────────────────────────────┘
+```
+
+**Progress Tracking:**
+```
+Exporting source database...      10%
+Creating new database...          40%
+Importing data...                 60%
+Clone completed!                 100%
+```
+
+**What Gets Cloned:**
+- ✅ All tables (structure and data)
+- ✅ All indexes
+- ✅ Foreign key constraints
+- ✅ Check constraints
+- ❌ Database colors (metadata, not part of SQL dump)
+
+**FTS5 Limitation:**
+
+Databases containing FTS5 (Full-Text Search) virtual tables **cannot be cloned** due to Cloudflare D1's export API limitation.
+
+When attempting to clone an FTS5 database:
+```
+┌─────────────────────────────────────────────┐
+│ ⚠️ Cannot Clone FTS5 Database              │
+├─────────────────────────────────────────────┤
+│ This database contains 2 FTS5 table(s).     │
+│ Cloudflare D1's export API does not         │
+│ support virtual tables like FTS5.           │
+│                                             │
+│ To clone this database, first drop the      │
+│ FTS5 tables, clone, then recreate them.     │
+│                                             │
+│ [Cancel] [Clone Database] (disabled)        │
+└─────────────────────────────────────────────┘
+```
+
+**Workaround for FTS5 databases:**
+1. Navigate to the FTS5 tab in the source database
+2. Delete the FTS5 tables (note the configuration first)
+3. Clone the database
+4. Recreate the FTS5 tables in the cloned database
+
+**Use Cases:**
+- Create development/staging copies
+- Test schema changes safely
+- Create backups before major changes
+- Share database templates
+
 ## Table Bulk Operations
 
 ### Multi-Select Tables

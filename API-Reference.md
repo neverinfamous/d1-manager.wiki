@@ -1914,6 +1914,501 @@ DELETE /api/time-travel/:dbId/history/:id
 
 **See Also:** [[Time Travel]] for complete documentation.
 
+## R2 Backup Endpoints
+
+### List R2 Backups
+
+Get all R2 backups for a database.
+
+```http
+GET /api/r2-backup/:databaseId/list
+```
+
+**Parameters:**
+- `databaseId` (path) - Database UUID
+
+**Response:**
+```json
+{
+  "success": true,
+  "backups": [
+    {
+      "path": "backups/uuid/1701619200000.sql",
+      "databaseId": "a1b2c3d4-...",
+      "databaseName": "my-database",
+      "source": "manual",
+      "timestamp": 1701619200000,
+      "size": 2457600,
+      "uploaded": "2025-12-03T09:00:00.000Z"
+    }
+  ]
+}
+```
+
+### Create R2 Backup
+
+Backup a database to R2 storage.
+
+```http
+POST /api/r2-backup/:databaseId
+Content-Type: application/json
+
+{
+  "databaseName": "my-database",
+  "source": "manual"
+}
+```
+
+**Parameters:**
+- `databaseId` (path) - Database UUID
+
+**Body:**
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `databaseName` | string | Yes | Name of the database |
+| `source` | string | Yes | Backup source: `manual`, `rename_database`, `strict_mode`, `fts5_convert` |
+
+**Response:**
+```json
+{
+  "success": true,
+  "jobId": "r2_backup-abc123-xyz789"
+}
+```
+
+### Restore from R2 Backup
+
+Restore a database from an R2 backup.
+
+```http
+POST /api/r2-restore/:databaseId
+Content-Type: application/json
+
+{
+  "backupPath": "backups/uuid/1701619200000.sql"
+}
+```
+
+**Parameters:**
+- `databaseId` (path) - Database UUID
+
+**Body:**
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `backupPath` | string | Yes | Path to the backup in R2 |
+
+**Response:**
+```json
+{
+  "success": true,
+  "jobId": "r2_restore-abc123-xyz789"
+}
+```
+
+### Delete R2 Backup
+
+Delete a backup from R2 storage.
+
+```http
+DELETE /api/r2-backup/:databaseId/:timestamp
+```
+
+**Parameters:**
+- `databaseId` (path) - Database UUID
+- `timestamp` (path) - Backup timestamp identifier
+
+**Response:**
+```json
+{
+  "success": true
+}
+```
+
+### Bulk Delete R2 Backups
+
+Delete multiple backups from R2 storage at once.
+
+```http
+DELETE /api/r2-backup/:databaseId/bulk
+Content-Type: application/json
+```
+
+**Parameters:**
+- `databaseId` (path) - Database UUID
+
+**Request Body:**
+```json
+{
+  "timestamps": [1701619200000, 1701705600000]
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "result": {
+    "deleted": 2,
+    "failed": 0,
+    "errors": []
+  }
+}
+```
+
+**See Also:** [[R2-Backup-Restore]] for complete documentation.
+
+## Webhook Endpoints
+
+### List Webhooks
+
+Get all configured webhooks.
+
+```http
+GET /api/webhooks
+```
+
+**Response:**
+```json
+{
+  "webhooks": [
+    {
+      "id": "wh_abc123",
+      "name": "Slack Notifications",
+      "url": "https://hooks.slack.com/services/...",
+      "events": ["database_create", "job_failed"],
+      "enabled": true,
+      "created_at": "2025-12-01T10:00:00.000Z",
+      "updated_at": "2025-12-01T10:00:00.000Z"
+    }
+  ]
+}
+```
+
+### Create Webhook
+
+Create a new webhook configuration.
+
+```http
+POST /api/webhooks
+Content-Type: application/json
+```
+
+**Body:**
+```json
+{
+  "name": "My Webhook",
+  "url": "https://example.com/webhook",
+  "secret": "optional-hmac-secret",
+  "events": ["database_create", "database_delete", "job_failed"],
+  "enabled": true
+}
+```
+
+**Response:**
+```json
+{
+  "id": "wh_xyz789",
+  "name": "My Webhook",
+  "url": "https://example.com/webhook",
+  "events": ["database_create", "database_delete", "job_failed"],
+  "enabled": true,
+  "created_at": "2025-12-01T10:00:00.000Z",
+  "updated_at": "2025-12-01T10:00:00.000Z"
+}
+```
+
+### Get Webhook
+
+Get a single webhook by ID.
+
+```http
+GET /api/webhooks/:id
+```
+
+**Parameters:**
+- `id` (path) - Webhook ID
+
+### Update Webhook
+
+Update an existing webhook.
+
+```http
+PUT /api/webhooks/:id
+Content-Type: application/json
+```
+
+**Parameters:**
+- `id` (path) - Webhook ID
+
+**Body:**
+```json
+{
+  "name": "Updated Name",
+  "url": "https://new-endpoint.com/webhook",
+  "events": ["job_failed", "batch_complete"],
+  "enabled": false
+}
+```
+
+### Delete Webhook
+
+Delete a webhook.
+
+```http
+DELETE /api/webhooks/:id
+```
+
+**Parameters:**
+- `id` (path) - Webhook ID
+
+### Test Webhook
+
+Send a test payload to verify webhook connectivity.
+
+```http
+POST /api/webhooks/:id/test
+```
+
+**Parameters:**
+- `id` (path) - Webhook ID
+
+**Response:**
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "statusText": "OK",
+  "responseBody": "ok"
+}
+```
+
+**Supported Events:**
+| Event | Description |
+|-------|-------------|
+| `database_create` | New database created |
+| `database_delete` | Database deleted |
+| `database_export` | Database export completed |
+| `database_import` | Database import completed |
+| `database_rename` | Database renamed |
+| `database_optimize` | Database optimized |
+| `table_create` | Table created |
+| `table_delete` | Table deleted |
+| `table_rename` | Table renamed |
+| `table_clone` | Table cloned |
+| `job_failed` | Any job fails |
+| `batch_complete` | Bulk operation completes |
+| `error_critical` | Critical error occurred |
+| `error_warning` | Warning logged |
+| `error_info` | Info logged |
+
+**Webhook Payload:**
+```json
+{
+  "event": "database_create",
+  "timestamp": "2025-12-01T10:00:00.000Z",
+  "data": {
+    "databaseId": "uuid-...",
+    "databaseName": "new-database",
+    "userEmail": "user@example.com"
+  }
+}
+```
+
+**HMAC Signature:**
+
+When a secret is configured, the webhook includes an `X-Webhook-Signature` header:
+
+```
+X-Webhook-Signature: sha256=<hex-encoded-hmac>
+```
+
+Verify with:
+```typescript
+import { createHmac } from 'crypto';
+
+const signature = createHmac('sha256', secret)
+  .update(JSON.stringify(payload))
+  .digest('hex');
+
+const expected = `sha256=${signature}`;
+const received = request.headers.get('X-Webhook-Signature');
+
+if (expected !== received) {
+  // Invalid signature
+}
+```
+
+**See Also:** [[Webhooks]] for complete documentation.
+
+## Drizzle ORM Endpoints
+
+Endpoints for Drizzle ORM operations including schema introspection, migration management, and schema validation.
+
+### Introspect Database Schema
+
+Generate Drizzle TypeScript schema from database.
+
+```http
+POST /api/drizzle/:dbId/introspect
+```
+
+**Parameters:**
+- `dbId` (path) - Database UUID
+
+**Response:**
+```json
+{
+  "result": {
+    "success": true,
+    "schema": "import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';\n\nexport const users = sqliteTable('users', {\n  id: integer('id').primaryKey({ autoIncrement: true }),\n  name: text('name').notNull()\n});",
+    "tables": [
+      {
+        "name": "users",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "drizzleType": "integer",
+            "isPrimaryKey": true,
+            "isAutoIncrement": true,
+            "isNotNull": true,
+            "defaultValue": null,
+            "isUnique": false
+          }
+        ],
+        "primaryKey": ["id"],
+        "foreignKeys": [],
+        "indexes": []
+      }
+    ]
+  },
+  "success": true
+}
+```
+
+### Get Migration Status
+
+Get applied Drizzle migrations history.
+
+```http
+GET /api/drizzle/:dbId/migrations
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "hasMigrationsTable": true,
+    "appliedMigrations": [
+      {
+        "id": 1,
+        "hash": "abc123def456",
+        "created_at": "2024-01-15T10:30:00.000Z"
+      }
+    ]
+  },
+  "success": true
+}
+```
+
+### Generate Migration Preview
+
+Preview migration SQL from schema changes.
+
+```http
+POST /api/drizzle/:dbId/generate
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "currentTables": ["users", "posts"],
+    "preview": "No changes detected",
+    "statements": []
+  },
+  "success": true
+}
+```
+
+### Push Schema Changes
+
+Push schema changes directly to database.
+
+```http
+POST /api/drizzle/:dbId/push
+Content-Type: application/json
+
+{
+  "statements": [
+    "CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT NOT NULL);"
+  ],
+  "dryRun": true
+}
+```
+
+**Parameters:**
+- `statements` (body) - Array of SQL statements to execute
+- `dryRun` (body) - If true, simulate without applying changes
+
+**Response:**
+```json
+{
+  "result": {
+    "results": [
+      {
+        "statement": "CREATE TABLE products ...",
+        "success": true
+      }
+    ],
+    "executedStatements": 1,
+    "totalStatements": 1,
+    "allSucceeded": true
+  },
+  "success": true
+}
+```
+
+### Check Schema
+
+Validate schema against current database state.
+
+```http
+POST /api/drizzle/:dbId/check
+Content-Type: application/json
+
+{
+  "schema": "import { sqliteTable } from 'drizzle-orm/sqlite-core'..."
+}
+```
+
+**Response:**
+```json
+{
+  "result": {
+    "databaseSchema": { "success": true, "tables": [...] },
+    "schemaValidation": { "valid": true, "errors": [] },
+    "tableCount": 5
+  },
+  "success": true
+}
+```
+
+### Export Schema
+
+Download generated schema as TypeScript file.
+
+```http
+GET /api/drizzle/:dbId/export
+```
+
+**Response:**
+- Content-Type: `text/plain; charset=utf-8`
+- Content-Disposition: `attachment; filename="schema.ts"`
+- Body: Generated TypeScript schema file
+
+**See Also:** [[Query Console]] for Drizzle Console UI documentation.
+
 ## Error Codes
 
 | Status Code | Description |

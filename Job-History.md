@@ -86,19 +86,61 @@ The following operations create job history entries:
 
 | Operation | Type Code | Description |
 |-----------|-----------|-------------|
+| Database Create | `database_create` | Create a new D1 database |
 | Database Export | `database_export` | Bulk download of databases as SQL |
 | Database Import | `database_import` | Import SQL file to database |
-| Database Delete | `database_delete` | Bulk database deletion |
+| Database Delete | `database_delete` | Delete a database |
 | Database Rename | `database_rename` | Migration-based database rename |
 | Database Optimize | `database_optimize` | Run ANALYZE on databases |
 
-### Table Operations (Future)
+### Table Operations
 
 | Operation | Type Code | Description |
 |-----------|-----------|-------------|
 | Table Export | `table_export` | Export tables as SQL/CSV |
-| Table Delete | `table_delete` | Bulk table deletion |
-| Table Clone | `table_clone` | Bulk table cloning |
+| Table Delete | `table_delete` | Delete a table |
+| Table Rename | `table_rename` | Rename a table |
+| Table Clone | `table_clone` | Clone a table |
+| Row Delete | `row_delete` | Delete rows from a table |
+
+### Column Operations
+
+| Operation | Type Code | Description |
+|-----------|-----------|-------------|
+| Column Add | `column_add` | Add a new column to a table |
+| Column Rename | `column_rename` | Rename an existing column |
+| Column Modify | `column_modify` | Modify column type or constraints |
+| Column Delete | `column_delete` | Delete a column from a table |
+
+### Foreign Key Operations
+
+| Operation | Type Code | Description |
+|-----------|-----------|-------------|
+| Foreign Key Add | `foreign_key_add` | Add a foreign key constraint |
+| Foreign Key Modify | `foreign_key_modify` | Modify an existing foreign key |
+| Foreign Key Delete | `foreign_key_delete` | Remove a foreign key constraint |
+
+### FTS5 Operations
+
+| Operation | Type Code | Description |
+|-----------|-----------|-------------|
+| FTS5 Create | `fts5_create` | Create a new FTS5 virtual table |
+| FTS5 Create from Table | `fts5_create_from_table` | Create FTS5 from existing table |
+| FTS5 Delete | `fts5_delete` | Delete an FTS5 table |
+| FTS5 Rebuild | `fts5_rebuild` | Rebuild FTS5 index |
+| FTS5 Optimize | `fts5_optimize` | Optimize FTS5 index for better performance |
+
+### Index Operations
+
+| Operation | Type Code | Description |
+|-----------|-----------|-------------|
+| Index Create | `index_create` | Create an index from Performance tab recommendations |
+
+### Other Operations
+
+| Operation | Type Code | Description |
+|-----------|-----------|-------------|
+| Undo Restore | `undo_restore` | Restore from undo snapshot |
 
 ## Example Job Card
 
@@ -143,6 +185,37 @@ Timeline for Job: database_export-abc123-xyz789
    Processed: 3 of 4, Errors: 1
 ```
 
+## Error Messages for Failed Jobs
+
+Failed jobs display detailed error messages directly in the job card, making the Job History an effective error log for troubleshooting.
+
+**Example Failed Job Card:**
+
+```
+┌─────────────────────────────────────────────────────┐
+│ 🔗 Foreign Key Add                                  │
+│ my-database                                         │
+│                                                     │
+│ ❌ Failed                                           │
+│                                                     │
+│ Started: 2 minutes ago                              │
+│ Errors: 1                                           │
+│                                                     │
+│ ┌─────────────────────────────────────────────────┐ │
+│ │ ❌ Cannot add foreign key: 5 rows in "orders"  │ │
+│ │    reference non-existent rows in "customers"  │ │
+│ └─────────────────────────────────────────────────┘ │
+│                                                     │
+│ Job ID: foreign_key_add-abc123-xyz789               │
+└─────────────────────────────────────────────────────┘
+```
+
+Error messages are captured from the backend operation and stored with the job record, providing:
+
+- **Immediate visibility** - No need to check server logs
+- **Actionable context** - Specific details about what went wrong
+- **Historical record** - Past errors can be reviewed anytime
+
 ## Known Limitations
 
 ### FTS5 Export Limitation
@@ -172,17 +245,24 @@ Job history is stored in the `d1-manager-metadata` database:
 CREATE TABLE bulk_jobs (
   job_id TEXT PRIMARY KEY,
   database_id TEXT NOT NULL,
+  -- Operation types:
+  -- Database: 'database_create', 'database_export', 'database_import', 'database_delete', 'database_rename', 'database_optimize'
+  -- Table: 'table_export', 'table_delete', 'table_rename', 'table_clone', 'row_delete'
+  -- Column: 'column_add', 'column_rename', 'column_modify', 'column_delete'
+  -- Foreign Key: 'foreign_key_add', 'foreign_key_modify', 'foreign_key_delete'
+  -- FTS5: 'fts5_create', 'fts5_create_from_table', 'fts5_delete', 'fts5_rebuild', 'fts5_optimize'
+  -- Other: 'constraint_fix', 'undo_restore'
   operation_type TEXT NOT NULL,
-  status TEXT NOT NULL,
+  status TEXT NOT NULL, -- 'queued', 'running', 'completed', 'failed', 'cancelled'
   total_items INTEGER,
   processed_items INTEGER,
   error_count INTEGER,
-  current_item TEXT,
   percentage REAL DEFAULT 0,
   started_at DATETIME,
   completed_at DATETIME,
   user_email TEXT,
-  metadata TEXT
+  metadata TEXT, -- JSON object for operation-specific data
+  error_message TEXT -- Error message for failed jobs
 );
 ```
 

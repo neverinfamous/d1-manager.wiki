@@ -2,63 +2,104 @@
 
 Planned features and improvements for D1 Database Manager.
 
-## Completed Features ✅
+## ✅ Completed in v2.0.0
 
-See **README.md** in the main repository for the complete list of implemented features.
+### Major Features
+- ✅ **Drizzle ORM Console** - Introspect, migrate, push, and export TypeScript schemas
+- ✅ **Scheduled R2 Backups** - Daily/weekly/monthly automated backups with cron triggers
+- ✅ **Metrics Dashboard** - Query volume, latency, rows read, and storage trends via GraphQL Analytics
+- ✅ **Unified Backup & Restore Hub** - Undo history and R2 backups in one dialog with bulk operations
+- ✅ **Comprehensive Safety Backups** - Automatic backups for delete, rename, STRICT mode, FTS5 convert
+- ✅ **SQL Formatter & Autocomplete Toggle** - One-click formatting and preference persistence
+- ✅ **Table-Level R2 Backup/Restore** - Backup/restore individual tables from table cards
+- ✅ **STRICT Mode Enhancements** - Create with STRICT mode, pre-conversion validation
+- ✅ **Generated Column Support** - STORED/VIRTUAL computed columns
+- ✅ **Create All Indexes Button** - One-click apply all recommendations
 
-**Highlights:**
-- ✅ Full database CRUD operations
-- ✅ Advanced table management
-- ✅ Query console with history
-- ✅ Row-level filtering
-- ✅ Foreign key dependency analysis
-- ✅ **Cascade Impact Simulator** (v1.0.0)
-- ✅ **Undo/Rollback System** (v1.0.0)
-- ✅ **Foreign Key Visualizer/Editor** (v1.0.0)
-- ✅ **ER Relationship Diagram** (v1.0.0)
-- ✅ **FTS5 Full-Text Search** (v1.0.0)
-- ✅ **Constraint Validator** (v1.0.0)
-- ✅ **Index Analyzer** (v1.0.0)
-- ✅ Cross-database search
-- ✅ Database comparison
-- ✅ Migration wizard
-- ✅ Column management
-- ✅ Bulk operations
-- ✅ Theme support
-- ✅ **Advanced Row Filters** - OR logic, BETWEEN, IN operators, preset templates
-- ✅ **Foreign Key Navigation** - Direct navigation between tables with breadcrumbs
-- ✅ **Circular Dependency Detector** - DFS-based cycle detection with severity classification
-- ✅ **Job History** - Track bulk operations with event timelines
-- ✅ **Time Travel** - Database bookmarks, checkpoint history, and CLI restore guidance
-- ✅ **Read Replication** (v1.1.0) - Enable/disable global read replicas with D1 Sessions API info
+### Performance
+- ✅ **ER Diagram Optimization** - Single API call instead of N+1 (60-70% faster)
+- ✅ **Comprehensive Client-Side Caching** - 5-minute TTL for tables, schemas, FKs, indexes
+- ✅ **Parallel Batch Processing** - Index Analyzer processes 5 tables at a time
 
-## Planned Features (Prioritized)
+### UI/UX
+- ✅ **Database & Table List Views** - Toggle between grid and sortable list views
+- ✅ **Fullscreen Mode for Graphs** - FK Editor and ER Diagram fullscreen toggle
+- ✅ **Sticky Navigation** - Fixed header with backdrop blur
+- ✅ **Expanded Color Picker** - 27 colors organized by hue family
+- ✅ **Always-Visible Undo History** - Header badge with total undo count
 
-### 1. Dependency Export ⭐⭐
+---
+
+## 🚧 Planned Features (Prioritized)
+
+### 1. Cloudflare Workers VPC Support ⭐⭐⭐
+
+**Benefit:** High  
+**Difficulty:** 🟡 Medium  
+**Priority:** Next Release
+
+Connect D1 databases to Cloudflare Workers VPC for secure private network access.
+
+**Planned Features:**
+- VPC configuration in wrangler.toml
+- UI indicators for VPC-connected databases
+- Documentation for VPC setup and troubleshooting
+
+### 2. Dependency Export ⭐⭐
 
 **Benefit:** Low-Medium  
 **Difficulty:** 🟢 Low
 
-Export schema relationships as JSON or documentation files.
+Export schema relationships as JSON or documentation files for external tools.
 
-### 2. Force Delete Mode ⭐
+### 3. Force Delete Mode ⭐
 
 **Benefit:** Low  
 **Difficulty:** 🟢 Low
 
-Developer-only toggle to bypass FK constraints (with audit logging).
+Developer-only toggle to bypass FK constraints with audit logging in job history.
 
-## Feature Requests
+### 4. AI-Assisted Query Optimization ⭐⭐
 
-Have an idea? [Open a discussion](https://github.com/neverinfamous/d1-manager/discussions) on GitHub!
+**Benefit:** Medium  
+**Difficulty:** 🟡 Medium
 
-## Contributing
-
-Want to implement a feature? See **[[Contributing Guide]]** for guidelines.
+Suggest query optimizations based on execution plans and index analysis.
 
 ---
 
-**Version:** 1.1.1  
-**Last Updated:** November 30, 2025  
+## 💡 Feature Requests
+
+Have an idea? [Open a discussion](https://github.com/neverinfamous/d1-manager/discussions) on GitHub!
+
+### Community Requested
+- Real-time collaboration (multi-user editing)
+- Database versioning and branching
+- Query performance profiler
+- Custom dashboard widgets
+- Mobile app companion
+
+---
+
+## 🔄 Recent Changes
+
+See **[[Changelog]]** for detailed version history.
+
+---
+
+## 🤝 Contributing
+
+Want to implement a feature? See **[[Contributing Guide]]** for guidelines.
+
+### Good First Issues
+- Documentation improvements
+- UI/UX enhancements
+- Additional export formats
+- Accessibility improvements
+
+---
+
+**Version:** 2.0.0  
+**Last Updated:** December 5, 2025  
 **Status:** Active Development
 

@@ -126,7 +126,37 @@ wrangler d1 execute d1-manager-metadata --remote --command="SELECT name FROM sql
 
 You should see tables including: `query_history`, `saved_queries`, and `undo_history`.
 
-### Step 5: Set Up Cloudflare Access
+### Step 5: Set Up R2 Backup Bucket (Optional)
+
+To enable database backups to R2 storage:
+
+```bash
+# Create the R2 bucket
+npx wrangler r2 bucket create d1-manager-backups
+```
+
+Add R2 and Durable Object configuration to your `wrangler.toml`:
+
+```toml
+# R2 Backup Bucket
+[[r2_buckets]]
+binding = "BACKUP_BUCKET"
+bucket_name = "d1-manager-backups"
+
+# Durable Objects for async backup processing
+[[durable_objects.bindings]]
+name = "BACKUP_DO"
+class_name = "BackupDO"
+script_name = "d1-manager"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["BackupDO"]
+```
+
+> **Note:** The `wrangler.toml.example` already includes this configuration. R2 backup enables cloud storage for database backups with one-click restore. See [[R2-Backup-Restore]] for complete documentation.
+
+### Step 6: Set Up Cloudflare Access
 
 See [[Authentication Setup]] for complete instructions.
 
@@ -137,7 +167,7 @@ See [[Authentication Setup]] for complete instructions.
 - ✅ Application AUD tag obtained
 - ✅ Team domain obtained
 
-### Step 6: Configure Worker Secrets
+### Step 7: Configure Worker Secrets
 
 Set all required secrets using Wrangler:
 
@@ -177,7 +207,7 @@ Dashboard URL: https://dash.cloudflare.com/YOUR_ACCOUNT_ID
 wrangler secret list
 ```
 
-### Step 7: Configure Frontend for Production
+### Step 8: Configure Frontend for Production
 
 Edit `.env` to disable local API:
 
@@ -190,7 +220,7 @@ Edit `.env` to disable local API:
 # When undefined, app uses window.location.origin
 ```
 
-### Step 8: Build Frontend
+### Step 9: Build Frontend
 
 ```bash
 # Install dependencies (if not already done)
@@ -215,7 +245,7 @@ dist/assets/index-CNIKIAND.js   456.78 kB │ gzip: 123.45 kB
 ls -lh dist/
 ```
 
-### Step 9: Deploy to Cloudflare Workers
+### Step 10: Deploy to Cloudflare Workers
 
 ```bash
 # Deploy everything
@@ -232,7 +262,7 @@ Published d1-manager (2.34 sec)
 Current Deployment ID: abc123def456
 ```
 
-### Step 10: Verify Deployment
+### Step 11: Verify Deployment
 
 1. **Visit your Worker URL:**
    - `https://d1-manager.your-account.workers.dev`

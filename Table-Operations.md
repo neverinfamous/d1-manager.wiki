@@ -6,44 +6,48 @@ Complete guide to managing tables in D1 databases with D1 Database Manager.
 
 D1 Manager provides comprehensive table management:
 
-- 📋 Browse tables with search
-- 👀 View table schemas and data
+- 📋 Browse tables with grid/list view toggle, search, and row search filter
+- 👀 View table schemas, indexes, row counts, and status badges (STRICT, FTS5)
 - ➕ Create tables (visual designer or SQL)
 - ✏️ Rename tables
 - 📋 Clone tables (structure + data + indexes)
-- 📤 Export tables (SQL or CSV)
-- 🗑️ Delete tables with dependency analysis
+- 📤 Export tables (SQL/CSV/JSON) and import data (CSV/JSON/SQL) with duplicate handling and auto-add missing columns
+- 🛟 **Table-level R2 Backup/Restore** (when R2 is configured) plus undo snapshots for destructive operations
+- 🗑️ Delete tables with dependency analysis and cascade impact simulation
 - 📦 Bulk operations (clone, export, delete multiple tables)
-- 🔧 Column management (add, modify, rename, delete)
+- 🔧 Column management (add, modify, rename, delete) including STRICT mode conversions and generated columns
 
 ## Table List View
 
 Navigate to a database to see all its tables.
 
-### Table Cards
+### Table Cards and List View
 
 ```
 ┌─────────────────────────────────┐
 │ [✓] 📊 users                    │
 │                                 │
-│ Columns: 5                      │
-│ Type: table                     │
+│ Columns: 5 • Rows: 1,234        │
+│ Type: table • STRICT            │
 │                                 │
 │ [Browse] [Schema] [Export] [⋮]  │
+│ [Backup] [Restore] [Color]      │
 └─────────────────────────────────┘
 ```
 
 **Card Information:**
 - **Checkbox** - For bulk operations
 - **Name** - Table name
-- **Columns** - Number of columns
-- **Type** - table, view, or virtual
+- **Columns/Rows** - Number of columns and row count (where available)
+- **Type** - table, view, or virtual; STRICT/FTS5 badges where applicable
+- **Color tag** - Optional color for quick visual grouping
 
 **Quick Actions:**
 - **Browse** - View table data
 - **Schema** - View column definitions
 - **Export** - Download as SQL/CSV
-- **More Menu (⋮)** - Rename, Clone, Delete
+- **Backup/Restore** - Table-level R2 backup and restore (when R2 is configured)
+- **More Menu (⋮)** - Rename, Clone, Delete, Convert (STRICT/FTS5), Import
 
 ### Search & Filter Tables
 
@@ -62,8 +66,7 @@ Showing 3 of 12 tables matching "user"
 - **Case-insensitive** - "USERS", "users", and "Users" all match
 - **Partial matching** - Search "user" matches "users", "user_logs", "admin_users", etc.
 - **Clear button** - Click X to clear the search
-
-**Pro Tip:** Combine table search with [[Row Level Filtering]] to quickly navigate large databases - first find your table, then filter the rows within it.
+- **Row search** - When browsing data, use the row search input to quickly filter visible rows client-side
 
 ## Viewing Table Data
 
@@ -86,7 +89,7 @@ Showing 50 rows • Page 1 of 5 • [Previous] [Next]
 **Features:**
 - **Pagination** - 50 rows per page
 - **Sortable Columns** - Click headers to sort
-- **Filters** - Type-aware filtering (see [[Row Level Filtering]])
+- **Row search filter** - Client-side text search across visible columns
 - **Navigation** - Previous/Next page buttons
 
 ### View Schema
@@ -424,7 +427,7 @@ Content-Type: application/json
 
 ## Deleting Tables
 
-Delete tables with foreign key dependency analysis, cascade impact simulation, and **automatic undo snapshots**.
+Delete tables with foreign key dependency analysis, cascade impact simulation, and automatic undo snapshots/R2 backups.
 
 ### Delete Single Table
 
@@ -437,10 +440,10 @@ Delete tables with foreign key dependency analysis, cascade impact simulation, a
 6. Click **"Delete Table"**
 
 **Undo/Rollback Support:**
-- ✅ **Automatic snapshot** - Table schema, indexes, and data are captured before deletion
-- ✅ **Restore capability** - Click "Undo History" button in header to restore
-- ✅ **10-operation history** - Last 10 deletions per database are kept
-- ✅ **Full restoration** - Table, indexes, and all rows are restored
+- ✅ **Automatic undo snapshot** - Table schema, indexes, and data are captured before deletion
+- ✅ **R2 backup option** (when R2 is configured) - Create a cloud backup before delete; table backups appear in the Backup & Restore hub
+- ✅ **Restore capability** - Click **Backup & Restore** in the header to restore undo snapshots or R2 backups
+- ✅ **History** - Undo history per database and R2 backup history (including orphaned backups)
 
 See [[Undo Rollback]] for complete documentation.
 
@@ -880,7 +883,6 @@ For comprehensive details, see the **[[Foreign Key Navigation]]** guide.
 
 - **[[Foreign Key Navigation]]** - Complete guide to FK navigation
 - **[[Column Management]]** - Manage table columns
-- **[[Row Level Filtering]]** - Filter table data
 - **[[Foreign Key Dependencies]]** - Understand relationships
 - **[[Schema Designer]]** - Visual table creation
 - **[[Query Console]]** - Execute SQL queries

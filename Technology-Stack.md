@@ -10,7 +10,7 @@ Complete list of technologies, libraries, and tools used in D1 Database Manager.
 |------------|---------|---------|
 | **React** | 19.2.0 | UI library with hooks and concurrent features |
 | **TypeScript** | 5.9.3 | Type-safe JavaScript with strict mode |
-| **Vite** | 7.1.12 | Fast build tool and development server |
+| **Vite** | 7.2.4 | Fast build tool and development server |
 
 **Why React 19:**
 - Concurrent features for better performance
@@ -472,10 +472,10 @@ Potential technology additions:
 
 ## Version Information
 
-**Current Versions (as of v1.0.0):**
+**Current Versions (as of v2.0.0):**
 - React: 19.2.0
 - TypeScript: 5.9.3
-- Vite: 7.1.12
+- Vite: 7.2.4
 - Tailwind: 3.4.18
 - Wrangler: 4.45.0
 - Node.js: 18+ (LTS)

@@ -2,7 +2,7 @@
 
 ## Wiki Files Created
 
-This wiki contains **35 comprehensive documentation files** covering all aspects of D1 Database Manager.
+This wiki contains **34 comprehensive documentation files** covering all aspects of D1 Database Manager.
 
 ### Core Documentation Files
 
@@ -36,7 +36,7 @@ This wiki contains **35 comprehensive documentation files** covering all aspects
    - Access policies and application setup
    - Troubleshooting authentication
 
-### Core Features Section (9 pages)
+### Core Features Section (10 pages)
 
 8. **Database-Management.md** - Database operations
    - List, create, rename, delete databases
@@ -80,123 +80,122 @@ This wiki contains **35 comprehensive documentation files** covering all aspects
     - Live SQL preview
     - Validation and error handling
 
-15. **Row-Level-Filtering.md** - Type-aware data filtering
-    - Type-aware operators
-    - Server-side SQL WHERE clauses
-    - URL persistence
-    - Active indicators
-
-16. **Foreign-Key-Dependencies.md** - Relationship management
+15. **Foreign-Key-Dependencies.md** - Relationship management
     - Referential integrity
     - Parent/child table analysis
     - ON DELETE behaviors
     - Dependency visualization
-
-17. **Constraint-Validator.md** - Data integrity validation
-    - Foreign key validation
-    - NOT NULL and UNIQUE checks
-    - Guided fix workflow
-    - Automatic pre-operation validation
-
-18. **Index-Analyzer.md** - Performance optimization tool
+16. **Index-Analyzer.md** - Performance optimization tool
     - Schema analysis and query pattern detection
     - Priority scoring and impact estimation
     - One-click index creation
     - Existing index display
 
-19. **Foreign-Key-Visualizer.md** - Interactive FK constraint editor
+17. **Foreign-Key-Visualizer.md** - Interactive FK constraint editor
     - Interactive graph-based relationship management
     - Add, modify, and delete foreign key constraints
     - Type validation and orphan detection
     - Dual layout system (hierarchical/force-directed)
 
-20. **ER-Diagram.md** - Visual entity-relationship diagram
+18. **ER-Diagram.md** - Visual entity-relationship diagram
     - Read-only schema visualization
     - Primary key and foreign key indicators
     - Interactive navigation to tables
     - Multi-format export (PNG, JSON)
 
-### Advanced Features Section (4 pages)
+### Advanced Features Section (6 pages)
 
-21. **Cross-Database-Search.md** - Multi-database search
+20. **Cross-Database-Search.md** - Multi-database search
     - Search across all databases
     - Configurable search scope
     - Unified results display
     - Performance considerations
 
-22. **Database-Comparison.md** - Schema comparison tool
+21. **Database-Comparison.md** - Schema comparison tool
     - Side-by-side schema diff
     - Table and column comparison
     - Visual indicators
     - Migration planning
 
-23. **Migration-Wizard.md** - Database migration tool
+22. **Migration-Wizard.md** - Database migration tool
     - Guided workflow
     - Schema and data transfer
     - Conflict resolution
     - Progress tracking
 
-24. **Database-Optimization.md** - Performance optimization
+23. **Database-Optimization.md** - Performance optimization
     - Indexing strategies
     - ANALYZE command
     - Schema design best practices
     - Query optimization
 
+24. **Webhooks.md** - Event-driven HTTP notifications
+    - Configure webhooks for database events
+    - Supported events (database_create, job_failed, etc.)
+    - HMAC signature verification
+    - Testing and troubleshooting
+
+25. **Observability.md** - External logging integration
+    - OpenTelemetry export configuration
+    - Grafana, Datadog, Sentry integration
+    - Workers Analytics Engine
+    - Tail Workers and Logpush
+
 ### Development Section (9 pages)
 
-25. **Architecture.md** - Technical architecture
+24. **Architecture.md** - Technical architecture
     - System overview and design patterns
     - Frontend and backend architecture
     - Data flow examples
     - Performance and security considerations
 
-26. **API-Reference.md** - Complete REST API documentation
+25. **API-Reference.md** - Complete REST API documentation
     - All database endpoints
     - All table endpoints
     - Column and query endpoints
     - Request/response formats with examples
 
-27. **Technology-Stack.md** - Technologies and tools
+26. **Technology-Stack.md** - Technologies and tools
     - Frontend technologies (React, TypeScript, Vite)
     - Backend technologies (Workers, D1, Access)
     - Libraries and dependencies
     - Development tools and alternatives considered
 
-28. **Local-Development.md** - Local development setup
+27. **Local-Development.md** - Local development setup
     - No Cloudflare account required
     - Mock D1 data
     - Hot module replacement
     - Full UI testing
 
-29. **Worker-Implementation.md** - Cloudflare Worker backend
+28. **Worker-Implementation.md** - Cloudflare Worker backend
     - Worker entry point
     - Authentication flow
     - CORS handling
     - D1 database access
     - Route handlers
 
-30. **Frontend-Architecture.md** - React frontend structure
+29. **Frontend-Architecture.md** - React frontend structure
     - Component hierarchy
     - State management
     - Client-side routing
     - API client
     - Theme system
 
-31. **Development-Workflow.md** - Git workflow and practices
+30. **Development-Workflow.md** - Git workflow and practices
     - Branch strategy
     - Commit conventions
     - Pull request process
     - Code review
     - Common scenarios
 
-32. **Code-Style-Guide.md** - Coding standards
+31. **Code-Style-Guide.md** - Coding standards
     - TypeScript standards
     - React conventions
     - Naming conventions
     - Code organization
     - Best practices
 
-33. **Testing-Guide.md** - Testing procedures
+32. **Testing-Guide.md** - Testing procedures
     - Manual testing checklist
     - Cross-browser testing
     - Responsive testing
@@ -205,19 +204,19 @@ This wiki contains **35 comprehensive documentation files** covering all aspects
 
 ### Deployment Section (3 pages)
 
-34. **Production-Deployment.md** - Deploy to Cloudflare Workers
+33. **Production-Deployment.md** - Deploy to Cloudflare Workers
     - Step-by-step deployment guide
     - Environment management
     - Custom domain setup
     - Monitoring and troubleshooting
 
-35. **Docker-Deployment.md** - Docker deployment guide
+34. **Docker-Deployment.md** - Docker deployment guide
     - Docker image usage
     - Environment configuration
     - Volume management
     - Production considerations
 
-36. **Troubleshooting.md** - Common problems and solutions
+35. **Troubleshooting.md** - Common problems and solutions
     - Installation issues
     - Authentication issues
     - Database and table issues
@@ -226,38 +225,38 @@ This wiki contains **35 comprehensive documentation files** covering all aspects
 
 ### Reference Section (6 pages)
 
-37. **File-Structure.md** - Project organization
+36. **File-Structure.md** - Project organization
     - Directory layout
     - File naming conventions
     - Key files explained
     - Navigation guide
 
-38. **Security-Best-Practices.md** - Security guidelines
+37. **Security-Best-Practices.md** - Security guidelines
     - Authentication security
     - API security
     - Input validation
     - Data protection
     - Deployment security
 
-39. **Environment-Variables.md** - Configuration reference
+38. **Environment-Variables.md** - Configuration reference
     - Frontend variables
     - Worker secrets
     - Development vs. production
     - Variable precedence
 
-40. **Changelog.md** - Version history
+39. **Changelog.md** - Version history
     - Release notes
     - Feature additions
     - Bug fixes
     - Breaking changes
 
-41. **Roadmap.md** - Future plans
+40. **Roadmap.md** - Future plans
     - Completed features
     - Planned features
     - Feature priorities
     - Contribution opportunities
 
-42. **Contributing-Guide.md** - Contribution guidelines
+41. **Contributing-Guide.md** - Contribution guidelines
     - How to contribute
     - Development setup
     - Pull request process
@@ -267,7 +266,7 @@ This wiki contains **35 comprehensive documentation files** covering all aspects
 ## Documentation Statistics
 
 ### Coverage
-- **Total Pages**: 40 comprehensive documents (37 content pages + 3 meta pages)
+- **Total Pages**: 39 comprehensive documents (36 content pages + 3 meta pages)
 - **Total Word Count**: ~80,000+ words
 - **Code Examples**: 400+ code snippets
 - **API Endpoints**: 30+ documented endpoints
@@ -282,7 +281,7 @@ This wiki contains **35 comprehensive documentation files** covering all aspects
 - Configuration
 - Authentication
 
-**Core Features** (26% - 10 pages)
+**Core Features** (26% - 9 pages)
 - Database operations
 - Table operations
 - Query console
@@ -290,9 +289,7 @@ This wiki contains **35 comprehensive documentation files** covering all aspects
 - Bulk operations
 - Cascade impact simulator
 - Schema designer
-- Row-level filtering
 - Foreign key dependencies
-- Index analyzer
 
 **Advanced Features** (11% - 4 pages)
 - Cross-database search
@@ -358,16 +355,20 @@ This wiki contains **35 comprehensive documentation files** covering all aspects
 ✅ CSV export results  
 
 ### Advanced Features
-✅ **Schema Designer** (visual table creation)  
-✅ **Row-level Filtering** (type-aware, URL-persisted)  
-✅ **Foreign Key Dependencies** (analysis and visualization)  
+✅ **Schema Designer** (visual table creation with STRICT mode and generated columns)  
+✅ **Drizzle ORM Console** (introspect, migrate, push, export TypeScript schemas)  
+✅ **Unified Backup & Restore Hub** (undo + R2 backups with bulk actions and orphaned backups)  
+✅ **Scheduled R2 Backups** (daily/weekly/monthly with next/last run tracking)  
+✅ **Metrics Dashboard** (query volume, latency, rows read, storage trends)  
+✅ **Foreign Key Visualizer & ER Diagram** (interactive graphs with fullscreen mode)  
 ✅ **Cascade Impact Simulator** (interactive graph, multi-format export)  
 ✅ **Time Travel** (database bookmarks, checkpoint history, CLI restore)  
-✅ **Index Analyzer** (intelligent index recommendations)  
-✅ **Cross-Database Search** (search across all databases)  
+✅ **Index Analyzer** (intelligent recommendations + Create All Indexes)  
+✅ **FTS5 Full-Text Search** (manage virtual tables, convert to/from regular tables)  
+✅ **Cross-Database Search** (search across all databases with FTS5 mode)  
 ✅ **Database Comparison** (schema diff tool)  
 ✅ **Migration Wizard** (guided data transfer)  
-✅ **Database Optimization** (ANALYZE, indexing)  
+✅ **SQL Formatter & Autocomplete Toggle** (one-click formatting, preference persistence)  
 ✅ Dark/light/system themes  
 
 ## Documentation Quality
@@ -507,13 +508,22 @@ Home
 ## Wiki Maintenance
 
 ### Last Updated
-- **Date**: November 3, 2025
-- **Version**: 1.0.0
+- **Date**: December 5, 2025
+- **Version**: 2.0.0
 - **Status**: Complete and Production-Ready
 
 ### Version History
+- **v2.0.0** (Dec 5, 2025) - Major feature release
+  - Added Drizzle ORM Console documentation
+  - Added Scheduled Backups documentation  
+  - Added Metrics Dashboard documentation
+  - Updated all feature pages for v2.0.0
+  - Reorganized sidebar navigation
+  - Updated technology stack versions
+  - Comprehensive performance improvements documented
+
 - **v1.0.0** (Nov 3, 2025) - Comprehensive wiki creation
-  - 38 total pages (35 content pages + 3 meta pages)
+  - 37 total pages (34 content pages + 3 meta pages)
   - All features documented in detail
   - Complete API reference
   - Development guides (workflow, style, testing)

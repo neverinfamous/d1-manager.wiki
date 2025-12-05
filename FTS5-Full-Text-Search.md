@@ -373,6 +373,50 @@ INSERT INTO articles_fts(articles_fts) VALUES('optimize');
 INSERT INTO articles_fts(articles_fts) VALUES('integrity-check');
 ```
 
+### Editing FTS5 Data
+
+FTS5 virtual tables support standard data modification operations (INSERT, UPDATE, DELETE) just like regular tables.
+
+**In D1 Manager:**
+
+The FTS5 tab focuses on search functionality and table management. To edit rows in FTS5 tables:
+
+1. Navigate to the **Tables** tab
+2. Select your FTS5 table (it will be listed with other tables)
+3. Use the standard row editing features
+
+> **Note:** The FTS5 tab displays an informational notice with a quick link to the Tables view.
+
+**Via SQL:**
+
+```sql
+-- Insert new document
+INSERT INTO articles_fts (title, content, author)
+VALUES ('New Article', 'Content here...', 'John Doe');
+
+-- Update existing document
+UPDATE articles_fts SET content = 'Updated content...' WHERE rowid = 5;
+
+-- Delete document
+DELETE FROM articles_fts WHERE rowid = 5;
+```
+
+**For External Content Tables:**
+
+If using `content=` mode, you must update the source table AND the FTS5 table:
+
+```sql
+-- Update source table
+UPDATE articles SET content = 'New content' WHERE id = 5;
+
+-- Rebuild the FTS5 index to reflect changes
+INSERT INTO articles_fts(articles_fts) VALUES('rebuild');
+```
+
+**With Triggers (Recommended):**
+
+If you created the FTS5 table using the "Convert Table" feature with triggers, updates to the source table automatically sync to the FTS5 index.
+
 ## Common Use Cases
 
 ### Article Search

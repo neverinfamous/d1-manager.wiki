@@ -10,6 +10,7 @@ D1 Manager can be deployed using Docker for local development, testing, or self-
 - Docker deployment is primarily for the frontend interface
 - The Cloudflare Worker backend still requires deployment to Cloudflare's edge network for production use with real D1 databases
 - You must set up the **d1-manager-metadata** database in Cloudflare D1 (see below)
+- R2 Backup/Restore and Scheduled Backups require the Worker + R2; Docker deployments can still use download/import for local backups
 
 ## Use Cases
 

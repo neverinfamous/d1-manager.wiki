@@ -9,26 +9,48 @@
 
 ## 📚 Core Features
 - [[Database Management]]
+- [[R2 Backup Restore]]
+- [[Scheduled Backups]]
 - [[Table Operations]]
 - [[Query Console]]
+- [[Schema Designer]]
 - [[Column Management]]
 - [[Bulk Operations]]
 - [[Job History]]
 - [[Time Travel]]
-- [[Foreign Key Navigation]]
+- [[Read Replication]]
+- [[Undo Rollback]]
+
+## 🔗 Relationships
 - [[Foreign Key Visualizer]]
+- [[ER Diagram]]
 - [[Foreign Key Dependencies]]
+- [[Foreign Key Navigation]]
 - [[Circular Dependency Detector]]
 - [[Cascade Impact Simulator]]
-- [[Constraint Validator]]
+
+## 🔍 Search & Analysis
+- [[FTS5 Full Text Search]]
+- [[Cross Database Search]]
 - [[Index Analyzer]]
-- [[Undo Rollback]]
-- [[Schema Designer]]
+- [[Database Comparison]]
+- [[Database Optimization]]
+
+## 📊 Observability
+- [[Metrics Dashboard]]
+- [[Webhooks]]
+- [[Observability]]
+
+## 🔧 Advanced Features
 - [[Row Level Filtering]]
+- [[Advanced Filter Examples]]
+- [[Migration Wizard]]
 
 ## ⚙️ Development
 - [[Architecture]]
 - [[API Reference]]
+- [[FTS5 API Reference]]
+- [[API and Caching Standards]]
 - [[Technology Stack]]
 - [[Local Development]]
 - [[Worker Implementation]]
@@ -36,13 +58,6 @@
 - [[Development Workflow]]
 - [[Code Style Guide]]
 - [[Testing Guide]]
-
-## 🔧 Advanced Features
-- [[Cross Database Search]]
-- [[Database Comparison]]
-- [[Migration Wizard]]
-- [[Database Optimization]]
-- [[Read Replication]]
 
 ## 🌐 Deployment
 - [[Production Deployment]]

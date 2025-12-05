@@ -9,7 +9,8 @@ The Index Analyzer helps you:
 - **Identify Missing Indexes** - Discover columns that would benefit from indexing
 - **Optimize Query Performance** - Reduce rows read and improve query execution times
 - **Understand Impact** - Get clear explanations of expected performance improvements
-- **Quick Implementation** - Create recommended indexes with one click
+- **Quick Implementation** - Create recommended indexes with one click or use **Create All Indexes** to apply all recommendations at once (with optional R2 backup prompt)
+- **Faster Analysis** - Parallelized batch analysis with caching for quick re-runs and instant results after the first run
 
 ## Accessing the Index Analyzer
 
@@ -18,6 +19,8 @@ The Index Analyzer helps you:
 3. The analyzer will automatically run when you open the tab
 
 You can manually re-run the analysis at any time by clicking the **Re-analyze** button.
+
+**Performance:** The analyzer batches schema/index queries in parallel (5 tables at a time) and caches results for quick tab revisits. Cache is invalidated after index creation or schema changes.
 
 ## How It Works
 
@@ -94,6 +97,13 @@ You have two options for implementing recommendations:
 2. Click the **Create Index** button
 3. The index will be created automatically
 4. The analyzer will refresh to show updated recommendations
+
+### Create All Indexes
+
+- Click **Create All Indexes** to apply every recommendation in one flow
+- Optional R2 backup prompt (when R2 is configured) lets you snapshot before mass index creation
+- Progress dialog shows per-table status and results
+- Use **Re-analyze** after completion to confirm indexes are applied
 
 ### Manual Creation
 
@@ -264,7 +274,6 @@ If you just created the database or haven't executed many queries:
 
 - **[Query Console](Query-Console)** - Execute queries and view performance metrics
 - **[Foreign Key Visualizer](Foreign-Key-Visualizer)** - Understand table relationships
-- **[Constraint Validator](Constraint-Validator)** - Ensure data integrity
 - **[Database Optimization](Database-Optimization)** - Run PRAGMA optimize and other maintenance tasks
 
 ## Technical Details
