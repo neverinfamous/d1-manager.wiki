@@ -102,7 +102,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - ✅ **FTS5 Full-Text Search** - Manage virtual tables, convert to/from regular tables, and dedicated FTS5 search mode
 - ✅ **Index Analyzer** with "Create All Indexes" one-click apply
 - ✅ **Metrics Dashboard** - Query volume, latency, rows read, and storage trends
-- ✅ **Query Console upgrades** - SQL Diff, SQL formatter, autocomplete toggle, and Drizzle ORM console (introspect, migrate, push, export)
+- ✅ **Query Console upgrades** - SQL Diff, SQL formatter, syntax highlighting, word wrap toggle, inline error squiggles, autocomplete toggle, and Drizzle ORM console (introspect, migrate, push, export)
 - ✅ Cross-database search and database comparison
 
 ### User Experience

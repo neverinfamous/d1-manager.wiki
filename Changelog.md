@@ -58,6 +58,19 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
   - Preference persisted to localStorage (survives browser refresh)
   - Dynamic placeholder text and help hints based on toggle state
   - Useful for users who prefer typing without popup interruptions
+- **Syntax Highlighting**: Enhanced SQL editor with real-time syntax highlighting
+  - Powered by Prism.js with full SQLite language support
+  - Color-coded keywords, strings, numbers, comments, functions, and operators
+  - Updates in real-time as you type
+  - Full support for both light and dark themes
+- **Word Wrap Toggle**: Added word wrap control in Query Console
+  - Toggle button above the editor with wrap icon (↩)
+  - Long lines wrap to next line (default) or extend horizontally with scrollbar
+  - Preference state persisted during session
+- **Inline Error Squiggles**: Added visual error indicators in SQL editor
+  - Red wavy underlines appear at exact position of syntax errors
+  - Detects unclosed parentheses, quotes, incomplete statements, and trailing commas
+  - Helps locate and fix issues before executing queries
 - **Table-Level R2 Backup & Restore**: Added Backup and Restore buttons to table cards in the Tables tab
   - Each table card now has quick-access Backup and Restore icons
   - Create instant R2 backups of individual tables
