@@ -23,6 +23,12 @@ All notable changes to the D1 Database Manager are documented here.
   - Increased polling attempts from 60 to 180 (180 attempts × 2 seconds = 6 minutes)
   - Improved error message with more actionable guidance
   - Note: Databases with FTS5 tables may still timeout depending on FTS5 index size
+- **Build Optimization**: Reduced bundle size and improved initial page load
+  - Replaced 2MB Vite placeholder favicon with inline SVG data URI (~200 bytes)
+  - Added JobHistory to lazy-loaded components (loads on-demand, not at startup)
+  - Main bundle reduced from 665KB → 645KB
+- **TypeScript Fix**: Fixed `getOrdinalSuffix` function returning `string | undefined` instead of `string`
+  - Array fallback now uses literal `'th'` instead of `s[0]` to satisfy `noUncheckedIndexedAccess`
 
 ---
 
