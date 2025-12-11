@@ -13,6 +13,14 @@ All notable changes to the D1 Database Manager are documented here.
   - Does not block scheduled backups (users can still proceed), but provides informed guidance
   - Suggests manual backups as alternative for databases with large FTS5 indexes
 
+### Security
+- **CVE-2025-64756 (glob CLI Command Injection)**: Proactively addressed potential command injection vulnerability in glob dependency
+  - Added `"glob": "^11.1.0"` to package.json overrides to force patched version across all dependencies
+  - Vulnerability affects glob CLI's `-c/--cmd` option (versions 10.2.0-10.4.x and 11.0.0-11.0.3)
+  - D1 Manager does not directly use glob CLI, but override protects against future transitive dependencies
+  - Patched version 11.1.0 prevents arbitrary command execution via malicious filenames
+  - See [GitHub Advisory CVE-2025-64756](https://github.com/advisories/GHSA-xj72-wvfv-8985) for details
+
 ### Fixed
 - **Scheduled Backups**: Added missing cron trigger configuration in `wrangler.toml` to enable automated scheduled backups
   - The `scheduled()` handler was implemented but cron trigger was not configured in production
