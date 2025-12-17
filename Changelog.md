@@ -21,7 +21,19 @@ All notable changes to the D1 Database Manager are documented here.
   - Patched version 11.1.0 prevents arbitrary command execution via malicious filenames
   - See [GitHub Advisory CVE-2025-64756](https://github.com/advisories/GHSA-xj72-wvfv-8985) for details
 
+### Changed
+- **TailwindCSS v4 Upgrade**: Migrated from TailwindCSS 3.4.19 to 4.1.17
+  - Replaced `tailwindcss` PostCSS plugin with `@tailwindcss/postcss`
+  - Added `@tailwindcss/vite` for Vite integration
+  - Migrated from `tailwind.config.js` to CSS-first configuration using `@import "tailwindcss"` and `@theme` blocks
+  - Removed `tailwindcss-animate` (incompatible with v4) - animations now defined in `@theme` block
+  - Removed `autoprefixer` (built into Tailwind v4)
+  - Deleted legacy `tailwind.config.js` file
+
 ### Fixed
+- **React Version Mismatch**: Fixed React error #527 caused by mismatched versions
+  - Aligned `react-dom` (19.2.1 → 19.2.3) to match `react` version
+  - React and React-DOM must always be the same version
 - **Scheduled Backups**: Added missing cron trigger configuration in `wrangler.toml` to enable automated scheduled backups
   - The `scheduled()` handler was implemented but cron trigger was not configured in production
   - Added `[triggers]` section with hourly cron schedule (`0 * * * *`)
