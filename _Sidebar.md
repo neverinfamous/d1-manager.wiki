@@ -6,6 +6,7 @@
 - [[Quick Start Guide]]
 - [[Configuration]]
 - [[Authentication Setup]]
+- [[Upgrade Guide]]
 
 ## 📚 Core Features
 - [[Database Management]]

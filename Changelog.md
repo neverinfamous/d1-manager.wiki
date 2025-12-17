@@ -6,6 +6,9 @@ All notable changes to the D1 Database Manager are documented here.
 
 ## [Unreleased]
 
+### Documentation
+- **Added** [[Upgrade Guide]] to wiki - Comprehensive documentation for the automated in-app upgrade system covering all 5 schema migrations
+
 ### Added
 - **FTS5 Warning for Scheduled Backups**: Added visual warning when configuring scheduled backups for databases with FTS5 tables
   - Displays warning badge showing FTS5 table count in the scheduled backup configuration dialog
