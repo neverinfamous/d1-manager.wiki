@@ -30,6 +30,27 @@ All notable changes to the D1 Database Manager are documented here.
   - Patched version 11.1.0 prevents arbitrary command execution via malicious filenames
   - See [GitHub Advisory CVE-2025-64756](https://github.com/advisories/GHSA-xj72-wvfv-8985) for details
 
+### CI/CD
+- **Explicit Docker Gating**: Docker image publishing is now gated on lint and CodeQL verification
+  - Added `lint` prerequisite job to `docker-publish.yml` (ESLint, frontend build, worker dry-run)
+  - Added `codeql` prerequisite job for security analysis before image builds
+  - `build-platform` job now requires both `lint` and `codeql` to pass
+  - Prevents publishing images when linting or security analysis fails
+- **Dependabot Configuration**: Added `.github/dependabot.yml` with dependency grouping
+  - 8 npm dependency groups: vitest, eslint, types, ui-frameworks, cloudflare, react, vite, tanstack
+  - github-actions ecosystem with actions grouping
+  - docker ecosystem for base image updates
+  - Weekly schedule (Mondays at 9:00 AM ET)
+- **GitHub Actions Updates**: Updated to latest action versions
+  - `actions/checkout`: v5 → v6
+  - `actions/upload-artifact`: v4 → v6
+  - `actions/download-artifact`: v4 → v7
+
+### Dependencies
+- **ESLint Group**: Updated `eslint` 9.36.0 → 9.39.2, `eslint-plugin-react-refresh` 0.4.14 → 0.4.26, `typescript-eslint` 8.50.1 → 8.52.0, `globals` 16.4.0 → 17.0.0
+- **Types Group**: Updated `@types/node` 24.9.1 → 24.9.3, `@types/react` 19.2.2 → 19.2.3, `@types/react-dom` 19.2.2 → 19.2.3
+- **sql-formatter**: Updated 15.6.10 → 15.6.12
+
 ### Changed
 - **TailwindCSS v4 Upgrade**: Migrated from TailwindCSS 3.4.19 to 4.1.17
   - Replaced `tailwindcss` PostCSS plugin with `@tailwindcss/postcss`
