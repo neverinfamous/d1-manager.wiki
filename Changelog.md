@@ -17,6 +17,12 @@ All notable changes to the D1 Database Manager are documented here.
   - Suggests manual backups as alternative for databases with large FTS5 indexes
 
 ### Security
+- **jspdf Local File Inclusion/Path Traversal**: Updated jspdf from 3.0.4 to 4.0.0 to address path traversal vulnerability
+  - Affected methods: `loadFile`, `addImage`, `html`, `addFont` in node.js builds
+  - User-controlled paths could retrieve arbitrary local file contents and embed them in generated PDFs
+  - jsPDF 4.0.0 restricts file system access by default
+  - D1 Manager uses jspdf in browser context (unaffected), but update applied as best practice
+  - See [GitHub Advisory GHSA-jspdf-path-traversal](https://github.com/parallax/jsPDF/security/advisories) for details
 - **CVE-2025-64756 (glob CLI Command Injection)**: Proactively addressed potential command injection vulnerability in glob dependency
   - Added `"glob": "^11.1.0"` to package.json overrides to force patched version across all dependencies
   - Vulnerability affects glob CLI's `-c/--cmd` option (versions 10.2.0-10.4.x and 11.0.0-11.0.3)
