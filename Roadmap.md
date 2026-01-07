@@ -125,13 +125,6 @@ Suggest query optimizations based on execution plans and index analysis.
 
 Have an idea? [Open a discussion](https://github.com/neverinfamous/d1-manager/discussions) on GitHub!
 
-### Community Requested
-- Real-time collaboration (multi-user editing)
-- Database versioning and branching
-- Query performance profiler
-- Custom dashboard widgets
-- Mobile app companion
-
 ---
 
 ## 🔄 Recent Changes
