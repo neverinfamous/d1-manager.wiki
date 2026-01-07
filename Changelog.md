@@ -34,6 +34,7 @@ All notable changes to the D1 Database Manager are documented here.
 ### Security
 - **Fixed** CodeQL alert for incomplete string escaping in AI Search markdown export - Now escapes backslashes before pipes to prevent escaping bypass
 - **Upgraded** Node.js from 20-alpine to 22-alpine (Node 20 EOL April 2026)
+- **Upgraded** curl 8.17.0-r1 → 8.18.0-r0 - Fixes CVE-2025-14819, CVE-2025-14017, CVE-2025-14524 (various curl vulnerabilities)
 - **Documented** CVE-2025-60876 (busybox wget) - Not exploitable (D1 Manager uses curl); awaiting Alpine patch
 
 ### CI/CD
