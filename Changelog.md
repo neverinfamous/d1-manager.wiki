@@ -39,9 +39,10 @@ All notable changes to the D1 Database Manager are documented here.
 
 ### CI/CD
 - **Fixed** Docker gating to properly block on CodeQL security alerts - Added `fail-on: error` to CodeQL analyze step
+- **Improved** Docker Scout scanning to use official `docker/scout-action@v1` with `only-fixed: true` filter - Only blocks on fixable critical/high vulnerabilities, uploads SARIF to GitHub Security tab
 
 ### Dependencies
-- **wrangler**: Downgraded 4.56.0 → 4.54.0 (4.56.0 deprecated due to AI module peer dependency bug and R2 Data Catalog issues)
+- **wrangler**: Updated 4.54.0 → 4.57.0
 - **vite**: Updated 7.3.0 → 7.3.1
 
 ---
