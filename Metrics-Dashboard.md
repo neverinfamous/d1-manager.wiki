@@ -4,13 +4,21 @@ The Metrics Dashboard provides comprehensive analytics for your D1 databases, po
 
 ## Overview
 
-The Metrics Dashboard displays:
+The Metrics Dashboard features two tabs:
+
+### Overview Tab
 - 📊 **Query Volume** - Total reads and writes across all databases
 - ⏱️ **Latency** - Average P90 query latency
 - 📈 **Rows Read** - Total rows read (important for billing visibility)
 - 💾 **Storage** - Total storage used across databases
 - 📉 **Trend Charts** - Query volume and rows read over time
 - 📋 **Per-Database Breakdown** - Detailed metrics for each database
+
+### Query Insights Tab
+- 🔍 **Slow Query Analysis** - Identify and optimize slow queries
+- 📊 **Performance Summary** - Critical, Moderate, and Fast query counts
+- 📋 **Sortable Table** - Sort by total time, avg time, count, or rows read
+- 📝 **Query Details** - View full SQL and detailed metrics
 
 ## Accessing the Dashboard
 
@@ -81,6 +89,54 @@ The Metrics Dashboard uses client-side caching for performance:
 - **Refresh**: Click the refresh button to bypass cache
 
 The shorter TTL (2 minutes vs 5 minutes for other features) reflects the more dynamic nature of metrics data.
+
+## Query Insights
+
+The Query Insights tab provides slow query analysis powered by Cloudflare's `d1QueriesAdaptiveGroups` GraphQL Analytics API.
+
+### Performance Summary Cards
+
+Three summary cards show query distribution by performance:
+
+| Card | Criteria | Description |
+|------|----------|-------------|
+| **Critical** 🔴 | >100ms avg | Queries needing immediate optimization |
+| **Moderate** 🟡 | 50-100ms avg | Queries that could benefit from optimization |
+| **Fast** 🟢 | <50ms avg | Well-performing queries |
+
+### Slow Query Table
+
+A sortable table lists your queries with these columns:
+
+| Column | Description |
+|--------|-------------|
+| **Query** | The SQL query string (truncated, expandable) |
+| **Total Time** | Cumulative execution time |
+| **Avg Time** | Average execution time per query |
+| **Count** | Number of times the query was executed |
+| **Rows Read** | Total rows read by the query |
+
+Click any column header to sort. Click a row to expand and see:
+- Full SQL query
+- Rows written
+- Detailed execution metrics
+
+### Performance Badges
+
+Queries are tagged with performance badges:
+- 🔴 **CRITICAL** - Average time >100ms
+- 🟡 **WARNING** - Average time 50-100ms
+- 🟢 **GOOD** - Average time <50ms
+
+### Optimization Tips
+
+For slow queries identified in Query Insights:
+
+1. **Add Indexes**: Use the [[Index-Analyzer]] to find missing indexes
+2. **Limit Results**: Add LIMIT clauses to paginated queries
+3. **Filter Early**: Add WHERE clauses to reduce rows scanned
+4. **Avoid SELECT ***: Only select columns you need
+5. **Use Covering Indexes**: Include all needed columns in the index
 
 ## API Reference
 

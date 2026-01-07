@@ -4,6 +4,23 @@ All notable changes to the D1 Database Manager are documented here.
 
 ---
 
+## [2.3.0] - January 7, 2026
+
+### Added
+- **Query Insights Tab**: New tab in Metrics Dashboard for slow query analysis
+  - Powered by Cloudflare's `d1QueriesAdaptiveGroups` GraphQL Analytics API
+  - Performance summary cards: Critical (>100ms), Moderate (50-100ms), Fast (<50ms) queries
+  - Sortable table by total time, average time, execution count, or rows read
+  - Expandable query details showing full SQL and detailed metrics
+  - Visual performance badges with color-coded severity indicators
+  - Tabbed interface: "Overview" for existing charts, "Query Insights" for slow queries
+
+### Dependencies
+- **@cloudflare/workers-types**: Updated 4.20260103.0 → 4.20260107.1
+- **@radix-ui/react-tabs**: Added for Query Insights tabbed interface
+
+---
+
 ## [2.2.0] - January 7, 2026
 
 ### Added

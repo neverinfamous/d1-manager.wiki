@@ -2,6 +2,22 @@
 
 Planned features and improvements for D1 Database Manager.
 
+## ✅ Completed in v2.3.0
+
+### Major Features
+- ✅ **Query Insights Tab** - New tab in Metrics Dashboard for slow query analysis
+  - Powered by Cloudflare's `d1QueriesAdaptiveGroups` GraphQL Analytics API
+  - Performance summary cards: Critical (>100ms), Moderate (50-100ms), Fast (<50ms) queries
+  - Sortable table by total time, average time, execution count, or rows read
+  - Visual performance badges with color-coded severity indicators
+  - Tabbed interface: "Overview" for existing charts, "Query Insights" for slow queries
+
+### Dependencies
+- ✅ **@cloudflare/workers-types** - Updated 4.20260103.0 → 4.20260107.1
+- ✅ **@radix-ui/react-tabs** - Added for Query Insights tabbed interface
+
+---
+
 ## ✅ Completed in v2.2.0
 
 ### Major Features
@@ -85,18 +101,12 @@ Planned features and improvements for D1 Database Manager.
 
 ## 🚧 Planned Features (Prioritized)
 
-### 1. Cloudflare Workers VPC Support ⭐⭐⭐
+### 1. AI-Assisted Query Optimization ⭐⭐
 
-**Benefit:** High  
-**Difficulty:** 🟡 Medium  
-**Priority:** Next Release
+**Benefit:** Medium  
+**Difficulty:** 🟡 Medium
 
-Connect D1 databases to Cloudflare Workers VPC for secure private network access.
-
-**Planned Features:**
-- VPC configuration in wrangler.toml
-- UI indicators for VPC-connected databases
-- Documentation for VPC setup and troubleshooting
+Suggest query optimizations based on execution plans and index analysis.
 
 ### 2. Dependency Export ⭐⭐
 
@@ -111,13 +121,6 @@ Export schema relationships as JSON or documentation files for external tools.
 **Difficulty:** 🟢 Low
 
 Developer-only toggle to bypass FK constraints with audit logging in job history.
-
-### 4. AI-Assisted Query Optimization ⭐⭐
-
-**Benefit:** Medium  
-**Difficulty:** 🟡 Medium
-
-Suggest query optimizations based on execution plans and index analysis.
 
 ---
 
@@ -145,7 +148,7 @@ Want to implement a feature? See **[[Contributing Guide]]** for guidelines.
 
 ---
 
-**Version:** 2.2.0  
+**Version:** 2.3.0  
 **Last Updated:** January 7, 2026  
 **Status:** Active Development
 
