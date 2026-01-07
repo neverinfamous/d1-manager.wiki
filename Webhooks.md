@@ -12,77 +12,64 @@ Webhooks allow you to:
 
 ## Supported Events
 
-### Database Events
+D1 Manager provides 13 streamlined webhook event types organized by category:
+
+### Database Lifecycle
 
 | Event | Trigger | Payload |
 |-------|---------|---------|
 | `database_create` | Database created | database_id, database_name, user_email |
 | `database_delete` | Database deleted | database_id, database_name, user_email |
-| `database_export` | Export completed | database_id, database_name, size_bytes, user_email |
-| `database_import` | Import completed | database_id, database_name, num_queries, user_email |
-| `database_rename` | Database renamed | database_id, old_name, new_name, user_email |
-| `database_optimize` | Database optimized | database_id, database_name, user_email |
 
-### Table Events
+### Table DDL Operations
 
 | Event | Trigger | Payload |
 |-------|---------|---------|
-| `table_create` | Table created | database_id, table_name, user_email |
-| `table_delete` | Table deleted | database_id, table_name, user_email |
-| `table_rename` | Table renamed | database_id, old_name, new_name, user_email |
-| `table_clone` | Table cloned | database_id, source_table, target_table, user_email |
-| `table_export` | Table exported | database_id, table_name, format, user_email |
+| `table_create` | Table created (including clone) | database_id, database_name, table_name, user_email |
+| `table_delete` | Table dropped | database_id, database_name, table_name, user_email |
+| `table_update` | Table altered (rename, columns, indexes) | database_id, database_name, table_name, description, user_email |
 
-### Column Events
+### R2 Snapshot Lifecycle
 
 | Event | Trigger | Payload |
 |-------|---------|---------|
-| `column_add` | Column added | database_id, table_name, column_name, user_email |
-| `column_rename` | Column renamed | database_id, table_name, old_name, new_name, user_email |
-| `column_modify` | Column modified | database_id, table_name, column_name, user_email |
-| `column_delete` | Column deleted | database_id, table_name, column_name, user_email |
+| `backup_complete` | R2 backup snapshot completed | database_id, database_name, backup_path, size_bytes, user_email |
+| `restore_complete` | Backup restored from R2 | database_id, database_name, backup_path, restored_rows, user_email |
 
-### Foreign Key Events
+### Data Transfer Operations
 
 | Event | Trigger | Payload |
 |-------|---------|---------|
-| `foreign_key_add` | FK constraint added | database_id, table_name, constraint_name, user_email |
-| `foreign_key_modify` | FK constraint modified | database_id, table_name, constraint_name, user_email |
-| `foreign_key_delete` | FK constraint deleted | database_id, table_name, constraint_name, user_email |
+| `import_complete` | SQL/JSON import completed | database_id, database_name, num_queries, user_email |
+| `export_complete` | SQL/JSON export completed | database_id, database_name, size_bytes, format, user_email |
 
-### FTS5 Events
-
-| Event | Trigger | Payload |
-|-------|---------|---------|
-| `fts5_create` | FTS5 table created | database_id, table_name, user_email |
-| `fts5_create_from_table` | FTS5 created from existing table | database_id, source_table, fts_table, user_email |
-| `fts5_delete` | FTS5 table deleted | database_id, table_name, user_email |
-| `fts5_rebuild` | FTS5 index rebuilt | database_id, table_name, user_email |
-| `fts5_optimize` | FTS5 index optimized | database_id, table_name, user_email |
-
-### Job Events
+### DDL Query Execution
 
 | Event | Trigger | Payload |
 |-------|---------|---------|
-| `job_failed` | Any tracked job fails | job_id, job_type, error, database_id, user_email |
-| `batch_complete` | Bulk operation done | job_type, total, success, failed, user_email |
+| `schema_change` | DDL query executed (CREATE/ALTER/DROP) | database_id, database_name, ddl_type, object_type, object_name, user_email |
 
-### Other Events
-
-| Event | Trigger | Payload |
-|-------|---------|---------|
-| `row_delete` | Rows deleted | database_id, table_name, row_count, user_email |
-| `index_create` | Index created | database_id, table_name, index_name, user_email |
-| `constraint_fix` | Constraint issue fixed | database_id, table_name, user_email |
-| `undo_restore` | Undo restore performed | database_id, undo_id, user_email |
-
-### Error Events
+### Bulk Operations
 
 | Event | Trigger | Payload |
 |-------|---------|---------|
-| `error_critical` | Critical error occurred | code, message, context |
-| `error_warning` | Warning logged | code, message, context |
-| `error_info` | Info logged | code, message, context |
+| `bulk_delete_complete` | Bulk row deletion completed | database_id, database_name, table_name, rows_deleted, user_email |
+
+### Job Lifecycle
+
+| Event | Trigger | Payload |
+|-------|---------|---------|
+| `job_failed` | Any tracked operation fails | job_id, job_type, error_message, database_id, user_email |
+| `batch_complete` | Bulk operation completes | job_type, total_items, success_count, failed_count, user_email |
+
+### Backward Compatibility
+
+Legacy event aliases are supported for backward compatibility:
+
+| Legacy Event | Maps To |
+|--------------|---------|
+| `database_export` | `export_complete` |
+| `database_import` | `import_complete` |
 
 ## Configuration
 
@@ -110,11 +97,12 @@ All webhook payloads follow this structure:
 
 ```json
 {
-  "event": "database_create",
-  "timestamp": "2025-12-01T12:00:00.000Z",
+  "event": "table_create",
+  "timestamp": "2026-01-06T12:00:00.000Z",
   "data": {
     "database_id": "abc-123",
     "database_name": "my-database",
+    "table_name": "users",
     "user_email": "user@example.com"
   }
 }
@@ -126,7 +114,7 @@ All webhook payloads follow this structure:
 |--------|-------------|
 | `Content-Type` | `application/json` |
 | `User-Agent` | `D1-Manager-Webhook/1.0` |
-| `X-Webhook-Event` | The event type (e.g., `database_create`) |
+| `X-Webhook-Event` | The event type (e.g., `table_create`) |
 | `X-Webhook-Signature` | HMAC-SHA256 signature (if secret is configured) |
 
 ## Security
@@ -182,7 +170,7 @@ POST /api/webhooks
   "name": "Slack Notifications",
   "url": "https://hooks.slack.com/services/xxx/yyy/zzz",
   "secret": "my-secret",
-  "events": ["database_create", "job_failed"],
+  "events": ["database_create", "job_failed", "backup_complete"],
   "enabled": true
 }
 ```
@@ -195,10 +183,10 @@ POST /api/webhooks
     "name": "Slack Notifications",
     "url": "https://hooks.slack.com/services/xxx/yyy/zzz",
     "secret": "my-secret",
-    "events": "[\"database_create\",\"job_failed\"]",
+    "events": "[\"database_create\",\"job_failed\",\"backup_complete\"]",
     "enabled": 1,
-    "created_at": "2025-12-01T12:00:00Z",
-    "updated_at": "2025-12-01T12:00:00Z"
+    "created_at": "2026-01-06T12:00:00Z",
+    "updated_at": "2026-01-06T12:00:00Z"
   }
 }
 ```

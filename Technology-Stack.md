@@ -6,11 +6,11 @@ Complete list of technologies, libraries, and tools used in D1 Database Manager.
 
 ### Core Framework
 
-| Technology | Version | Purpose |
+| Technology | Purpose |
 |------------|---------|---------|
-| **React** | 19.2.0 | UI library with hooks and concurrent features |
-| **TypeScript** | 5.9.3 | Type-safe JavaScript with strict mode |
-| **Vite** | 7.2.4 | Fast build tool and development server |
+| **React 19** | UI library with hooks and concurrent features |
+| **TypeScript** | Type-safe JavaScript with strict mode |
+| **Vite** | Fast build tool and development server |
 
 **Why React 19:**
 - Concurrent features for better performance
@@ -469,16 +469,6 @@ Potential technology additions:
 - **Playwright**: E2E testing
 - **Sentry**: Error tracking
 - **PostHog**: Analytics
-
-## Version Information
-
-**Current Versions (as of v2.0.0):**
-- React: 19.2.0
-- TypeScript: 5.9.3
-- Vite: 7.2.4
-- Tailwind: 3.4.18
-- Wrangler: 4.45.0
-- Node.js: 18+ (LTS)
 
 ## Next Steps
 

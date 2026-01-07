@@ -2409,6 +2409,68 @@ GET /api/drizzle/:dbId/export
 
 **See Also:** [[Query Console]] for Drizzle Console UI documentation.
 
+## Health Endpoints
+
+### Get Health Summary
+
+Get system health overview including database count, storage, backup health, and replication status.
+
+```http
+GET /api/health
+```
+
+**Response:**
+```json
+{
+  "databases": {
+    "total": 8,
+    "withReplication": 3
+  },
+  "storage": {
+    "totalBytes": 52428800,
+    "avgPerDatabase": 6553600
+  },
+  "backups": {
+    "scheduled": 5,
+    "enabled": 4,
+    "lastFailedCount": 1,
+    "orphanedCount": 2
+  },
+  "recentJobs": {
+    "last24h": 18,
+    "last7d": 95,
+    "failedLast24h": 1
+  },
+  "lowBackupDatabases": [
+    {
+      "id": "uuid-...",
+      "name": "legacy-app",
+      "hasScheduledBackup": false,
+      "lastBackupAt": null,
+      "daysSinceBackup": null
+    }
+  ],
+  "failedBackups": [
+    {
+      "databaseId": "uuid-...",
+      "databaseName": "analytics-db",
+      "scheduleId": "sched_1",
+      "failedAt": "2026-01-06T20:00:00Z",
+      "jobId": "job_123"
+    }
+  ],
+  "replicationDisabled": [
+    {
+      "id": "uuid-...",
+      "name": "dev-database",
+      "replicationMode": "disabled"
+    }
+  ]
+}
+```
+
+**See Also:** [[Health Dashboard]] for UI documentation.
+
 ## Error Codes
 
 | Status Code | Description |

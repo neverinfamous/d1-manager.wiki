@@ -2,6 +2,33 @@
 
 Planned features and improvements for D1 Database Manager.
 
+## ✅ Completed in v2.1.0
+
+### Major Features
+- ✅ **AI Search Integration** - Semantic search over database schemas and data using Cloudflare AI Search (AutoRAG)
+  - D1→R2 connector pattern for markdown export and indexing
+  - Natural language queries with AI-generated SQL suggestions
+- ✅ **13-Event Webhook Engine** - Expanded webhook events for cleaner external integrations
+  - New events: table_create, table_delete, table_update, backup_complete, restore_complete, import_complete, export_complete, bulk_delete_complete, schema_change
+  - Backward-compatible aliases for existing events
+- ✅ **Health Dashboard** - At-a-glance system health overview
+  - Health score (0-100) based on backup coverage, job failures, and replication
+  - Low backup coverage alerts and failed backup tracking
+
+### Enhancements
+- ✅ **FTS5 Warning for Scheduled Backups** - Visual warning when configuring backups for databases with FTS5 tables
+- ✅ **TailwindCSS v4 Upgrade** - Migrated to CSS-first configuration
+
+### Security
+- ✅ **jspdf Update** - Updated to 4.0.0 to address path traversal vulnerability
+- ✅ **glob CVE** - Proactively addressed command injection vulnerability
+
+### CI/CD
+- ✅ **Explicit Docker Gating** - Docker builds now require lint + CodeQL to pass
+- ✅ **Dependabot Grouping** - 8 npm dependency groups for cleaner PR management
+
+---
+
 ## ✅ Completed in v2.0.0
 
 ### Major Features
@@ -99,7 +126,7 @@ Want to implement a feature? See **[[Contributing Guide]]** for guidelines.
 
 ---
 
-**Version:** 2.0.0  
-**Last Updated:** December 5, 2025  
+**Version:** 2.1.0  
+**Last Updated:** January 7, 2026  
 **Status:** Active Development
 

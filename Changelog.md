@@ -6,15 +6,46 @@ All notable changes to the D1 Database Manager are documented here.
 
 ## [Unreleased]
 
+*No unreleased changes yet.*
+
+---
+
+## [2.1.0] - January 7, 2026
+
 ### Documentation
 - **Added** [[Upgrade Guide]] to wiki - Comprehensive documentation for the automated in-app upgrade system covering all 5 schema migrations
+- **Updated** [[Webhooks]] wiki page - Complete rewrite for 13-event webhook engine with streamlined event categories
 
 ### Added
+- **AI Search Integration**: Semantic search over D1 database schemas and data using Cloudflare AI Search (AutoRAG)
+  - D1→R2 connector pattern: exports database content as markdown for indexing
+  - Export formats: schema.md, tables/{name}.md, relationships.md, data/{name}.md
+  - Compatibility analysis: table count, row count, estimated export size, last export timestamp
+  - One-click export to R2 with progress tracking
+  - AI Search instance management: list instances, trigger sync/re-index
+  - Dual search modes: semantic search (vector similarity) and AI-powered search (with generated response)
+  - Streaming support for AI-powered search responses
+  - Mock data support for local development
+  - New wiki page: [[AI Search]] with setup guide and troubleshooting
+  - Requires `[ai]` binding and `BACKUP_BUCKET` in wrangler.toml
+- **13-Event Webhook Engine**: Streamlined webhook events for cleaner external integrations
+  - New events: `table_create`, `table_delete`, `table_update`, `backup_complete`, `restore_complete`, `import_complete`, `export_complete`, `bulk_delete_complete`, `schema_change`
+  - Events organized into categories: Database Lifecycle, Table DDL, R2 Snapshots, Data Transfer, Bulk Operations, Job Lifecycle
+  - Backward-compatible aliases for `database_export` and `database_import`
+  - Aligned with KV Manager webhook architecture for fleet consistency
 - **FTS5 Warning for Scheduled Backups**: Added visual warning when configuring scheduled backups for databases with FTS5 tables
   - Displays warning badge showing FTS5 table count in the scheduled backup configuration dialog
   - Explains that FTS5 tables can cause longer export times and potential timeouts
   - Does not block scheduled backups (users can still proceed), but provides informed guidance
   - Suggests manual backups as alternative for databases with large FTS5 indexes
+- **Health Dashboard**: At-a-glance system health overview for D1 databases
+  - Health score (0-100) calculated from backup coverage, job failures, and replication status
+  - Summary cards: database count, total storage, scheduled backups, recent jobs
+  - Low backup coverage alerts: databases without scheduled backups
+  - Failed backup tracking with schedule ID and failure time
+  - Replication status overview: databases with/without read replication
+  - 2-minute cache TTL matching Metrics Dashboard
+  - Navigation tab between Metrics and Webhooks
 
 ### Security
 - **jspdf Local File Inclusion/Path Traversal**: Updated jspdf from 3.0.4 to 4.0.0 to address path traversal vulnerability

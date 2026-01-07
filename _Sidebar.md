@@ -31,6 +31,7 @@
 - [[Cascade Impact Simulator]]
 
 ## 🔍 Search & Analysis
+- [[AI Search]]
 - [[FTS5 Full Text Search]]
 - [[Cross Database Search]]
 - [[Index Analyzer]]
@@ -39,6 +40,7 @@
 
 ## 📊 Observability
 - [[Metrics Dashboard]]
+- [[Health Dashboard]]
 - [[Webhooks]]
 - [[Observability]]
 

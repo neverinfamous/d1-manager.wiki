@@ -508,11 +508,17 @@ Home
 ## Wiki Maintenance
 
 ### Last Updated
-- **Date**: December 5, 2025
-- **Version**: 2.0.0
+- **Date**: January 7, 2026
+- **Version**: 2.1.0
 - **Status**: Complete and Production-Ready
 
 ### Version History
+- **v2.1.0** (Jan 7, 2026) - Feature release
+  - Added AI Search Integration documentation
+  - Added Health Dashboard documentation
+  - Updated Webhooks documentation for 13-event engine
+  - Updated all feature pages for v2.1.0
+
 - **v2.0.0** (Dec 5, 2025) - Major feature release
   - Added Drizzle ORM Console documentation
   - Added Scheduled Backups documentation  

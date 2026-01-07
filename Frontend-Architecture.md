@@ -7,10 +7,10 @@ React application structure, components, and state management for D1 Manager.
 The D1 Manager frontend is a modern React 19 application built with TypeScript, Vite, and Tailwind CSS. It provides an intuitive interface for managing D1 databases without requiring SQL knowledge.
 
 **Technology Stack:**
-- **React 19.2.0** - UI library
-- **TypeScript 5.9.3** - Type safety
-- **Vite 7.1.12** - Build tool
-- **Tailwind CSS 3.4.18** - Styling
+- **React** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Build tool
+- **Tailwind CSS** - Styling
 - **shadcn/ui** - Component library
 
 ## Application Structure
