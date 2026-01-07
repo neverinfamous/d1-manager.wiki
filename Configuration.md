@@ -50,9 +50,12 @@ D1 Manager uses multiple Wrangler config files:
 
 | File | Purpose |
 |------|---------|
-| `wrangler.toml` | Production configuration (git-ignored) |
-| `wrangler.toml.example` | Production template |
+| `wrangler.toml` | Production configuration (git-ignored, contains secrets) |
+| `wrangler.toml.example` | Production template to copy from |
+| `wrangler.jsonc` | CI validation config (tracked in git, placeholder values) |
 | `wrangler.dev.toml` | Local development configuration |
+
+> **Note:** `wrangler.toml` is in `.gitignore` because it contains production database IDs and bucket names. CI uses `wrangler.jsonc` which has placeholder values for validation only.
 
 ### Create Production Config
 
