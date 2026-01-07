@@ -301,36 +301,119 @@ DELETE /api/databases/:dbId
 
 ### Bulk Download
 
-Export multiple databases as SQL files in a ZIP archive.
+Export multiple databases in your chosen format (SQL, JSON, or CSV) as a ZIP archive.
 
 **Steps:**
 1. Select databases using checkboxes
-2. Click **"Download Selected"**
-3. Wait for export (progress shown)
-4. ZIP file downloads automatically
+2. Choose export format from dropdown (SQL/JSON/CSV)
+3. Click **"Download Selected"**
+4. Wait for export (progress shows current database name)
+5. ZIP file downloads automatically
 
-**ZIP Contents:**
+**Format Selection:**
 ```
-databases-export.zip
+┌─────────┐ ┌──────────────────────┐
+│  SQL ▼  │ │ Download Selected    │
+└─────────┘ └──────────────────────┘
+```
+
+**Progress Indicator:**
+```
+┌─────────────────────────────────────────────────────┐
+│ ↻ Exporting my-database...           2 / 5 databases │
+│ ████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  40% │
+└─────────────────────────────────────────────────────┘
+```
+
+### Export Formats
+
+**SQL Format** (Default)
+- Complete database dump with CREATE TABLE + INSERT statements
+- Fully compatible with D1 import
+- Best for exact database recreation
+
+```
+databases-sql-1704614400000.zip
 ├── my-database.sql
 ├── test-database.sql
 └── production-db.sql
 ```
 
-**File Format:**
-```sql
--- my-database.sql
-CREATE TABLE users (...);
-INSERT INTO users VALUES (...);
--- ... complete database dump
+**JSON Format**
+- Portable JSON with metadata and data as arrays of objects
+- Preserves column types in metadata
+- Good for data transformation pipelines
+
 ```
+databases-json-1704614400000.zip
+├── my-database.json
+├── test-database.json
+└── production-db.json
+```
+
+JSON structure:
+```json
+{
+  "metadata": {
+    "databaseName": "my-database",
+    "exportedAt": "2024-01-07T10:00:00.000Z",
+    "tables": [{
+      "name": "users",
+      "columns": [
+        {"name": "id", "type": "INTEGER"},
+        {"name": "email", "type": "TEXT"}
+      ],
+      "rowCount": 100
+    }]
+  },
+  "tables": {
+    "users": [
+      {"id": 1, "email": "alice@example.com"},
+      {"id": 2, "email": "bob@example.com"}
+    ]
+  }
+}
+```
+
+**CSV Format**
+- ZIP containing `_metadata.json` + CSV per table
+- Spreadsheet-compatible for data analysis
+- Empty tables included in metadata (no CSV file)
+
+```
+databases-csv-1704614400000.zip
+└── my-database/
+    ├── _metadata.json
+    ├── users.csv
+    └── orders.csv
+```
+
+Metadata includes column types for schema reconstruction:
+```json
+{
+  "databaseName": "my-database",
+  "tables": [{
+    "name": "users",
+    "columns": [
+      {"name": "id", "type": "INTEGER"},
+      {"name": "email", "type": "TEXT"}
+    ],
+    "rowCount": 100
+  }]
+}
+```
+
+**Rate Limiting:**
+- 300ms delay between each database export
+- Exponential backoff (2s→4s→8s) on 429 errors
+- Prevents API throttling for large batch exports
 
 **Progress Tracking:**
 ```
-Preparing...                    0%
-Downloading (Database 1/3)...  33%
-Downloading (Database 2/3)...  66%
-Downloading (Database 3/3)... 100%
+Preparing...                      0%
+Exporting my-database (1/3)...   33%
+Exporting test-db (2/3)...       66%
+Exporting production (3/3)...   100%
 Download Complete
 ```
 

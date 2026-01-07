@@ -114,7 +114,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 
 ## 🚀 Version Information
 
-**Current Version:** 2.1.0  
+**Current Version:** 2.2.0  
 **Last Updated:** January 7, 2026  
 **Status:** Production/Stable
 

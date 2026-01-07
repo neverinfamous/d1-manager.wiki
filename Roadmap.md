@@ -2,6 +2,32 @@
 
 Planned features and improvements for D1 Database Manager.
 
+## ✅ Completed in v2.2.0
+
+### Major Features
+- ✅ **Portable Export Formats** - Export databases in SQL, JSON, or CSV/ZIP format
+  - SQL: Full database dump with schema and data
+  - JSON: Portable format with metadata and table data as arrays
+  - CSV: ZIP archive with metadata.json + per-table CSV files
+- ✅ **External Import Support** - Import databases from SQL, JSON, or CSV/ZIP sources
+  - Create new database or import into existing
+  - Automatic schema inference from JSON/CSV metadata
+  - Table preview showing row counts before import
+- ✅ **Batch Export Format Selection** - Choose SQL/JSON/CSV format for bulk downloads
+  - Format dropdown when databases are selected
+  - Progress indicator with database name and progress bar
+
+### Enhancements
+- ✅ **Export Rate Limiting** - 300ms inter-table delay with exponential backoff
+- ✅ **Import Cache Refresh** - Database list auto-refreshes after import
+- ✅ **Local vs Production Auto-detect** - Vite auto-loads .env.development
+
+### Security
+- ✅ **Node.js 22-alpine** - Upgraded from Node 20 (EOL April 2026)
+- ✅ **CodeQL Escaping Fix** - Fixed incomplete string escaping bypass
+
+---
+
 ## ✅ Completed in v2.1.0
 
 ### Major Features
@@ -126,7 +152,7 @@ Want to implement a feature? See **[[Contributing Guide]]** for guidelines.
 
 ---
 
-**Version:** 2.1.0  
+**Version:** 2.2.0  
 **Last Updated:** January 7, 2026  
 **Status:** Active Development
 

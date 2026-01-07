@@ -509,10 +509,16 @@ Home
 
 ### Last Updated
 - **Date**: January 7, 2026
-- **Version**: 2.1.0
+- **Version**: 2.2.0
 - **Status**: Complete and Production-Ready
 
 ### Version History
+- **v2.2.0** (Jan 7, 2026) - Feature release
+  - Added portable export formats (SQL/JSON/CSV)
+  - Added external import support
+  - Added batch export format selection
+  - Security and CI/CD improvements
+
 - **v2.1.0** (Jan 7, 2026) - Feature release
   - Added AI Search Integration documentation
   - Added Health Dashboard documentation

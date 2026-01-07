@@ -48,18 +48,14 @@ npm install
 
 This installs all frontend and backend dependencies.
 
-### 3. Set Up Environment
+### 3. Environment (Auto-Configured)
 
-```bash
-cp .env.example .env
-```
+**No configuration needed!** The app auto-detects local vs production:
 
-**Default `.env` contents:**
-```env
-VITE_WORKER_API=http://localhost:8787
-```
+- During `npm run dev`, Vite auto-loads `.env.development` with localhost URL
+- During `npm run build`, uses `window.location.origin` for production
 
-No other configuration needed for local development!
+The `.env.development` file is included in the repository and automatically used.
 
 ### 4. Start Development Servers
 
@@ -555,38 +551,30 @@ npm run dev
 
 ## Environment Variables
 
-### Available Variables
+### Auto-Detection (Default)
 
-**`.env` file:**
-```env
-# Worker API URL (local development)
-VITE_WORKER_API=http://localhost:8787
+The app automatically detects local vs production:
 
-# Optional: Custom ports
-# VITE_PORT=3000
-# WORKER_PORT=8788
-```
+| Environment | Config File | API URL |
+|-------------|-------------|----------|
+| Development | `.env.development` (auto-loaded) | `http://localhost:8787` |
+| Production | (none needed) | `window.location.origin` |
 
-**Access in Code:**
+**How it works:**
 ```typescript
-// Frontend (Vite)
-const apiUrl = import.meta.env.VITE_WORKER_API;
-
-// Worker (Wrangler)
-// Use wrangler.toml for worker config
+// Frontend code (src/services/api.ts)
+const WORKER_API = import.meta.env.VITE_WORKER_API || window.location.origin
 ```
 
-### Switching to Production
+**No manual switching needed** - just use `npm run dev` or `npm run build`.
 
-**Local mode (default):**
+### Custom Configuration (Optional)
+
+To override the default behavior, create a `.env.local` file (not committed):
+
 ```env
+# Override API URL
 VITE_WORKER_API=http://localhost:8787
-```
-
-**Production mode:**
-```env
-# Comment out to use window.location.origin
-# VITE_WORKER_API=http://localhost:8787
 ```
 
 ## Next Steps

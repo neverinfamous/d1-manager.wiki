@@ -45,49 +45,69 @@ Click **"Clear Selection"** to deselect all databases.
 
 ### Bulk Download
 
-Export multiple databases as SQL dumps in a ZIP archive.
+Export multiple databases in your chosen format (SQL, JSON, or CSV) as a ZIP archive.
 
 **Steps:**
 1. Select databases using checkboxes
-2. Click **"Download Selected"**
-3. Wait for export (progress shown)
-4. ZIP file downloads automatically
+2. Choose export format from dropdown (SQL/JSON/CSV)
+3. Click **"Download Selected"**
+4. Wait for export (progress shows current database name)
+5. ZIP file downloads automatically
 
-**Progress Tracking:**
+**Format Selection:**
 ```
-Preparing...                    0%
-Downloading (Database 1/3)...  33%
-Downloading (Database 2/3)...  66%
-Downloading (Database 3/3)... 100%
-Download Complete ✓
+┌─────────┐ ┌──────────────────────┐
+│  SQL ▼  │ │ Download Selected    │
+└─────────┘ └──────────────────────┘
 ```
 
-**ZIP Contents:**
+**Export Formats:**
+- **SQL** - Complete database dump with CREATE TABLE + INSERT (default)
+- **JSON** - Portable JSON with metadata + arrays of objects per table
+- **CSV** - ZIP containing `_metadata.json` + CSV per table
+
+**Progress Indicator:**
 ```
-databases-export.zip
+┌─────────────────────────────────────────────────────┐
+│ ↻ Exporting my-database...           2 / 5 databases │
+│ ████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  40% │
+└─────────────────────────────────────────────────────┘
+```
+
+**ZIP Contents (SQL):**
+```
+databases-sql-1704614400000.zip
 ├── my-database.sql
 ├── test-database.sql
 └── production-db.sql
 ```
 
-**SQL Format:**
-```sql
--- my-database.sql
-CREATE TABLE users (
-  id INTEGER PRIMARY KEY,
-  name TEXT NOT NULL
-);
-
-INSERT INTO users VALUES (1, 'Alice');
-INSERT INTO users VALUES (2, 'Bob');
-
-CREATE INDEX idx_users_name ON users(name);
+**ZIP Contents (JSON):**
+```
+databases-json-1704614400000.zip
+├── my-database.json
+├── test-database.json
+└── production-db.json
 ```
 
+**ZIP Contents (CSV):**
+```
+databases-csv-1704614400000.zip
+└── my-database/
+    ├── _metadata.json
+    ├── users.csv
+    └── orders.csv
+```
+
+**Rate Limiting:**
+- 300ms delay between each database export
+- Exponential backoff (2s→4s→8s) on 429 errors
+- Prevents API throttling for large batch exports
+
 **Use Cases:**
-- Regular backups
-- Database migration prep
-- Development snapshots
+- Regular backups (SQL)
+- Data analysis pipelines (CSV)
+- Cross-platform data transfer (JSON)
 - Archive old databases
 
 **FTS5 Limitation:**

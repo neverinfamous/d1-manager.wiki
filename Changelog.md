@@ -4,7 +4,32 @@ All notable changes to the D1 Database Manager are documented here.
 
 ---
 
-## [Unreleased]
+## [2.2.0] - January 7, 2026
+
+### Added
+- **Portable Export Formats**: Export databases in SQL, JSON, or CSV/ZIP format
+  - SQL: Full database dump with schema and data (standard .sql file)
+  - JSON: Portable JSON format with metadata and table data as arrays of objects
+  - CSV: ZIP archive containing `_metadata.json` + per-table CSV files with column types
+  - Empty table handling: tables with 0 rows export metadata only
+  - All formats include schema information for complete database reconstruction
+- **External Import Support**: Import databases from SQL, JSON, or CSV/ZIP sources
+  - Create new database or import into existing database
+  - Automatic schema inference from JSON/CSV metadata
+  - Table preview showing row counts per table before import
+  - Empty table support: creates schema for tables with no data rows
+  - Better error messages for "database already exists" and other common issues
+- **Batch Export Format Selection**: Choose SQL/JSON/CSV format for bulk downloads
+  - Format dropdown appears when databases are selected
+  - Progress indicator shows current database name, completed count, and progress bar
+  - Rate limiting with 300ms delay between databases prevents API throttling
+
+### Improved
+- **Export Rate Limiting**: Increased inter-table delay from 100ms to 300ms with exponential backoff retry (2s→4s→8s) for 429 errors
+- **Import Cache Refresh**: Database list now automatically refreshes after successful import (no page reload needed)
+
+### Developer Experience
+- **Auto-detect local vs production**: Environment configuration simplified with `.env.development` auto-loaded by Vite during `npm run dev`. No more manually commenting/uncommenting `.env` to switch between dev and prod.
 
 ### Security
 - **Fixed** CodeQL alert for incomplete string escaping in AI Search markdown export - Now escapes backslashes before pipes to prevent escaping bypass
@@ -13,6 +38,10 @@ All notable changes to the D1 Database Manager are documented here.
 
 ### CI/CD
 - **Fixed** Docker gating to properly block on CodeQL security alerts - Added `fail-on: error` to CodeQL analyze step
+
+### Dependencies
+- **wrangler**: Downgraded 4.56.0 → 4.54.0 (4.56.0 deprecated due to AI module peer dependency bug and R2 Data Catalog issues)
+- **vite**: Updated 7.3.0 → 7.3.1
 
 ---
 
