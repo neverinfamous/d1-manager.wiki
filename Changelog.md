@@ -30,6 +30,7 @@ All notable changes to the D1 Database Manager are documented here.
 
 ### Developer Experience
 - **Auto-detect local vs production**: Environment configuration simplified with `.env.development` auto-loaded by Vite during `npm run dev`. No more manually commenting/uncommenting `.env` to switch between dev and prod.
+- **Simplified** Wrangler config - `wrangler.toml` now committed to repo; removed `wrangler.toml.example` and `wrangler.jsonc`
 
 ### Security
 - **Fixed** CodeQL alert for incomplete string escaping in AI Search markdown export - Now escapes backslashes before pipes to prevent escaping bypass

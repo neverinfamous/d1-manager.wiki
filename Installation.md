@@ -85,15 +85,11 @@ npm --version
 npm run build
 ```
 
-### 3. Create Wrangler Configuration
+### 3. Wrangler Configuration
 
-Copy the example Wrangler configuration:
+The `wrangler.toml` file is included in the repository with production settings.
 
-```bash
-cp wrangler.toml.example wrangler.toml
-```
-
-Edit `wrangler.toml` with your settings (see [[Configuration]]).
+Edit `wrangler.toml` with your D1 database ID and R2 bucket name (see [[Configuration]]).
 
 ## Development Setup
 
