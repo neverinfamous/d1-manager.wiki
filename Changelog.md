@@ -4,6 +4,13 @@ All notable changes to the D1 Database Manager are documented here.
 
 ---
 
+## [Unreleased]
+
+### Security
+- **Documented** CVE-2026-22184 (zlib buffer overflow in untgz) - NOT EXPLOITABLE (D1 Manager does not use untgz utility); awaiting zlib 1.3.1.3 from Alpine
+
+---
+
 ## [2.3.0] - January 7, 2026
 
 ### Added
