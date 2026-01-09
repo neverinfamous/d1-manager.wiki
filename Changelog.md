@@ -6,6 +6,9 @@ All notable changes to the D1 Database Manager are documented here.
 
 ## [Unreleased]
 
+### Fixed
+- **Local Development Server**: Fixed "Cannot read properties of undefined (reading 'fetch')" error when running `npx wrangler dev --config wrangler.dev.toml` - Worker now properly handles missing ASSETS binding in local dev (ASSETS is only available in production, Vite serves frontend locally)
+
 ### Security
 - **Documented** CVE-2026-22184 (zlib buffer overflow in untgz) - NOT EXPLOITABLE (D1 Manager does not use untgz utility); awaiting zlib 1.3.1.3 from Alpine
 
