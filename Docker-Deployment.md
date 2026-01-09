@@ -36,7 +36,7 @@ D1 Manager can be deployed using Docker for local development, testing, or self-
 **Verify Installation:**
 ```bash
 docker --version    # Should show Docker version
-docker-compose --version  # Should show compose version
+docker compose version  # Should show compose version
 wrangler --version  # Should show wrangler version
 ```
 
@@ -110,7 +110,7 @@ docker build -t d1-manager .
 **Dockerfile:**
 ```dockerfile
 # Build stage
-FROM node:18-alpine AS builder
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
@@ -152,8 +152,6 @@ docker run -d \
 ### docker-compose.yml
 
 ```yaml
-version: '3.8'
-
 services:
   d1-manager:
     image: writenotenow/d1-manager:latest
@@ -169,22 +167,22 @@ services:
 
 **Start:**
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 **Stop:**
 ```bash
-docker-compose down
+docker compose down
 ```
 
 **View Logs:**
 ```bash
-docker-compose logs -f
+docker compose logs -f
 ```
 
 **Rebuild:**
 ```bash
-docker-compose up -d --build
+docker compose up -d --build
 ```
 
 ## Environment Variables
@@ -306,8 +304,6 @@ d1.yourdomain.com {
 
 **docker-compose.yml with Traefik:**
 ```yaml
-version: '3.8'
-
 services:
   traefik:
     image: traefik:v2.10
@@ -347,14 +343,14 @@ No volumes needed for data persistence.
 
 **1. Use Specific Version Tag:**
 ```bash
-docker pull writenotenow/d1-manager:v1.1.1
+docker pull writenotenow/d1-manager:v2.3.0
 ```
 
 **2. Enable Health Checks:**
 ```yaml
 services:
   d1-manager:
-    image: writenotenow/d1-manager:v1.1.1
+    image: writenotenow/d1-manager:v2.3.0
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost"]
       interval: 30s
@@ -366,7 +362,7 @@ services:
 ```yaml
 services:
   d1-manager:
-    image: writenotenow/d1-manager:v1.1.1
+    image: writenotenow/d1-manager:v2.3.0
     deploy:
       resources:
         limits:
@@ -472,8 +468,8 @@ docker run -d \
 ### With Docker Compose
 
 ```bash
-docker-compose pull
-docker-compose up -d
+docker compose pull
+docker compose up -d
 ```
 
 ### Zero-Downtime Update
@@ -579,7 +575,7 @@ spec:
     spec:
       containers:
       - name: d1-manager
-        image: writenotenow/d1-manager:v1.1.1
+        image: writenotenow/d1-manager:v2.3.0
         ports:
         - containerPort: 80
         env:
@@ -619,7 +615,7 @@ kubectl apply -f deployment.yaml
 
 **Available Tags:**
 - `latest` - Latest stable release
-- `v1.1.1` - Specific version
+- `v2.3.0` - Specific version
 - `dev` - Development builds
 
 **Pull:**

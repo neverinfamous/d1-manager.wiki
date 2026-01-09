@@ -18,7 +18,7 @@ D1 Manager is designed for easy local development with no Cloudflare credentials
 Before starting, install:
 
 **Required:**
-- **Node.js** 18+ ([download](https://nodejs.org/))
+- **Node.js** 20+ ([download](https://nodejs.org/))
 - **npm** (comes with Node.js)
 
 **Optional:**
@@ -27,7 +27,7 @@ Before starting, install:
 
 **Verify Installation:**
 ```bash
-node --version   # Should show v18.0.0 or higher
+node --version   # Should show v20.0.0 or higher
 npm --version    # Should show 9.0.0 or higher
 ```
 

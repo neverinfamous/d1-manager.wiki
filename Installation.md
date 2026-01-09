@@ -6,7 +6,7 @@ This guide covers all methods for installing and setting up D1 Database Manager.
 
 Before you begin, ensure you have:
 
-- **Node.js 18 or higher** - [Download here](https://nodejs.org/)
+- **Node.js 20 or higher** - [Download here](https://nodejs.org/)
 - **npm** (comes with Node.js)
 - **Git** - For cloning the repository
 - **Cloudflare Account** - Required for production deployment (free tier available)
@@ -75,7 +75,7 @@ VITE_WORKER_API=http://localhost:8787
 Check that all dependencies are installed correctly:
 
 ```bash
-# Check Node.js version (should be 18+)
+# Check Node.js version (should be 20+)
 node --version
 
 # Check npm version
@@ -175,7 +175,7 @@ npm run build
 docker pull writenotenow/d1-manager:latest
 
 # Restart your containers
-docker-compose restart  # If using docker-compose
+docker compose restart  # If using docker-compose
 ```
 
 ## Verifying the Installation
@@ -200,7 +200,7 @@ After installation, verify everything works:
 
 **Error:** `The engine "node" is incompatible with this module`
 
-**Solution:** Upgrade to Node.js 18 or higher:
+**Solution:** Upgrade to Node.js 20 or higher:
 ```bash
 node --version  # Check current version
 # Download latest LTS from https://nodejs.org/

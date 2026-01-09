@@ -1,6 +1,6 @@
 # D1 Database Manager Wiki
 
-*Last Updated January 7, 2026*
+*Last Updated January 9, 2026*
 
 Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-featured web application for managing Cloudflare D1 databases with enterprise-grade authentication.
 
@@ -115,12 +115,12 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 ## 🚀 Version Information
 
 **Current Version:** 2.3.0  
-**Last Updated:** January 7, 2026  
+**Last Updated:** January 9, 2026  
 **Status:** Production/Stable
 
 ### Technology Stack
-- **Frontend:** React 19.2.0, Vite 7.2.4, TypeScript 5.9.3
-- **UI:** Tailwind CSS 3.4.18, shadcn/ui
+- **Frontend:** React 19.2.3, Vite 7.3.1, TypeScript 5.9.3
+- **UI:** Tailwind CSS 4.1.17, shadcn/ui
 - **Backend:** Cloudflare Workers, D1 + R2 + Durable Objects
 - **Auth:** Cloudflare Access (Zero Trust)
 
