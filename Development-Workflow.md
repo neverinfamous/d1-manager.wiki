@@ -190,9 +190,8 @@ npx wrangler dev --config wrangler.dev.toml --local  # Terminal 2
 
 **Deploy to your Cloudflare account:**
 ```bash
-# Set up your own wrangler.toml
-cp wrangler.toml.example wrangler.toml
-# Add your configuration
+# Edit wrangler.toml with your configuration
+# Add your database_id and other settings
 
 # Build and deploy
 npm run build

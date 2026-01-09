@@ -25,7 +25,7 @@ d1-manager/
 ├── tailwind.config.js        # Tailwind CSS config
 ├── postcss.config.js         # PostCSS configuration
 ├── components.json           # shadcn/ui config
-├── wrangler.toml.example     # Worker config template
+├── wrangler.toml             # Worker production config
 ├── wrangler.dev.toml         # Development config
 ├── .env.example              # Environment template
 ├── .gitignore                # Git ignore rules
@@ -254,9 +254,9 @@ export default defineConfig({
 - TypeScript: true
 - Alias: `@/components`
 
-### wrangler.toml.example
+### wrangler.toml
 
-**Purpose:** Worker configuration template
+**Purpose:** Worker production configuration
 
 **Sections:**
 - Worker name

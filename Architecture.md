@@ -123,8 +123,7 @@ d1-manager/
 ├── dist/                         # Build output (git-ignored)
 ├── node_modules/                 # Dependencies (git-ignored)
 ├── .env                          # Environment vars (git-ignored)
-├── wrangler.toml                 # Production config (git-ignored)
-├── wrangler.toml.example         # Config template
+├── wrangler.toml                 # Production config
 ├── wrangler.dev.toml             # Dev config
 ├── vite.config.ts                # Vite configuration
 ├── tailwind.config.js            # Tailwind configuration

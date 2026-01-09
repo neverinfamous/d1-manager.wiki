@@ -45,13 +45,7 @@ wrangler whoami
 
 ### Step 3: Create Production Configuration
 
-Copy the example configuration:
-
-```bash
-cp wrangler.toml.example wrangler.toml
-```
-
-Edit `wrangler.toml`:
+Edit `wrangler.toml` with your configuration:
 
 ```toml
 name = "d1-manager"
@@ -154,7 +148,7 @@ tag = "v1"
 new_classes = ["BackupDO"]
 ```
 
-> **Note:** The `wrangler.toml.example` already includes this configuration. R2 backup enables cloud storage for database backups with one-click restore. See [[R2-Backup-Restore]] for complete documentation.
+> **Note:** The `wrangler.toml` includes this configuration. R2 backup enables cloud storage for database backups with one-click restore. See [[R2-Backup-Restore]] for complete documentation.
 
 ### Step 6: Set Up Cloudflare Access
 

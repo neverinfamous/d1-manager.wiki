@@ -195,7 +195,7 @@ npx wrangler secret put POLICY_AUD
 
 **Never:**
 - Commit secrets to git
-- Include in wrangler.toml (use wrangler.toml.example)
+- Commit wrangler.toml (secrets are set via wrangler CLI)
 - Log secrets
 - Expose in API responses
 
@@ -258,7 +258,6 @@ wrangler.toml
 
 **Provide examples:**
 ```
-wrangler.toml.example
 .env.example
 ```
 
