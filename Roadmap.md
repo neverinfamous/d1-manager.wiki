@@ -101,21 +101,14 @@ Planned features and improvements for D1 Database Manager.
 
 ## 🚧 Planned Features (Prioritized)
 
-### 1. AI-Assisted Query Optimization ⭐⭐
-
-**Benefit:** Medium  
-**Difficulty:** 🟡 Medium
-
-Suggest query optimizations based on execution plans and index analysis.
-
-### 2. Dependency Export ⭐⭐
+### 1. Dependency Export ⭐⭐
 
 **Benefit:** Low-Medium  
 **Difficulty:** 🟢 Low
 
 Export schema relationships as JSON or documentation files for external tools.
 
-### 3. Force Delete Mode ⭐
+### 2. Force Delete Mode ⭐
 
 **Benefit:** Low  
 **Difficulty:** 🟢 Low
