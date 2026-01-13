@@ -82,7 +82,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 
 **Output:**
 ```
- ⛅️ wrangler 4.45.0
+ ⛅️ wrangler 4.58.0
 -------------------
 ⎔ Starting local server...
 [wrangler:inf] Ready on http://localhost:8787

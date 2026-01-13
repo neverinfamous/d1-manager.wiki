@@ -7,7 +7,7 @@ Solutions to common problems and errors in D1 Database Manager.
 ### Check System Status
 
 ```bash
-# 1. Verify Node.js version (must be 18+)
+# 1. Verify Node.js version (must be 20+)
 node --version
 
 # 2. Check Wrangler authentication
@@ -44,7 +44,7 @@ npm install
 npm install --legacy-peer-deps
 
 # Option 3: Update Node.js to latest LTS
-node --version  # Should be 18+
+node --version  # Should be 20+
 ```
 
 ### Port Already in Use

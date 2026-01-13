@@ -34,14 +34,13 @@ Complete list of technologies, libraries, and tools used in D1 Database Manager.
 
 | Technology | Version | Purpose |
 |------------|---------|---------|
-| **Tailwind CSS** | 3.4.18 | Utility-first CSS framework |
+| **Tailwind CSS** | 4.1.17 | Utility-first CSS framework |
 | **shadcn/ui** | Latest | Pre-built accessible components |
-| **Lucide React** | 0.548.0 | Icon library (fork of Feather Icons) |
+| **Lucide React** | Latest | Icon library (fork of Feather Icons) |
 | **Radix UI** | Various | Unstyled, accessible component primitives |
 | **class-variance-authority** | 0.7.1 | CVA for component variants |
 | **clsx** | 2.1.1 | Conditional class name utility |
 | **tailwind-merge** | 3.3.1 | Merge Tailwind classes without conflicts |
-| **tailwindcss-animate** | 1.0.7 | Animation utilities for Tailwind |
 
 **Radix UI Components Used:**
 - `@radix-ui/react-accordion` - Collapsible sections
@@ -111,7 +110,7 @@ Complete list of technologies, libraries, and tools used in D1 Database Manager.
 | **Cloudflare Workers** | Runtime API | Edge compute platform |
 | **Cloudflare D1** | Latest | SQLite-compatible edge database |
 | **Cloudflare Access** | Zero Trust | Enterprise authentication |
-| **Wrangler** | 4.45.0 | CLI for development and deployment |
+| **Wrangler** | 4.58.0 | CLI for development and deployment |
 
 **Why Cloudflare Workers:**
 - 300+ edge locations globally
@@ -138,8 +137,8 @@ Complete list of technologies, libraries, and tools used in D1 Database Manager.
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| **@cloudflare/workers-types** | 4.20251014.0 | TypeScript types for Workers API |
-| **esbuild** | 0.25.10 | Fast JavaScript bundler |
+| **@cloudflare/workers-types** | 4.20260109.0 | TypeScript types for Workers API |
+| **esbuild** | 0.25.12 | Fast JavaScript bundler |
 
 ## Development Tools
 
@@ -147,9 +146,8 @@ Complete list of technologies, libraries, and tools used in D1 Database Manager.
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| **esbuild** | 0.25.10 | Fast bundling for Worker |
+| **esbuild** | 0.25.12 | Fast bundling for Worker |
 | **PostCSS** | 8.5.6 | CSS processing |
-| **Autoprefixer** | 10.4.21 | Add vendor prefixes automatically |
 
 **Why esbuild:**
 - 10-100x faster than webpack/rollup
@@ -161,11 +159,11 @@ Complete list of technologies, libraries, and tools used in D1 Database Manager.
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| **ESLint** | 9.36.0 | JavaScript/TypeScript linting |
+| **ESLint** | 9.39.2 | JavaScript/TypeScript linting |
 | **@eslint/js** | 9.13.0 | ESLint base config |
-| **typescript-eslint** | 8.46.2 | TypeScript-specific linting rules |
+| **typescript-eslint** | 8.52.0 | TypeScript-specific linting rules |
 | **eslint-plugin-react-hooks** | 7.0.1 | React Hooks linting |
-| **eslint-plugin-react-refresh** | 0.4.14 | React Fast Refresh linting |
+| **eslint-plugin-react-refresh** | 0.4.26 | React Fast Refresh linting |
 
 **ESLint Configuration:**
 ```javascript
@@ -196,7 +194,7 @@ export default [
 
 ### Runtime
 
-- **Node.js**: 18+ (LTS)
+- **Node.js**: 20+ (LTS)
 - **npm**: Comes with Node.js
 - **Package Manager**: npm (lock file: `package-lock.json`)
 

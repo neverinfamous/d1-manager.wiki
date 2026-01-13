@@ -44,7 +44,7 @@ D1 Manager is a full-stack web application built on Cloudflare's edge platform.
 | React | 19.2.1 | UI library with hooks |
 | TypeScript | 5.9.3 | Type-safe JavaScript |
 | Vite | 7.2.7 | Build tool & dev server |
-| Tailwind CSS | 3.4.18 | Utility-first styling |
+| Tailwind CSS | 4.1.17 | Utility-first styling |
 | shadcn/ui | Latest | Pre-built components |
 | Lucide React | Latest | Icon library |
 | JSZip | 3.10.1 | Client-side ZIP creation |
@@ -57,7 +57,7 @@ D1 Manager is a full-stack web application built on Cloudflare's edge platform.
 | Cloudflare D1 | Latest | SQLite-compatible database |
 | Cloudflare Access | Zero Trust | Enterprise authentication |
 | TypeScript | 5.9.3 | Type-safe backend code |
-| Wrangler | 4.45.0 | Deployment & local dev |
+| Wrangler | 4.58.0 | Deployment & local dev |
 
 ### Development Tools
 

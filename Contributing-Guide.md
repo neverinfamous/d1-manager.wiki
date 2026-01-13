@@ -19,7 +19,7 @@ Thank you for considering contributing to D1 Database Manager! This guide will h
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20+
 - npm
 - Git
 - GitHub account
