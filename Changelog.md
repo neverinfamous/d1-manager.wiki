@@ -6,6 +6,16 @@ All notable changes to the D1 Database Manager are documented here.
 
 ## [Unreleased]
 
+### Added
+- **Schema Comparison with Migration Script Generation**: Enhanced Database Comparison with SQL migration script generation
+  - Compare two databases to view schema differences (tables, columns, indexes, foreign keys, triggers)
+  - Generate executable SQL migration scripts from schema differences
+  - Risk classification for migration steps (safe, warning, danger)
+  - Copy migration script to clipboard or download as `.sql` file
+  - Apply migration directly to target database with confirmation dialog
+  - Handles SQLite-specific constraints (table recreation for column modifications)
+  - New backend endpoint: `GET /api/tables/:dbId/schema-full` for comprehensive schema introspection
+
 ### Fixed
 - **Local Development Server**: Fixed "Cannot read properties of undefined (reading 'fetch')" error when running `npx wrangler dev --config wrangler.dev.toml` - Worker now properly handles missing ASSETS binding in local dev (ASSETS is only available in production, Vite serves frontend locally)
 
