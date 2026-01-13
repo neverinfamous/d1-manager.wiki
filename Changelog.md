@@ -6,6 +6,10 @@ All notable changes to the D1 Database Manager are documented here.
 
 ## [Unreleased]
 
+---
+
+## [2.4.0] - January 13, 2026
+
 ### Added
 - **Schema Comparison with Migration Script Generation**: Enhanced Database Comparison with SQL migration script generation
   - Compare two databases to view schema differences (tables, columns, indexes, foreign keys, triggers)

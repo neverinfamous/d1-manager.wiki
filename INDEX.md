@@ -509,10 +509,11 @@ Home
 
 ### Last Updated
 - **Date**: January 7, 2026
-- **Version**: 2.3.0
+- **Version**: 2.4.0
 - **Status**: Complete and Production-Ready
 
 ### Version History
+- **v2.4.0** (Jan 13, 2026) - Schema Comparison with Migration Script Generation
 - **v2.3.0** (Jan 7, 2026) - Query Insights feature release
 - **v2.2.0** (Jan 7, 2026) - Feature release
   - Added portable export formats (SQL/JSON/CSV)
