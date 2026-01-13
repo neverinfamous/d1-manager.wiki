@@ -13,6 +13,7 @@ All notable changes to the D1 Database Manager are documented here.
   - Risk classification for migration steps (safe, warning, danger)
   - Copy migration script to clipboard or download as `.sql` file
   - Apply migration directly to target database with confirmation dialog
+  - Idempotent apply: automatically skips ADD COLUMN for columns that already exist
   - Handles SQLite-specific constraints (table recreation for column modifications)
   - New backend endpoint: `GET /api/tables/:dbId/schema-full` for comprehensive schema introspection
 
