@@ -13,9 +13,10 @@ All notable changes to the D1 Database Manager are documented here.
 - **Documented** CVE-2026-22184 (zlib buffer overflow in untgz) - NOT EXPLOITABLE (D1 Manager does not use untgz utility); awaiting zlib 1.3.1.3 from Alpine
 
 ### Dependencies
-- **Types Group**: Updated `@types/node` 24.9.3 → 25.0.6, `@types/react` 19.2.3 → 19.2.8; removed `@types/diff` (diff 8.x includes bundled types)
-- **@cloudflare/workers-types**: Updated 4.20260107.1 → 4.20260109.0
-- **wrangler**: Updated 4.57.0 → 4.58.0
+- **Types Group**: Updated `@types/node` 25.0.6 → 25.0.7
+- **@cloudflare/workers-types**: Updated 4.20260111.0 → 4.20260113.0
+- **@babel/core**: Updated 7.28.5 → 7.28.6
+- **diff**: Updated 8.0.2 → 8.0.3
 - **esbuild**: Held at 0.25.12 (pinned in overrides for Wrangler compatibility)
 
 ---
