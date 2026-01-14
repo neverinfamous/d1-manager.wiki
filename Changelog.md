@@ -6,6 +6,17 @@ All notable changes to the D1 Database Manager are documented here.
 
 ## [Unreleased]
 
+### Changed
+- **Node.js 24 LTS Baseline**: Upgraded from Node 22 to Node 24 LTS across all configurations
+  - Dockerfile updated to use `node:24-alpine` for both builder and runtime stages
+  - GitHub Actions workflows updated to use Node 24.x as primary version
+  - `package.json` now includes `engines` field requiring Node.js >=24.0.0
+  - README prerequisites updated to specify Node.js 24+ (LTS)
+
+### Dependencies
+- **@cloudflare/workers-types**: Updated 4.20260113.0 → 4.20260114.0
+- **esbuild**: Held at 0.25.12 (pinned in overrides for Wrangler compatibility)
+
 ---
 
 ## [2.4.0] - January 13, 2026
