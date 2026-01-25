@@ -28,7 +28,7 @@ All notable changes to the D1 Database Manager are documented here.
 ### Security
 - **CVE-2026-23745** (tar path traversal): Updated tar to 7.5.4 in Dockerfile npm patching and package.json override
 - **CVE-2026-23950** (tar Unicode handling): Updated tar to 7.5.4 in Dockerfile npm patching and package.json override
-- **CodeQL js/stack-trace-exposure**: Refactored SQL error sanitization into dedicated `sanitizeErrorForClient` function with additional security patterns (removes stack traces, file paths, IP addresses)
+- **CodeQL js/stack-trace-exposure**: Replaced error sanitization with `classifySqlError` allowlist function that returns only predefined static strings - no data from original error flows to response, fully breaking taint tracking
 
 ### CI/CD
 - **Fixed Docker Security Gate**: Restructured `docker-publish.yml` to properly gate Docker Hub publishing on security scan results
