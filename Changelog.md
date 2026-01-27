@@ -14,14 +14,16 @@ All notable changes to the D1 Database Manager are documented here.
   - README prerequisites updated to specify Node.js 24+ (LTS)
 
 ### Dependencies
-- **@cloudflare/workers-types**: Updated 4.20260114.0 → 4.20260124.0
+- **@cloudflare/workers-types**: Updated 4.20260114.0 → 4.20260127.0
 - **@types/node**: Updated 25.0.8 → 25.0.10
-- **@types/react**: Updated 19.2.8 → 19.2.9
+- **@types/react**: Updated 19.2.8 → 19.2.10
+- **react**: Updated 19.2.3 → 19.2.4
+- **react-dom**: Updated 19.2.3 → 19.2.4
 - **globals**: Updated 17.0.0 → 17.1.0
 - **lucide-react**: Updated 0.562.0 → 0.563.0
 - **sql-formatter**: Updated 15.6.12 → 15.7.0
-- **typescript-eslint**: Updated 8.53.0 → 8.53.1
-- **wrangler**: Updated 4.59.1 → 4.60.0
+- **typescript-eslint**: Updated 8.53.0 → 8.54.0
+- **wrangler**: Updated 4.59.1 → 4.61.0
 - **esbuild**: Updated 0.25.12 → 0.27.2 (added override to force transitive deps via drizzle-kit)
 - **tar**: Updated override 7.5.2 → 7.5.4 (CVE-2026-23745, CVE-2026-23950)
 
