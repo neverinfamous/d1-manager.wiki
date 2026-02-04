@@ -38,6 +38,13 @@ All notable changes to the D1 Database Manager are documented here.
   - Now: Images are built in `build-platform` (no push), scanned in `security-scan`, then pushed in new `push-platform` job only after scan passes
   - Ensures no Docker images are published if security vulnerabilities are detected
 
+### Code Quality
+- **ESLint Remediation**: Eliminated all `eslint-disable` comments from the codebase
+  - Applied `useCallback` memoization pattern to 15 React components for proper `react-hooks/exhaustive-deps` compliance
+  - Affected components: App, BackupRestoreHub, CloneDatabaseDialog, DatabaseComparison, DatabaseView, DrizzleConsole, ExportDatabaseDialog, FTS5FromTableConverter, FTS5Manager, IndexAnalyzer, JobHistory, JobHistoryDialog, QueryBuilder, R2RestoreDialog, TableView
+  - The `react-refresh/only-export-components` rule is handled via `eslint.config.js` configuration (`allowConstantExport: true`)
+  - Zero eslint-disable comments remaining in source code
+
 ---
 
 ## [2.4.0] - January 13, 2026
