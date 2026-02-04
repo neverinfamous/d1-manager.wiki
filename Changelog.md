@@ -29,11 +29,14 @@ All notable changes to the D1 Database Manager are documented here.
 - **typescript-eslint**: Updated 8.53.0 → 8.54.0
 - **wrangler**: Updated 4.59.1 → 4.62.0
 - **esbuild**: Updated 0.25.12 → 0.27.2 (added override to force transitive deps via drizzle-kit)
-- **tar**: Updated override 7.5.2 → 7.5.4 (CVE-2026-23745, CVE-2026-23950)
+- **tar**: Updated override 7.5.2 → 7.5.7 (CVE-2026-23745, CVE-2026-23950, CVE-2026-24842)
+- **@isaacs/brace-expansion**: Added override ^5.0.1 (GHSA-7h2j-956f-4vf2)
 
 ### Security
-- **CVE-2026-23745** (tar path traversal): Updated tar to 7.5.4 in Dockerfile npm patching and package.json override
-- **CVE-2026-23950** (tar Unicode handling): Updated tar to 7.5.4 in Dockerfile npm patching and package.json override
+- **CVE-2026-24842** (tar path traversal): Updated tar override to 7.5.7 to address additional path traversal vulnerability
+- **GHSA-7h2j-956f-4vf2** (@isaacs/brace-expansion ReDoS): Added override ^5.0.1 to fix critical regex complexity vulnerability (CVSS 9.2)
+- **CVE-2026-23745** (tar path traversal): Updated tar to 7.5.7 in Dockerfile npm patching and package.json override
+- **CVE-2026-23950** (tar Unicode handling): Updated tar to 7.5.7 in Dockerfile npm patching and package.json override
 - **CodeQL js/stack-trace-exposure**: Replaced error sanitization with `classifySqlError` allowlist function that returns only predefined static strings - no data from original error flows to response, fully breaking taint tracking
 
 ### CI/CD
