@@ -116,7 +116,7 @@ docker build -t d1-manager .
 
 ```dockerfile
 # Build stage
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -368,7 +368,7 @@ No volumes needed for data persistence.
 **1. Use Specific Version Tag:**
 
 ```bash
-docker pull writenotenow/d1-manager:v2.4.0
+docker pull writenotenow/d1-manager:v2.5.0
 ```
 
 **2. Enable Health Checks:**
@@ -376,7 +376,7 @@ docker pull writenotenow/d1-manager:v2.4.0
 ```yaml
 services:
   d1-manager:
-    image: writenotenow/d1-manager:v2.4.0
+    image: writenotenow/d1-manager:v2.5.0
     healthcheck:
       test:
         ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost"]
@@ -390,7 +390,7 @@ services:
 ```yaml
 services:
   d1-manager:
-    image: writenotenow/d1-manager:v2.4.0
+    image: writenotenow/d1-manager:v2.5.0
     deploy:
       resources:
         limits:
@@ -622,7 +622,7 @@ spec:
     spec:
       containers:
         - name: d1-manager
-          image: writenotenow/d1-manager:v2.4.0
+          image: writenotenow/d1-manager:v2.5.0
           ports:
             - containerPort: 80
           env:
@@ -663,7 +663,7 @@ kubectl apply -f deployment.yaml
 **Available Tags:**
 
 - `latest` - Latest stable release
-- `v2.4.0` - Specific version
+- `v2.5.0` - Specific version
 - `dev` - Development builds
 
 **Pull:**

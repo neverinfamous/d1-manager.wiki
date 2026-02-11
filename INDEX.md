@@ -533,12 +533,13 @@ Home
 
 ### Last Updated
 
-- **Date**: January 7, 2026
-- **Version**: 2.4.0
+- **Date**: February 10, 2026
+- **Version**: 2.5.0
 - **Status**: Complete and Production-Ready
 
 ### Version History
 
+- **v2.5.0** (Feb 10, 2026) - Node.js 24 LTS, Query Builder fix, security patches, ESLint remediation
 - **v2.4.0** (Jan 13, 2026) - Schema Comparison with Migration Script Generation
 - **v2.3.0** (Jan 7, 2026) - Query Insights feature release
 - **v2.2.0** (Jan 7, 2026) - Feature release
