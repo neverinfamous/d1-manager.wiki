@@ -13,6 +13,13 @@ All notable changes to the D1 Database Manager are documented here.
   - `package.json` now includes `engines` field requiring Node.js >=24.0.0
   - README prerequisites updated to specify Node.js 24+ (LTS)
 
+### Fixed
+- **Query Builder Results Display**: Fixed bug where clicking Execute in the Query Builder tab produced no visual feedback despite the query executing successfully on the backend
+  - Results panel was gated on `results.length > 0`, hiding the panel entirely for zero-row results and providing no execution feedback
+  - Now displays Results panel after every successful execution with row count, execution time, and served-by region/replica metadata
+  - Handles zero-result queries with "Query returned no results" or "X row(s) affected" messaging
+  - Added CSV export button for result data (matching SQL Editor feature parity)
+
 ### Dependencies
 - **@babel/core**: Updated 7.28.6 → 7.29.0
 - **@cloudflare/workers-types**: Updated 4.20260114.0 → 4.20260203.0
