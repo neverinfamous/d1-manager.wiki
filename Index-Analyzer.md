@@ -61,6 +61,7 @@ Each recommendation includes:
 ### Rationale
 
 A clear explanation of why the index is recommended:
+
 - "Used in WHERE clause 5 times in recent queries"
 - "Foreign key column referencing users.id"
 - "Used in ORDER BY clause 3 times"
@@ -68,6 +69,7 @@ A clear explanation of why the index is recommended:
 ### Estimated Impact
 
 Description of expected performance improvements:
+
 - "High - Will significantly speed up filtered queries"
 - "High - Dramatically improves JOIN performance"
 - "Medium - Speeds up sorted result retrieval"
@@ -75,6 +77,7 @@ Description of expected performance improvements:
 ### Suggested SQL
 
 Ready-to-execute SQL statement following D1 best practices:
+
 ```sql
 CREATE INDEX idx_posts_user_id ON posts(user_id);
 ```
@@ -117,12 +120,14 @@ You have two options for implementing recommendations:
 ### When to Create Indexes
 
 ✅ **DO Create Indexes For:**
+
 - Foreign key columns (critical for JOIN performance)
 - Columns frequently used in WHERE clauses
 - Columns used for sorting (ORDER BY) in common queries
 - Unique columns like email addresses or usernames
 
 ❌ **DON'T Create Indexes For:**
+
 - Primary key columns (already auto-indexed)
 - Small tables with few rows (< 100 rows)
 - Columns that are rarely queried
@@ -131,11 +136,13 @@ You have two options for implementing recommendations:
 ### Index Naming Convention
 
 The analyzer follows the standard naming format:
+
 ```
 idx_<table_name>_<column_name>
 ```
 
 **Examples:**
+
 - `idx_users_email`
 - `idx_posts_user_id`
 - `idx_comments_post_id`
@@ -185,6 +192,7 @@ The analyzer displays all current indexes organized by table:
 - **UNIQUE** - Whether the index enforces uniqueness
 
 **Auto-Generated Indexes:**
+
 - `sqlite_autoindex_*` - Automatically created for PRIMARY KEY constraints
 - These don't need to be manually recreated
 
@@ -206,6 +214,7 @@ This is calculated as: `rows returned / rows read` across recent queries.
 **Scenario:** You have a blog with `posts` and `comments` tables. Comments reference posts via `post_id`.
 
 **Recommendation:**
+
 ```
 Table: comments
 Column: post_id
@@ -221,6 +230,7 @@ SQL: CREATE INDEX idx_comments_post_id ON comments(post_id);
 **Scenario:** Your user authentication system frequently queries users by email address.
 
 **Recommendation:**
+
 ```
 Table: users
 Column: email
@@ -236,6 +246,7 @@ SQL: CREATE INDEX idx_users_email ON users(email);
 **Scenario:** Your admin dashboard displays users sorted by creation date.
 
 **Recommendation:**
+
 ```
 Table: users
 Column: created_at
@@ -251,6 +262,7 @@ SQL: CREATE INDEX idx_users_created_at ON users(created_at);
 ### "No Recommendations" Message
 
 If the analyzer shows no recommendations:
+
 - ✅ Your database is well-optimized!
 - All critical columns already have indexes
 - Query patterns don't reveal optimization opportunities
@@ -266,6 +278,7 @@ You can still review existing indexes in the lower section.
 ### Query History Not Available
 
 If you just created the database or haven't executed many queries:
+
 - The analyzer will rely on schema analysis only
 - Execute some queries to provide data for pattern detection
 - Re-analyze after running typical workload queries
@@ -291,10 +304,12 @@ If you just created the database or haven't executed many queries:
 ### Supported Index Types
 
 Currently supports:
+
 - Single-column B-tree indexes (SQLite default)
 - UNIQUE indexes (if specified in schema)
 
 Future enhancements may include:
+
 - Composite (multi-column) indexes
 - Partial indexes with WHERE clauses
 - Expression indexes
@@ -325,6 +340,7 @@ GET /api/indexes/:databaseId/analyze
 ```
 
 **Response:**
+
 ```json
 {
   "recommendations": [
@@ -363,4 +379,3 @@ GET /api/indexes/:databaseId/analyze
 - [SQLite Index Documentation](https://www.sqlite.org/queryplanner.html)
 - [Cloudflare D1 Best Practices - Use Indexes](https://developers.cloudflare.com/d1/best-practices/use-indexes/)
 - [D1 Pricing - Rows Read](https://developers.cloudflare.com/d1/platform/pricing/)
-

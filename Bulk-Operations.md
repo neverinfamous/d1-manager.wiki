@@ -7,12 +7,14 @@ Guide to multi-select batch operations for databases and tables in D1 Manager.
 D1 Manager supports efficient bulk operations for managing multiple databases or tables simultaneously:
 
 **Database Operations:**
+
 - 📦 Bulk Download (SQL dumps in ZIP)
 - 🗑️ Bulk Delete (with progress tracking)
 - ⚡ Bulk Optimize (ANALYZE for performance)
 - 📤 Upload/Import databases
 
 **Table Operations:**
+
 - 📋 Bulk Clone (duplicate tables)
 - 📤 Bulk Export (SQL or CSV in ZIP)
 - 🗑️ Bulk Delete (with dependency analysis)
@@ -48,6 +50,7 @@ Click **"Clear Selection"** to deselect all databases.
 Export multiple databases in your chosen format (SQL, JSON, or CSV) as a ZIP archive.
 
 **Steps:**
+
 1. Select databases using checkboxes
 2. Choose export format from dropdown (SQL/JSON/CSV)
 3. Click **"Download Selected"**
@@ -55,6 +58,7 @@ Export multiple databases in your chosen format (SQL, JSON, or CSV) as a ZIP arc
 5. ZIP file downloads automatically
 
 **Format Selection:**
+
 ```
 ┌─────────┐ ┌──────────────────────┐
 │  SQL ▼  │ │ Download Selected    │
@@ -62,11 +66,13 @@ Export multiple databases in your chosen format (SQL, JSON, or CSV) as a ZIP arc
 ```
 
 **Export Formats:**
+
 - **SQL** - Complete database dump with CREATE TABLE + INSERT (default)
 - **JSON** - Portable JSON with metadata + arrays of objects per table
 - **CSV** - ZIP containing `_metadata.json` + CSV per table
 
 **Progress Indicator:**
+
 ```
 ┌─────────────────────────────────────────────────────┐
 │ ↻ Exporting my-database...           2 / 5 databases │
@@ -75,6 +81,7 @@ Export multiple databases in your chosen format (SQL, JSON, or CSV) as a ZIP arc
 ```
 
 **ZIP Contents (SQL):**
+
 ```
 databases-sql-1704614400000.zip
 ├── my-database.sql
@@ -83,6 +90,7 @@ databases-sql-1704614400000.zip
 ```
 
 **ZIP Contents (JSON):**
+
 ```
 databases-json-1704614400000.zip
 ├── my-database.json
@@ -91,6 +99,7 @@ databases-json-1704614400000.zip
 ```
 
 **ZIP Contents (CSV):**
+
 ```
 databases-csv-1704614400000.zip
 └── my-database/
@@ -100,11 +109,13 @@ databases-csv-1704614400000.zip
 ```
 
 **Rate Limiting:**
+
 - 300ms delay between each database export
 - Exponential backoff (2s→4s→8s) on 429 errors
 - Prevents API throttling for large batch exports
 
 **Use Cases:**
+
 - Regular backups (SQL)
 - Data analysis pipelines (CSV)
 - Cross-platform data transfer (JSON)
@@ -115,12 +126,14 @@ databases-csv-1704614400000.zip
 Databases containing FTS5 (Full-Text Search) virtual tables cannot be exported via the D1 REST API. This is a Cloudflare platform limitation.
 
 When exporting multiple databases:
+
 - Databases with FTS5 tables will be skipped
 - A dialog shows which databases were skipped and why
 - The specific FTS5 table names are displayed
 - Other databases export normally
 
 **Workaround:**
+
 1. Drop the FTS5 tables from the database
 2. Export the database
 3. Recreate the FTS5 tables
@@ -132,6 +145,7 @@ See [[FTS5 Full Text Search]] for more information about FTS5 tables.
 Delete multiple databases with progress tracking and error reporting.
 
 **Steps:**
+
 1. Select databases using checkboxes
 2. Click **"Delete Selected"**
 3. Review confirmation dialog
@@ -139,6 +153,7 @@ Delete multiple databases with progress tracking and error reporting.
 5. Watch progress
 
 **Confirmation Dialog:**
+
 ```
 ┌─────────────────────────────────────────────┐
 │ Delete 3 Databases?                         │
@@ -155,6 +170,7 @@ Delete multiple databases with progress tracking and error reporting.
 ```
 
 **Progress Tracking:**
+
 ```
 Deleting database 1 of 3: my-database...
 Deleting database 2 of 3: test-database...
@@ -163,6 +179,7 @@ Complete: 3 databases deleted ✓
 ```
 
 **Error Handling:**
+
 ```
 Some databases failed to delete:
 • old-database: Permission denied
@@ -172,6 +189,7 @@ Successfully deleted: 1 of 3 databases
 ```
 
 **Important Notes:**
+
 - ⚠️ **Permanent**: Deletion cannot be undone
 - ⚠️ **Sequential**: Deletes one at a time
 - ✅ **Error Recovery**: Continues even if one fails
@@ -182,12 +200,14 @@ Successfully deleted: 1 of 3 databases
 Run ANALYZE on multiple databases to update query statistics for better performance.
 
 **What it Does:**
+
 - Executes `PRAGMA optimize` on each database
 - Updates statistics for SQLite query planner
 - Improves query performance
 - No data modification
 
 **Steps:**
+
 1. Select databases using checkboxes
 2. Click **"Optimize Selected"**
 3. Review optimization dialog
@@ -195,6 +215,7 @@ Run ANALYZE on multiple databases to update query statistics for better performa
 5. Wait for completion
 
 **Optimization Dialog:**
+
 ```
 ┌─────────────────────────────────────────────┐
 │ Optimize 3 Databases?                       │
@@ -216,6 +237,7 @@ Run ANALYZE on multiple databases to update query statistics for better performa
 ```
 
 **Progress:**
+
 ```
 Running ANALYZE (Database 1 of 3): my-database...
 Running ANALYZE (Database 2 of 3): test-database...
@@ -224,12 +246,14 @@ Complete: 3 databases optimized ✓
 ```
 
 **When to Optimize:**
+
 - After bulk data imports
 - After creating new indexes
 - After significant schema changes
 - Periodically for large databases (monthly)
 
 **About VACUUM:**
+
 - VACUUM is not available via D1 REST API
 - D1 automatically manages space reclamation
 - For manual VACUUM:
@@ -242,6 +266,7 @@ Complete: 3 databases optimized ✓
 Import SQL files to create new databases or update existing ones.
 
 **Steps:**
+
 1. Click **"Upload Database"**
 2. Select SQL file (up to 5GB)
 3. Choose import mode:
@@ -253,6 +278,7 @@ Import SQL files to create new databases or update existing ones.
 **Import Modes:**
 
 **Create New:**
+
 ```
 Mode: Create new database
 Name: [imported-database     ]
@@ -260,6 +286,7 @@ File: backup.sql (2.4 MB)
 ```
 
 **Import Existing:**
+
 ```
 Mode: Import into existing database
 Target: [▼ Select database    ]
@@ -267,6 +294,7 @@ File: additional-data.sql (1.2 MB)
 ```
 
 **Important Notes:**
+
 - 📁 **Max Size**: 5GB per file
 - ⚠️ **Conflicts**: May fail if schema conflicts with existing data
 - ✅ **Validation**: SQL syntax validated before execution
@@ -277,6 +305,7 @@ File: additional-data.sql (1.2 MB)
 Duplicate an entire database with all its tables and data.
 
 **Steps:**
+
 1. Find the database you want to clone
 2. Click the **"Clone"** button on the database card
 3. Enter a name for the new database
@@ -284,6 +313,7 @@ Duplicate an entire database with all its tables and data.
 5. Wait for the clone to complete
 
 **Clone Dialog:**
+
 ```
 ┌─────────────────────────────────────────────┐
 │ 📋 Clone Database                           │
@@ -302,6 +332,7 @@ Duplicate an entire database with all its tables and data.
 ```
 
 **Progress Tracking:**
+
 ```
 Exporting source database...      10%
 Creating new database...          40%
@@ -310,6 +341,7 @@ Clone completed!                 100%
 ```
 
 **What Gets Cloned:**
+
 - ✅ All tables (structure and data)
 - ✅ All indexes
 - ✅ Foreign key constraints
@@ -321,6 +353,7 @@ Clone completed!                 100%
 Databases containing FTS5 (Full-Text Search) virtual tables **cannot be cloned** due to Cloudflare D1's export API limitation.
 
 When attempting to clone an FTS5 database:
+
 ```
 ┌─────────────────────────────────────────────┐
 │ ⚠️ Cannot Clone FTS5 Database              │
@@ -337,12 +370,14 @@ When attempting to clone an FTS5 database:
 ```
 
 **Workaround for FTS5 databases:**
+
 1. Navigate to the FTS5 tab in the source database
 2. Delete the FTS5 tables (note the configuration first)
 3. Clone the database
 4. Recreate the FTS5 tables in the cloned database
 
 **Use Cases:**
+
 - Create development/staging copies
 - Test schema changes safely
 - Create backups before major changes
@@ -353,6 +388,7 @@ When attempting to clone an FTS5 database:
 ### Multi-Select Tables
 
 Similar to database selection:
+
 - Checkbox on each table card
 - **"Select All"** button
 - **"Clear Selection"** to deselect
@@ -362,6 +398,7 @@ Similar to database selection:
 Duplicate multiple tables with suggested names.
 
 **Steps:**
+
 1. Navigate to a database
 2. Select tables using checkboxes
 3. Click **"Clone Selected"**
@@ -369,6 +406,7 @@ Duplicate multiple tables with suggested names.
 5. Click **"Clone Tables"**
 
 **Name Suggestions:**
+
 ```
 Original      → Suggested Name
 users         → users_copy
@@ -377,6 +415,7 @@ comments      → comments_copy
 ```
 
 **Customization:**
+
 ```
 ┌─────────────────────────────────────────────┐
 │ Clone 3 Tables                              │
@@ -390,6 +429,7 @@ comments      → comments_copy
 ```
 
 **What Gets Cloned:**
+
 - ✅ Table structure (columns, types, constraints)
 - ✅ All data rows
 - ✅ All indexes
@@ -397,6 +437,7 @@ comments      → comments_copy
 - ❌ Triggers (SQLite limitation)
 
 **Progress:**
+
 ```
 Cloning table 1 of 3: users → users_copy...
 Cloning table 2 of 3: posts → posts_copy...
@@ -409,6 +450,7 @@ Complete: 3 tables cloned ✓
 Export multiple tables as SQL or CSV in a ZIP archive.
 
 **Steps:**
+
 1. Select tables using checkboxes
 2. Click **"Export Selected"**
 3. Choose format: **SQL** or **CSV**
@@ -416,6 +458,7 @@ Export multiple tables as SQL or CSV in a ZIP archive.
 5. Download ZIP file
 
 **Format Selection:**
+
 ```
 ┌─────────────────────────────────────────────┐
 │ Export 3 Tables                             │
@@ -434,6 +477,7 @@ Export multiple tables as SQL or CSV in a ZIP archive.
 ```
 
 **ZIP Contents (SQL):**
+
 ```
 tables-export.zip
 ├── users.sql
@@ -442,6 +486,7 @@ tables-export.zip
 ```
 
 **ZIP Contents (CSV):**
+
 ```
 tables-export.zip
 ├── users.csv
@@ -450,6 +495,7 @@ tables-export.zip
 ```
 
 **Use Cases:**
+
 - Table-level backups
 - Data analysis (CSV)
 - Migration preparation
@@ -460,6 +506,7 @@ tables-export.zip
 Delete multiple tables with dependency analysis and progress tracking.
 
 **Steps:**
+
 1. Select tables using checkboxes
 2. Click **"Delete Selected"**
 3. Review dependencies for each table
@@ -467,6 +514,7 @@ Delete multiple tables with dependency analysis and progress tracking.
 5. Click **"Delete Tables"**
 
 **Dependencies Display:**
+
 ```
 ┌─────────────────────────────────────────────┐
 │ Delete 3 Tables?                            │
@@ -496,11 +544,13 @@ Delete multiple tables with dependency analysis and progress tracking.
 ```
 
 **Delete button enabled only when:**
+
 - All required confirmations checked
 - No dependencies, OR
 - User acknowledges dependency impact
 
 **Progress:**
+
 ```
 Analyzing dependencies...
 Deleting table 1 of 3: users...
@@ -510,6 +560,7 @@ Complete: 3 tables deleted ✓
 ```
 
 **Important Notes:**
+
 - ⚠️ **Cascade Impact**: Dependent rows deleted automatically
 - ⚠️ **Permanent**: Cannot be undone
 - ✅ **Dependency Analysis**: Shows what will be affected
@@ -520,6 +571,7 @@ Complete: 3 tables deleted ✓
 ### Before Bulk Operations
 
 1. **Backup First:**
+
    ```bash
    # Download backups before bulk delete
    # Use bulk download or Wrangler
@@ -527,6 +579,7 @@ Complete: 3 tables deleted ✓
    ```
 
 2. **Test on Subset:**
+
    ```
    Select 1-2 items first
    Verify operation works correctly
@@ -555,6 +608,7 @@ Complete: 3 tables deleted ✓
 ### After Operations
 
 1. **Verify Results:**
+
    ```
    Check operation completed successfully
    Verify expected items created/deleted
@@ -562,6 +616,7 @@ Complete: 3 tables deleted ✓
    ```
 
 2. **Review Errors:**
+
    ```
    Note which items failed (if any)
    Check error messages
@@ -606,6 +661,7 @@ Complete: 3 tables deleted ✓
 **Cause:** Too many items or items too large
 
 **Solutions:**
+
 - Select fewer items per operation
 - Use Wrangler CLI for very large operations
 - Break into smaller batches
@@ -615,6 +671,7 @@ Complete: 3 tables deleted ✓
 **Cause:** Individual items had errors
 
 **Solutions:**
+
 - Check error messages for each failed item
 - Verify permissions
 - Retry failed items individually
@@ -625,6 +682,7 @@ Complete: 3 tables deleted ✓
 **Cause:** Tables have foreign key relationships
 
 **Solution:**
+
 - Review dependency analysis
 - Check confirmation boxes
 - Delete in correct order (child tables first)
@@ -635,6 +693,7 @@ Complete: 3 tables deleted ✓
 **Cause:** Browser blocked download or memory issue
 
 **Solutions:**
+
 - Check browser pop-up blocker
 - Allow downloads from site
 - Try with fewer items
@@ -700,4 +759,3 @@ Content-Type: application/json
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

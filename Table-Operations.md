@@ -36,6 +36,7 @@ Navigate to a database to see all its tables.
 ```
 
 **Card Information:**
+
 - **Checkbox** - For bulk operations
 - **Name** - Table name
 - **Columns/Rows** - Number of columns and row count (where available)
@@ -43,6 +44,7 @@ Navigate to a database to see all its tables.
 - **Color tag** - Optional color for quick visual grouping
 
 **Quick Actions:**
+
 - **Browse** - View table data
 - **Schema** - View column definitions
 - **Export** - Download as SQL/CSV
@@ -62,6 +64,7 @@ Showing 3 of 12 tables matching "user"
 ```
 
 **Features:**
+
 - **Instant filtering** - Results update as you type
 - **Case-insensitive** - "USERS", "users", and "Users" all match
 - **Partial matching** - Search "user" matches "users", "user_logs", "admin_users", etc.
@@ -87,6 +90,7 @@ Showing 50 rows • Page 1 of 5 • [Previous] [Next]
 ```
 
 **Features:**
+
 - **Pagination** - 50 rows per page
 - **Sortable Columns** - Click headers to sort
 - **Row search filter** - Client-side text search across visible columns
@@ -110,11 +114,13 @@ Click **"Schema"** to view column definitions:
 ```
 
 **Column Information:**
+
 - **Name** - Column identifier
 - **Type** - Data type (INTEGER, TEXT, REAL, BLOB, etc.)
 - **Constraints** - PRIMARY KEY, UNIQUE, NOT NULL, DEFAULT
 
 **Key Indicators:**
+
 - 🔑 - Primary key column
 - ⚠️ - NOT NULL constraint
 
@@ -138,6 +144,7 @@ Expand the indexes section to see:
 The recommended way to create tables with a graphical interface.
 
 **Steps:**
+
 1. Navigate to a database
 2. Click **"Create Table"**
 3. Enter table name
@@ -162,6 +169,7 @@ The recommended way to create tables with a graphical interface.
 ```
 
 **Column Types:**
+
 - `TEXT` - String data
 - `INTEGER` - Whole numbers
 - `REAL` - Decimal numbers
@@ -169,6 +177,7 @@ The recommended way to create tables with a graphical interface.
 - `NUMERIC` - Numeric data (flexible)
 
 **Constraints:**
+
 - **NOT NULL** - Value required
 - **PRIMARY KEY** - Unique identifier
 - **DEFAULT** - Default value if not specified
@@ -185,6 +194,7 @@ CREATE TABLE users (
 ```
 
 **Validation:**
+
 - Table name required
 - At least one column required
 - Column names must be unique
@@ -206,6 +216,7 @@ CREATE TABLE products (
 ```
 
 Benefits of SQL method:
+
 - More control
 - Complex constraints (FOREIGN KEY, CHECK)
 - Trigger creation
@@ -240,12 +251,14 @@ Content-Type: application/json
 Rename tables with validation and dependency checking.
 
 **Steps:**
+
 1. Click **"Rename"** button on table card
 2. Enter new name
 3. Review warnings
 4. Click **"Rename Table"**
 
 **Validation:**
+
 - New name must be unique
 - Cannot rename system tables
 - Name follows SQLite naming rules
@@ -257,6 +270,7 @@ ALTER TABLE old_name RENAME TO new_name;
 ```
 
 **Fast Operation:**
+
 - Instant rename (no data copy)
 - Preserves all indexes
 - Preserves foreign keys
@@ -278,12 +292,14 @@ Content-Type: application/json
 Create exact copies of tables including structure, data, and indexes.
 
 **Steps:**
+
 1. Click **"Clone"** button on table card
 2. Enter new table name
 3. Review what will be copied
 4. Click **"Clone Table"**
 
 **What Gets Cloned:**
+
 - ✅ Table structure (columns, types, constraints)
 - ✅ All data rows
 - ✅ All indexes
@@ -304,6 +320,7 @@ SELECT COUNT(*) FROM users_copy;
 ```
 
 **Use Cases:**
+
 - **Testing** - Test changes on copy
 - **Backup** - Quick table backup
 - **Versioning** - Keep historical snapshots
@@ -345,6 +362,7 @@ Export tables as SQL dumps or CSV files.
 ### Export Single Table
 
 **Steps:**
+
 1. Click **"Export"** button on table card
 2. Choose format:
    - **SQL** - Complete table dump with CREATE and INSERT
@@ -432,6 +450,7 @@ Delete tables with foreign key dependency analysis, cascade impact simulation, a
 ### Delete Single Table
 
 **Steps:**
+
 1. Click **"Delete"** from more menu (⋮)
 2. Review dependency analysis
 3. **Optional:** Click **"Simulate Cascade Impact"** for detailed visualization
@@ -440,6 +459,7 @@ Delete tables with foreign key dependency analysis, cascade impact simulation, a
 6. Click **"Delete Table"**
 
 **Undo/Rollback Support:**
+
 - ✅ **Automatic undo snapshot** - Table schema, indexes, and data are captured before deletion
 - ✅ **R2 backup option** (when R2 is configured) - Create a cloud backup before delete; table backups appear in the Backup & Restore hub
 - ✅ **Restore capability** - Click **Backup & Restore** in the header to restore undo snapshots or R2 backups
@@ -459,6 +479,7 @@ For comprehensive deletion analysis, use the **Cascade Impact Simulator** button
 See [[Cascade Impact Simulator]] for complete documentation.
 
 **When to Use:**
+
 - Deleting tables with complex foreign key relationships
 - Need detailed impact analysis before proceeding
 - Documenting deletion operations for compliance
@@ -469,12 +490,14 @@ See [[Cascade Impact Simulator]] for complete documentation.
 Before deletion, D1 Manager shows:
 
 **Outbound Dependencies:**
+
 ```
 ⚠️ Table users references roles (role_id → id)
    ON DELETE: CASCADE
 ```
 
 **Inbound Dependencies:**
+
 ```
 ⚠️ Table posts references users (user_id → id)
    ON DELETE: CASCADE
@@ -482,6 +505,7 @@ Before deletion, D1 Manager shows:
 ```
 
 **Dependency Details:**
+
 - **Referenced Table** - Table being referenced
 - **Column** - Foreign key column
 - **ON DELETE Behavior** - CASCADE, RESTRICT, SET NULL, NO ACTION
@@ -513,6 +537,7 @@ If dependencies exist:
 Delete multiple tables with dependency analysis:
 
 **Steps:**
+
 1. Select tables using checkboxes
 2. Click **"Delete Selected"**
 3. Review dependencies for each table
@@ -559,6 +584,7 @@ GET /api/tables/:dbId/dependencies?tables=users,posts
 ```
 
 Response:
+
 ```json
 {
   "users": {
@@ -598,6 +624,7 @@ ALTER TABLE users RENAME COLUMN name TO full_name;
 ### Modify Column
 
 Uses table recreation:
+
 ```sql
 -- Change column type or constraints
 -- Involves copying data to new table
@@ -622,6 +649,7 @@ Showing 50 of 1,234 rows
 ### Storage Information
 
 View in database info:
+
 - Total database size
 - Table count
 - Largest tables
@@ -654,6 +682,7 @@ Use descriptive, consistent names:
 ```
 
 Avoid:
+
 ```
 ❌ tbl_users (redundant prefix)
 ❌ Users (inconsistent casing)
@@ -663,6 +692,7 @@ Avoid:
 ### Table Structure
 
 **Good Structure:**
+
 ```sql
 CREATE TABLE orders (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -675,6 +705,7 @@ CREATE TABLE orders (
 ```
 
 **Key Principles:**
+
 - Always have a PRIMARY KEY
 - Use AUTOINCREMENT for auto-generated IDs
 - Use NOT NULL for required fields
@@ -684,6 +715,7 @@ CREATE TABLE orders (
 ### Index Strategy
 
 Create indexes for:
+
 - **Foreign keys** - Always index FK columns
 - **Search columns** - Columns in WHERE clauses
 - **Sort columns** - Columns in ORDER BY
@@ -698,6 +730,7 @@ CREATE INDEX idx_posts_status ON posts(status);
 ### Backup Before Changes
 
 Always backup before:
+
 - Dropping columns
 - Modifying column types
 - Deleting tables with dependencies
@@ -710,6 +743,7 @@ Always backup before:
 **Cause:** Table name conflicts with existing table
 
 **Solution:**
+
 ```sql
 -- Check existing tables
 SELECT name FROM sqlite_master WHERE type='table';
@@ -723,6 +757,7 @@ DROP TABLE IF EXISTS old_table;
 **Cause:** Trying to drop the only column
 
 **Solution:**
+
 - Tables must have at least one column
 - Add a new column first, then drop the old one
 
@@ -731,6 +766,7 @@ DROP TABLE IF EXISTS old_table;
 **Cause:** Trying to delete/modify row that's referenced
 
 **Solution:**
+
 ```sql
 -- Check foreign key constraints
 PRAGMA foreign_key_list(table_name);
@@ -746,6 +782,7 @@ PRAGMA foreign_key_list(table_name);
 **Cause:** Table too large for export
 
 **Solution:**
+
 - Use Wrangler CLI for large tables
 - Export in batches using SQL queries with LIMIT/OFFSET
 
@@ -824,6 +861,7 @@ When viewing table data, columns that are foreign keys are automatically detecte
 **🔗 Clickable FK Values with Visual Indicators**
 
 Foreign key columns display with:
+
 - Link icon (🔗) indicating the column is a foreign key
 - Blue border and primary color styling
 - Hover tooltips showing the referenced table (e.g., "References customers.id")
@@ -832,6 +870,7 @@ Foreign key columns display with:
 **🍞 Breadcrumb Trail Showing Navigation Path**
 
 The breadcrumb navigation appears when you navigate via foreign keys:
+
 ```
 Database > orders > customers > addresses
 ```
@@ -843,6 +882,7 @@ Database > orders > customers > addresses
 **🔍 Auto-Filtering on Referenced Column**
 
 When navigating via FK:
+
 1. Target table opens automatically
 2. Filter applied to the referenced column matching your clicked value
 3. Only relevant related records are shown
@@ -890,4 +930,3 @@ For comprehensive details, see the **[[Foreign Key Navigation]]** guide.
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

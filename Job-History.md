@@ -24,13 +24,13 @@ The main Job History page displays all recorded jobs with:
 
 ### Status Types
 
-| Status | Badge Color | Description |
-|--------|-------------|-------------|
-| `queued` | Gray | Job is waiting to start |
-| `running` | Blue (animated) | Job is currently in progress |
-| `completed` | Green | Job finished successfully |
-| `failed` | Red | Job encountered an error and stopped |
-| `cancelled` | Yellow | Job was cancelled by user |
+| Status      | Badge Color     | Description                          |
+| ----------- | --------------- | ------------------------------------ |
+| `queued`    | Gray            | Job is waiting to start              |
+| `running`   | Blue (animated) | Job is currently in progress         |
+| `completed` | Green           | Job finished successfully            |
+| `failed`    | Red             | Job encountered an error and stopped |
+| `cancelled` | Yellow          | Job was cancelled by user            |
 
 ## Filtering Jobs
 
@@ -48,6 +48,7 @@ Use the filter panel to find specific jobs:
 ### Sorting Options
 
 Sort jobs by:
+
 - Started At (newest/oldest first)
 - Completed At
 - Total Items
@@ -61,19 +62,20 @@ Click on any job card to view detailed information:
 
 Each job records events as it progresses:
 
-| Event Type | Description |
-|------------|-------------|
-| `started` | Job began processing |
-| `progress_25` | 25% complete milestone |
-| `progress_50` | 50% complete milestone |
-| `progress_75` | 75% complete milestone |
-| `completed` | Job finished successfully |
-| `failed` | Job encountered a fatal error |
-| `cancelled` | Job was cancelled |
+| Event Type    | Description                   |
+| ------------- | ----------------------------- |
+| `started`     | Job began processing          |
+| `progress_25` | 25% complete milestone        |
+| `progress_50` | 50% complete milestone        |
+| `progress_75` | 75% complete milestone        |
+| `completed`   | Job finished successfully     |
+| `failed`      | Job encountered a fatal error |
+| `cancelled`   | Job was cancelled             |
 
 ### Event Details
 
 Each event includes:
+
 - **Timestamp** - When the event occurred
 - **Event Type** - Type of event with icon
 - **Details** - Additional context (processed items, errors, messages)
@@ -84,62 +86,62 @@ The following operations create job history entries:
 
 ### Database Operations
 
-| Operation | Type Code | Description |
-|-----------|-----------|-------------|
-| Database Create | `database_create` | Create a new D1 database |
-| Database Export | `database_export` | Bulk download of databases as SQL |
-| Database Import | `database_import` | Import SQL file to database |
-| Database Delete | `database_delete` | Delete a database |
-| Database Rename | `database_rename` | Migration-based database rename |
-| Database Optimize | `database_optimize` | Run ANALYZE on databases |
+| Operation         | Type Code           | Description                       |
+| ----------------- | ------------------- | --------------------------------- |
+| Database Create   | `database_create`   | Create a new D1 database          |
+| Database Export   | `database_export`   | Bulk download of databases as SQL |
+| Database Import   | `database_import`   | Import SQL file to database       |
+| Database Delete   | `database_delete`   | Delete a database                 |
+| Database Rename   | `database_rename`   | Migration-based database rename   |
+| Database Optimize | `database_optimize` | Run ANALYZE on databases          |
 
 ### Table Operations
 
-| Operation | Type Code | Description |
-|-----------|-----------|-------------|
+| Operation    | Type Code      | Description              |
+| ------------ | -------------- | ------------------------ |
 | Table Export | `table_export` | Export tables as SQL/CSV |
-| Table Delete | `table_delete` | Delete a table |
-| Table Rename | `table_rename` | Rename a table |
-| Table Clone | `table_clone` | Clone a table |
-| Row Delete | `row_delete` | Delete rows from a table |
+| Table Delete | `table_delete` | Delete a table           |
+| Table Rename | `table_rename` | Rename a table           |
+| Table Clone  | `table_clone`  | Clone a table            |
+| Row Delete   | `row_delete`   | Delete rows from a table |
 
 ### Column Operations
 
-| Operation | Type Code | Description |
-|-----------|-----------|-------------|
-| Column Add | `column_add` | Add a new column to a table |
-| Column Rename | `column_rename` | Rename an existing column |
+| Operation     | Type Code       | Description                       |
+| ------------- | --------------- | --------------------------------- |
+| Column Add    | `column_add`    | Add a new column to a table       |
+| Column Rename | `column_rename` | Rename an existing column         |
 | Column Modify | `column_modify` | Modify column type or constraints |
-| Column Delete | `column_delete` | Delete a column from a table |
+| Column Delete | `column_delete` | Delete a column from a table      |
 
 ### Foreign Key Operations
 
-| Operation | Type Code | Description |
-|-----------|-----------|-------------|
-| Foreign Key Add | `foreign_key_add` | Add a foreign key constraint |
-| Foreign Key Modify | `foreign_key_modify` | Modify an existing foreign key |
+| Operation          | Type Code            | Description                     |
+| ------------------ | -------------------- | ------------------------------- |
+| Foreign Key Add    | `foreign_key_add`    | Add a foreign key constraint    |
+| Foreign Key Modify | `foreign_key_modify` | Modify an existing foreign key  |
 | Foreign Key Delete | `foreign_key_delete` | Remove a foreign key constraint |
 
 ### FTS5 Operations
 
-| Operation | Type Code | Description |
-|-----------|-----------|-------------|
-| FTS5 Create | `fts5_create` | Create a new FTS5 virtual table |
-| FTS5 Create from Table | `fts5_create_from_table` | Create FTS5 from existing table |
-| FTS5 Delete | `fts5_delete` | Delete an FTS5 table |
-| FTS5 Rebuild | `fts5_rebuild` | Rebuild FTS5 index |
-| FTS5 Optimize | `fts5_optimize` | Optimize FTS5 index for better performance |
+| Operation              | Type Code                | Description                                |
+| ---------------------- | ------------------------ | ------------------------------------------ |
+| FTS5 Create            | `fts5_create`            | Create a new FTS5 virtual table            |
+| FTS5 Create from Table | `fts5_create_from_table` | Create FTS5 from existing table            |
+| FTS5 Delete            | `fts5_delete`            | Delete an FTS5 table                       |
+| FTS5 Rebuild           | `fts5_rebuild`           | Rebuild FTS5 index                         |
+| FTS5 Optimize          | `fts5_optimize`          | Optimize FTS5 index for better performance |
 
 ### Index Operations
 
-| Operation | Type Code | Description |
-|-----------|-----------|-------------|
+| Operation    | Type Code      | Description                                          |
+| ------------ | -------------- | ---------------------------------------------------- |
 | Index Create | `index_create` | Create an index from Performance tab recommendations |
 
 ### Other Operations
 
-| Operation | Type Code | Description |
-|-----------|-----------|-------------|
+| Operation    | Type Code      | Description                |
+| ------------ | -------------- | -------------------------- |
 | Undo Restore | `undo_restore` | Restore from undo snapshot |
 
 ## Example Job Card
@@ -223,12 +225,14 @@ Error messages are captured from the backend operation and stored with the job r
 Databases containing FTS5 (Full-Text Search) virtual tables cannot be exported via the D1 REST API. This is a Cloudflare platform limitation.
 
 **When exporting databases with FTS5 tables:**
+
 - The export will be skipped for those databases
 - A dialog will show which databases were skipped and why
 - The specific FTS5 table names are displayed
 - Other databases without FTS5 will export normally
 
 **Workaround:**
+
 1. Drop the FTS5 tables from the database
 2. Export the database
 3. Recreate the FTS5 tables
@@ -305,6 +309,7 @@ GET /api/jobs?status=completed&operation=database_export&limit=20&offset=0
 ```
 
 **Query Parameters:**
+
 - `status` - Filter by status
 - `operation` - Filter by operation type
 - `databaseId` - Filter by database ID
@@ -337,4 +342,3 @@ GET /api/jobs/:jobId/events
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

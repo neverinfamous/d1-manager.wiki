@@ -13,6 +13,7 @@ D1 Manager includes an **automated upgrade system** with an in-app banner:
 3. **Done!** - A green success banner confirms the upgrade completed
 
 The automated system:
+
 - Detects legacy installations and handles them automatically
 - Tracks applied migrations in a `schema_version` table
 - Is idempotent (safe to run multiple times)
@@ -94,6 +95,7 @@ This is expected if you run migrations multiple times. The columns already exist
 **Problem:** Migration runs but changes don't appear
 
 **Possible Causes:**
+
 - Wrong database name
 - Using `--local` instead of `--remote` (or vice versa)
 
@@ -133,17 +135,18 @@ wrangler d1 execute d1-manager-metadata-dev --local --file=worker/schema.sql
 
 ## Migration History
 
-| Version | Name | Description |
-|---------|------|-------------|
-| 1 | initial_schema | Base schema with databases, query_history, saved_queries, undo_history |
-| 2 | job_history | Job tracking with bulk_jobs, job_audit_events, bookmark_history |
-| 3 | color_tags | Visual organization with database_colors, table_colors |
-| 4 | webhooks | External observability notifications |
-| 5 | scheduled_backups | Automated R2 backup schedules |
+| Version | Name              | Description                                                            |
+| ------- | ----------------- | ---------------------------------------------------------------------- |
+| 1       | initial_schema    | Base schema with databases, query_history, saved_queries, undo_history |
+| 2       | job_history       | Job tracking with bulk_jobs, job_audit_events, bookmark_history        |
+| 3       | color_tags        | Visual organization with database_colors, table_colors                 |
+| 4       | webhooks          | External observability notifications                                   |
+| 5       | scheduled_backups | Automated R2 backup schedules                                          |
 
 ## Need Help?
 
 If you encounter any issues with the migration, please open an issue on GitHub with:
+
 - The error message
 - Your database binding name
 - Whether you're running in production (`--remote`) or development (`--local`)
@@ -154,4 +157,3 @@ If you encounter any issues with the migration, please open an issue on GitHub w
 - [[Installation]] - Set up D1 Manager
 - [[Docker Deployment]] - Deploy with Docker
 - [[Troubleshooting]] - Common issues
-

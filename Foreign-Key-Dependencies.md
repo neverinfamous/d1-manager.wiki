@@ -7,6 +7,7 @@ Understanding and analyzing foreign key relationships and dependencies in D1 dat
 Foreign Key Dependencies viewer helps you understand table relationships before performing destructive operations. It shows which tables reference each other through foreign key constraints and what will happen when data is deleted.
 
 **Key Features:**
+
 - **Dependency Analysis** - Automatic foreign key detection
 - **Bidirectional View** - See both inbound and outbound dependencies
 - **Row Count Estimates** - Know how many rows will be affected
@@ -15,6 +16,7 @@ Foreign Key Dependencies viewer helps you understand table relationships before 
 - **Mandatory Confirmation** - Prevents accidental data loss
 
 **Related Features:**
+
 - **[[Foreign Key Visualizer]]** - Interactive graph-based constraint management with visual editing
 - **[[Cascade Impact Simulator]]** - Detailed cascade preview with multi-format export
 
@@ -25,6 +27,7 @@ Foreign Key Dependencies viewer helps you understand table relationships before 
 A **foreign key** is a column (or set of columns) in one table that references the primary key of another table.
 
 **Example:**
+
 ```sql
 CREATE TABLE users (
   id INTEGER PRIMARY KEY,
@@ -40,6 +43,7 @@ CREATE TABLE posts (
 ```
 
 In this example:
+
 - `posts.user_id` is a foreign key
 - It references `users.id`
 - Enforces referential integrity
@@ -47,12 +51,14 @@ In this example:
 ### Why Foreign Keys Matter
 
 **Benefits:**
+
 1. **Data Integrity** - Prevents orphaned records
 2. **Relationship Enforcement** - Maintains valid references
 3. **Cascade Operations** - Automatic cleanup of related data
 4. **Documentation** - Makes relationships explicit
 
 **Example Scenario:**
+
 ```
 If you delete a user, what happens to their posts?
 - CASCADE: Posts are automatically deleted
@@ -68,6 +74,7 @@ If you delete a user, what happens to their posts?
 Tables that **this table references** (via its foreign keys).
 
 **Example:**
+
 ```sql
 -- posts table has outbound dependency to users
 CREATE TABLE posts (
@@ -78,12 +85,14 @@ CREATE TABLE posts (
 ```
 
 **Visualization:**
+
 ```
 posts → users
 (posts references users)
 ```
 
 **Meaning:**
+
 - `posts` depends on `users`
 - Each post belongs to a user
 - Deleting a user may affect posts (depending on ON DELETE)
@@ -93,18 +102,21 @@ posts → users
 Tables that **reference this table** (have foreign keys pointing to it).
 
 **Example:**
+
 ```sql
 -- users table has inbound dependency from posts
 -- (posts.user_id references users.id)
 ```
 
 **Visualization:**
+
 ```
 users ← posts
 (users is referenced by posts)
 ```
 
 **Meaning:**
+
 - Other tables depend on `users`
 - Deleting a user may cascade to `posts`
 - Must consider impact on dependent tables
@@ -116,6 +128,7 @@ users ← posts
 **Behavior:** Automatically delete dependent rows when parent is deleted.
 
 **Example:**
+
 ```sql
 CREATE TABLE comments (
   id INTEGER PRIMARY KEY,
@@ -126,16 +139,19 @@ CREATE TABLE comments (
 ```
 
 **Result:**
+
 ```
 Delete post (id=1) → All comments with post_id=1 are automatically deleted
 ```
 
 **Use Cases:**
+
 - Comments when post is deleted
 - Order items when order is deleted
 - Related data that has no meaning without parent
 
 **Warning:**
+
 ```
 ⚠️ CASCADE deletions are permanent!
 Deleting will cascade to 152 rows in 'comments'
@@ -146,6 +162,7 @@ Deleting will cascade to 152 rows in 'comments'
 **Behavior:** Prevent deletion if dependent rows exist.
 
 **Example:**
+
 ```sql
 CREATE TABLE invoices (
   id INTEGER PRIMARY KEY,
@@ -155,18 +172,21 @@ CREATE TABLE invoices (
 ```
 
 **Result:**
+
 ```
 Delete user (id=1) → Error: "Cannot delete, invoices exist"
 Must delete invoices first, then user
 ```
 
 **Use Cases:**
+
 - Financial records (invoices, payments)
 - Audit logs
 - Critical data that should never cascade
 - Data requiring explicit handling
 
 **Warning:**
+
 ```
 ⚠️ RESTRICT constraint prevents deletion
 Table 'invoices' will block deletion of user
@@ -177,6 +197,7 @@ Table 'invoices' will block deletion of user
 **Behavior:** Set foreign key column to NULL when parent is deleted.
 
 **Example:**
+
 ```sql
 CREATE TABLE posts (
   id INTEGER PRIMARY KEY,
@@ -186,18 +207,21 @@ CREATE TABLE posts (
 ```
 
 **Result:**
+
 ```
 Delete user (id=1) → All posts with user_id=1 have user_id set to NULL
 Posts remain, but no longer associated with a user
 ```
 
 **Use Cases:**
+
 - Optional relationships
 - Historical data (keep record but remove reference)
 - Soft deletions
 - Data that can exist independently
 
 **Warning:**
+
 ```
 ⚠️ SET NULL will orphan 47 posts
 Posts will remain but lose user reference
@@ -208,11 +232,13 @@ Posts will remain but lose user reference
 **Behavior:** Similar to RESTRICT (depends on SQLite version).
 
 **In SQLite:**
+
 - Behaves like RESTRICT in most cases
 - Checks constraint at end of statement
 - Usually prevents deletion
 
 **Example:**
+
 ```sql
 CREATE TABLE posts (
   id INTEGER PRIMARY KEY,
@@ -222,6 +248,7 @@ CREATE TABLE posts (
 ```
 
 **Result:**
+
 ```
 Usually blocks deletion like RESTRICT
 ```
@@ -233,6 +260,7 @@ Usually blocks deletion like RESTRICT
 When attempting to delete a table or row:
 
 **Single Table Delete:**
+
 ```
 ┌──────────────────────────────────────────┐
 │ Delete Table: users                      │
@@ -256,6 +284,7 @@ When attempting to delete a table or row:
 ```
 
 **Bulk Table Delete:**
+
 ```
 ┌──────────────────────────────────────────┐
 │ Delete 3 Tables                          │
@@ -289,6 +318,7 @@ Each dependency shows:
 ```
 
 **Color Coding:**
+
 - 🔴 **Red** - RESTRICT (blocks deletion)
 - 🟡 **Yellow** - CASCADE (high impact >50 rows)
 - 🔵 **Blue** - SET NULL (data modified)
@@ -299,33 +329,39 @@ Each dependency shows:
 ### How It Works
 
 **Step 1: Query Foreign Keys**
+
 ```sql
 PRAGMA foreign_key_list(table_name);
 ```
 
 Returns:
+
 ```
 id | seq | table  | from      | to | on_update | on_delete
 0  | 0   | users  | user_id   | id | NO ACTION | CASCADE
 ```
 
 **Step 2: Identify Relationships**
+
 - **Outbound**: Foreign keys in this table
 - **Inbound**: Foreign keys in other tables pointing here
 
 **Step 3: Count Affected Rows**
+
 ```sql
-SELECT COUNT(*) 
-FROM dependent_table 
+SELECT COUNT(*)
+FROM dependent_table
 WHERE foreign_key_column = target_value;
 ```
 
 **Step 4: Determine Severity**
+
 - High: >100 rows, RESTRICT, or deep cascades
 - Medium: 20-100 rows
 - Low: <20 rows
 
 **Step 5: Display Results**
+
 - Show in delete dialog
 - Color-code by severity
 - Require confirmation if dependencies exist
@@ -335,12 +371,14 @@ WHERE foreign_key_column = target_value;
 **Target:** Delete user (id = 5)
 
 **Query 1: Find outbound dependencies**
+
 ```sql
 PRAGMA foreign_key_list('users');
 -- Result: None (users doesn't reference other tables)
 ```
 
 **Query 2: Find inbound dependencies**
+
 ```sql
 -- Check all tables for foreign keys to users
 PRAGMA foreign_key_list('posts');
@@ -349,6 +387,7 @@ PRAGMA foreign_key_list('sessions');
 ```
 
 **Query 3: Count affected rows**
+
 ```sql
 SELECT COUNT(*) FROM posts WHERE user_id = 5;      -- 152
 SELECT COUNT(*) FROM comments WHERE user_id = 5;   -- 47
@@ -356,6 +395,7 @@ SELECT COUNT(*) FROM sessions WHERE user_id = 5;   -- 3
 ```
 
 **Result Display:**
+
 ```
 Total Impact: 202 rows across 3 tables
 - posts: 152 rows (CASCADE)
@@ -368,26 +408,30 @@ Total Impact: 202 rows across 3 tables
 ### How Counts Are Calculated
 
 **For Row Deletion:**
+
 ```sql
-SELECT COUNT(*) 
-FROM dependent_table 
+SELECT COUNT(*)
+FROM dependent_table
 WHERE foreign_key_column = ?;
 ```
 
 **For Table Deletion:**
+
 ```sql
-SELECT COUNT(*) 
+SELECT COUNT(*)
 FROM dependent_table;
 ```
 
 ### Accuracy
 
 **Accurate When:**
+
 - Simple foreign key relationships
 - No triggers modifying behavior
 - Foreign keys enabled
 
 **May Differ When:**
+
 - Triggers perform additional operations
 - Complex cascade chains
 - Concurrent modifications
@@ -399,12 +443,14 @@ FROM dependent_table;
 ### When Confirmation Required
 
 Confirmation checkbox appears when:
+
 - ✅ Any dependencies exist
 - ✅ CASCADE operations will occur
 - ✅ SET NULL operations will affect data
 - ✅ RESTRICT constraints prevent deletion
 
 **Checkbox Text:**
+
 ```
 □ I understand that deleting this table/row will affect dependent tables
 ```
@@ -412,12 +458,14 @@ Confirmation checkbox appears when:
 ### Why It's Required
 
 **Prevents:**
+
 - Accidental data loss
 - Unintended cascade deletions
 - Surprise RESTRICT errors
 - Data integrity issues
 
 **Ensures:**
+
 - User awareness of impact
 - Deliberate action
 - Informed decision
@@ -426,11 +474,13 @@ Confirmation checkbox appears when:
 ### Delete Button Behavior
 
 **Before Confirmation:**
+
 ```
 [Cancel] [Delete Table] (disabled, grayed out)
 ```
 
 **After Confirmation:**
+
 ```
 [Cancel] [Delete Table] (enabled, clickable)
 ```
@@ -440,9 +490,10 @@ Confirmation checkbox appears when:
 ### Example 1: Blog System
 
 **Schema:**
+
 ```sql
 CREATE TABLE users (id PRIMARY KEY, name TEXT);
-CREATE TABLE posts (id PRIMARY KEY, user_id INTEGER, 
+CREATE TABLE posts (id PRIMARY KEY, user_id INTEGER,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE);
 CREATE TABLE comments (id PRIMARY KEY, post_id INTEGER, user_id INTEGER,
   FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
@@ -450,6 +501,7 @@ CREATE TABLE comments (id PRIMARY KEY, post_id INTEGER, user_id INTEGER,
 ```
 
 **Delete User:**
+
 ```
 Outbound: None
 Inbound:
@@ -460,6 +512,7 @@ Total Impact: 241 rows
 ```
 
 **Delete Post:**
+
 ```
 Outbound:
   - users (referenced, not affected by post deletion)
@@ -472,6 +525,7 @@ Total Impact: 48 rows (post + comments)
 ### Example 2: E-commerce System
 
 **Schema:**
+
 ```sql
 CREATE TABLE customers (id PRIMARY KEY);
 CREATE TABLE orders (id PRIMARY KEY, customer_id INTEGER,
@@ -481,6 +535,7 @@ CREATE TABLE order_items (id PRIMARY KEY, order_id INTEGER,
 ```
 
 **Delete Customer:**
+
 ```
 Inbound:
   - orders → RESTRICT (prevents deletion)
@@ -490,6 +545,7 @@ Must delete orders first (or change to CASCADE/SET NULL)
 ```
 
 **Delete Order:**
+
 ```
 Outbound:
   - customers (referenced, not affected)
@@ -502,6 +558,7 @@ Total Impact: 6 rows (order + items)
 ### Example 3: User Profiles
 
 **Schema:**
+
 ```sql
 CREATE TABLE users (id PRIMARY KEY);
 CREATE TABLE profiles (id PRIMARY KEY, user_id INTEGER,
@@ -511,6 +568,7 @@ CREATE TABLE preferences (id PRIMARY KEY, user_id INTEGER,
 ```
 
 **Delete User:**
+
 ```
 Inbound:
   - profiles → CASCADE (1 row deleted)
@@ -524,6 +582,7 @@ Total Impact: 1 deletion, 1 modification
 ### Design Foreign Keys Thoughtfully
 
 **Choose appropriate ON DELETE:**
+
 - **CASCADE**: For dependent data (comments, items)
 - **RESTRICT**: For important records (invoices, audit logs)
 - **SET NULL**: For optional relationships (author of post)
@@ -532,6 +591,7 @@ Total Impact: 1 deletion, 1 modification
 ### Document Relationships
 
 **In schema creation:**
+
 ```sql
 -- User posts: CASCADE because posts have no meaning without user
 CREATE TABLE posts (
@@ -551,6 +611,7 @@ CREATE TABLE invoices (
 ### Always Review Dependencies
 
 **Before deleting:**
+
 1. Check dependency viewer
 2. Understand cascade impact
 3. Consider using [[Cascade Impact Simulator]]
@@ -560,6 +621,7 @@ CREATE TABLE invoices (
 ### Test in Development First
 
 **Workflow:**
+
 1. Create test data in development
 2. Test deletion scenarios
 3. Verify CASCADE behavior
@@ -571,17 +633,20 @@ CREATE TABLE invoices (
 **When RESTRICT blocks deletion:**
 
 **Option 1: Delete dependencies first**
+
 ```sql
 DELETE FROM orders WHERE customer_id = 5;
 DELETE FROM customers WHERE id = 5;
 ```
 
 **Option 2: Change foreign key**
+
 ```sql
 -- Recreate table with CASCADE instead of RESTRICT
 ```
 
 **Option 3: Keep the constraint**
+
 ```
 Maybe RESTRICT is correct - don't delete parent data!
 ```
@@ -593,12 +658,14 @@ Maybe RESTRICT is correct - don't delete parent data!
 **Cause:** Foreign keys not enabled in SQLite.
 
 **Check:**
+
 ```sql
 PRAGMA foreign_keys;
 -- Should return 1 (enabled)
 ```
 
 **Enable:**
+
 ```sql
 PRAGMA foreign_keys = ON;
 ```
@@ -610,6 +677,7 @@ PRAGMA foreign_keys = ON;
 **Cause:** Data changed between analysis and display.
 
 **Solution:**
+
 1. Refresh the dialog
 2. Re-run dependency analysis
 3. Check for concurrent modifications
@@ -619,6 +687,7 @@ PRAGMA foreign_keys = ON;
 **Cause:** Foreign keys not enforced.
 
 **Solution:**
+
 ```sql
 -- Verify foreign keys enabled
 PRAGMA foreign_keys;
@@ -630,6 +699,7 @@ PRAGMA foreign_key_list(table_name);
 ### Circular Dependencies
 
 **Scenario:**
+
 ```sql
 -- users references profiles
 CREATE TABLE users (
@@ -647,6 +717,7 @@ CREATE TABLE profiles (
 **Result:** Both tables depend on each other.
 
 **Solution:**
+
 - Review design
 - Consider breaking circular reference
 - Use triggers if necessary
@@ -661,6 +732,7 @@ GET /api/tables/:dbId/dependencies?tables=users,posts
 ```
 
 **Response:**
+
 ```json
 {
   "users": {
@@ -718,6 +790,7 @@ When viewing dependencies before a table deletion:
 **Verify Dependencies Before Deletion**
 
 Before deleting a table:
+
 1. View the dependency analysis
 2. Click an inbound dependency table name
 3. See which records reference your table
@@ -726,6 +799,7 @@ Before deleting a table:
 **Explore Relationship Chains**
 
 Starting from one table:
+
 1. View its dependencies
 2. Navigate to a referenced table
 3. View that table's dependencies
@@ -734,6 +808,7 @@ Starting from one table:
 **Data Auditing**
 
 When investigating data integrity:
+
 1. Start at a suspicious table
 2. Click through dependencies to find the root cause
 3. Use breadcrumbs to trace back your investigation path
@@ -752,4 +827,3 @@ For comprehensive navigation features, see the **[[Foreign Key Navigation]]** gu
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

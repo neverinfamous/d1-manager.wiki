@@ -14,6 +14,7 @@ Local Dev:  http://localhost:8787
 All API requests require authentication via Cloudflare Access JWT.
 
 **Headers:**
+
 ```http
 Cookie: CF_Authorization=<jwt-token>
 ```
@@ -51,6 +52,7 @@ GET /api/databases
 ```
 
 **Response:**
+
 ```json
 {
   "result": [
@@ -76,9 +78,11 @@ GET /api/databases/:dbId/info
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -103,6 +107,7 @@ Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "name": "my-database"
@@ -110,6 +115,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -132,9 +138,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Body:**
+
 ```json
 {
   "newName": "new-database-name"
@@ -142,12 +150,14 @@ Content-Type: application/json
 ```
 
 **Process:**
+
 1. Creates new database
 2. Exports data
 3. Imports to new database
 4. Deletes original
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -167,9 +177,11 @@ DELETE /api/databases/:dbId
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -189,11 +201,12 @@ Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "databases": [
-    {"uuid": "uuid-1", "name": "db1"},
-    {"uuid": "uuid-2", "name": "db2"}
+    { "uuid": "uuid-1", "name": "db1" },
+    { "uuid": "uuid-2", "name": "db2" }
   ]
 }
 ```
@@ -221,12 +234,14 @@ Content-Type: multipart/form-data
 ```
 
 **Body:**
+
 - `file` (file) - SQL file to import
 - `createNew` (boolean) - Create new database if true
 - `databaseName` (string) - Name for new database (if createNew)
 - `targetDatabaseId` (string) - Target database UUID (if !createNew)
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -247,6 +262,7 @@ Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "databaseIds": ["uuid-1", "uuid-2", "uuid-3"]
@@ -254,6 +270,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -280,9 +297,11 @@ GET /api/tables/:dbId/list
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Response:**
+
 ```json
 {
   "result": [
@@ -307,10 +326,12 @@ GET /api/tables/:dbId/schema/:tableName
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Table name
 
 **Response:**
+
 ```json
 {
   "result": [
@@ -344,6 +365,7 @@ GET /api/tables/:dbId/data/:tableName?limit=50&offset=0
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Table name
 - `limit` (query) - Number of rows per page (default: 50)
@@ -352,6 +374,7 @@ GET /api/tables/:dbId/data/:tableName?limit=50&offset=0
 - `filterValue_<column>` (query) - Filter value for column
 
 **Filter Types:**
+
 - `contains` - TEXT contains value
 - `equals` - Exact match
 - `notEquals` - Not equal to value
@@ -365,11 +388,13 @@ GET /api/tables/:dbId/data/:tableName?limit=50&offset=0
 - `endsWith` - TEXT ends with value
 
 **Example:**
+
 ```http
 GET /api/tables/:dbId/data/users?limit=50&offset=0&filter_email=contains&filterValue_email=gmail
 ```
 
 **Response:**
+
 ```json
 {
   "result": [
@@ -398,10 +423,12 @@ GET /api/tables/:dbId/indexes/:tableName
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Table name
 
 **Response:**
+
 ```json
 {
   "result": [
@@ -426,10 +453,12 @@ GET /api/tables/:dbId/dependencies?tables=users,posts
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tables` (query) - Comma-separated list of table names
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -472,9 +501,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Body:**
+
 ```json
 {
   "targetTable": "posts",
@@ -486,6 +517,7 @@ Content-Type: application/json
 - `whereClause` (optional) - WHERE clause for row deletion (omit for table deletion)
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -551,6 +583,7 @@ Content-Type: application/json
 ```
 
 **Use Cases:**
+
 - Row deletion from TableView - provides `whereClause` to simulate specific row(s)
 - Table deletion from DatabaseView - omit `whereClause` to simulate entire table deletion
 - Impact analysis before destructive operations
@@ -567,9 +600,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Body:**
+
 ```json
 {
   "tableName": "users",
@@ -596,6 +631,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -615,10 +651,12 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Current table name
 
 **Body:**
+
 ```json
 {
   "newName": "customers"
@@ -626,6 +664,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -645,10 +684,12 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Table name to clone
 
 **Body:**
+
 ```json
 {
   "newTableName": "users_copy"
@@ -656,6 +697,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -675,6 +717,7 @@ GET /api/tables/:dbId/:tableName/export?format=sql
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Table name
 - `format` (query) - Export format: `sql` or `csv`
@@ -683,12 +726,14 @@ GET /api/tables/:dbId/:tableName/export?format=sql
 Returns file content directly.
 
 **SQL Format:**
+
 ```sql
 CREATE TABLE users (...);
 INSERT INTO users VALUES (...);
 ```
 
 **CSV Format:**
+
 ```csv
 id,name,email
 1,Alice,alice@example.com
@@ -703,10 +748,12 @@ DELETE /api/tables/:dbId/:tableName
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Table name
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -727,9 +774,11 @@ POST /api/constraints/:dbId/validate
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -777,11 +826,13 @@ POST /api/constraints/:dbId/validate
 ```
 
 **Constraint Types Validated:**
+
 - **Foreign Key** - Orphaned records with broken references
 - **NOT NULL** - NULL values in NOT NULL columns
 - **UNIQUE** - Duplicate values in unique columns
 
 **Severity Levels:**
+
 - `critical` - Major violation (>50 rows or NOT NULL)
 - `warning` - Moderate violation (10-50 rows)
 - `info` - Minor violation (<10 rows)
@@ -796,9 +847,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Body:**
+
 ```json
 {
   "tableName": "posts"
@@ -817,9 +870,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Body:**
+
 ```json
 {
   "violations": ["fk-posts-user_id-0", "fk-comments-post_id-0"],
@@ -828,22 +883,26 @@ Content-Type: application/json
 ```
 
 **Required Fields:**
+
 - `violations` - Array of violation IDs to fix
 - `fixStrategy` - Fix method: `delete` or `set_null`
 
 **Fix Strategies:**
 
 **`delete`** - Delete orphaned records
+
 ```sql
 DELETE FROM table WHERE fk_column NOT IN (SELECT pk FROM parent_table)
 ```
 
 **`set_null`** - Set foreign keys to NULL (requires nullable column)
+
 ```sql
 UPDATE table SET fk_column = NULL WHERE fk_column NOT IN (SELECT pk FROM parent_table)
 ```
 
 **Response:**
+
 ```json
 {
   "result": [
@@ -875,9 +934,11 @@ GET /api/tables/:dbId/foreign-keys
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -886,8 +947,8 @@ GET /api/tables/:dbId/foreign-keys
         "id": "users",
         "label": "users",
         "columns": [
-          {"name": "id", "type": "INTEGER", "isPK": true},
-          {"name": "name", "type": "TEXT", "isPK": false}
+          { "name": "id", "type": "INTEGER", "isPK": true },
+          { "name": "name", "type": "TEXT", "isPK": false }
         ],
         "rowCount": 152
       },
@@ -895,8 +956,8 @@ GET /api/tables/:dbId/foreign-keys
         "id": "posts",
         "label": "posts",
         "columns": [
-          {"name": "id", "type": "INTEGER", "isPK": true},
-          {"name": "user_id", "type": "INTEGER", "isPK": false}
+          { "name": "id", "type": "INTEGER", "isPK": true },
+          { "name": "user_id", "type": "INTEGER", "isPK": false }
         ],
         "rowCount": 487
       }
@@ -927,9 +988,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Body:**
+
 ```json
 {
   "sourceTable": "posts",
@@ -943,6 +1006,7 @@ Content-Type: application/json
 ```
 
 **Required Fields:**
+
 - `sourceTable` - Table containing the foreign key
 - `sourceColumn` - Column with foreign key
 - `targetTable` - Referenced table
@@ -951,14 +1015,17 @@ Content-Type: application/json
 - `onUpdate` - ON UPDATE action (CASCADE, RESTRICT, SET NULL, SET DEFAULT, NO ACTION)
 
 **Optional Fields:**
+
 - `constraintName` - Custom constraint name (auto-generated if omitted)
 
 **Validation:**
+
 - Column types must be compatible
 - Target column must be PRIMARY KEY or have UNIQUE constraint
 - No orphaned rows in source table
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -969,6 +1036,7 @@ Content-Type: application/json
 ```
 
 **Error Response:**
+
 ```json
 {
   "error": "Column type mismatch (INTEGER vs TEXT)",
@@ -986,10 +1054,12 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `constraintName` (path) - Foreign key constraint name
 
 **Body:**
+
 ```json
 {
   "onDelete": "RESTRICT",
@@ -1000,6 +1070,7 @@ Content-Type: application/json
 **Note:** Source/target tables and columns cannot be changed. Delete and recreate the constraint if needed.
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -1018,10 +1089,12 @@ DELETE /api/tables/:dbId/foreign-keys/:constraintName
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `constraintName` (path) - Foreign key constraint name (e.g., `fk_posts_user_id_users_id`)
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -1046,9 +1119,11 @@ GET /api/indexes/:dbId/analyze
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Response:**
+
 ```json
 {
   "recommendations": [
@@ -1084,11 +1159,13 @@ GET /api/indexes/:dbId/analyze
 ```
 
 **Analysis Approach:**
+
 1. **Schema Analysis** - Detects foreign keys, unique constraints, and commonly queried column types
 2. **Query Pattern Detection** - Analyzes last 100 queries to find frequently filtered/joined columns
 3. **Priority Scoring** - Weights recommendations by query frequency and relationship importance
 
 **Priority Levels:**
+
 - `high` - Critical for performance (foreign keys, frequently queried columns)
 - `medium` - Moderate impact (occasionally queried columns, sort columns)
 - `low` - Optional improvements (rarely queried columns)
@@ -1107,10 +1184,12 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Table name
 
 **Body:**
+
 ```json
 {
   "columnName": "phone",
@@ -1121,6 +1200,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -1140,11 +1220,13 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Table name
 - `columnName` (path) - Current column name
 
 **Body:**
+
 ```json
 {
   "newName": "full_name"
@@ -1152,6 +1234,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -1171,11 +1254,13 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Table name
 - `columnName` (path) - Column name
 
 **Body:**
+
 ```json
 {
   "newType": "REAL",
@@ -1185,6 +1270,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -1203,11 +1289,13 @@ DELETE /api/tables/:dbId/:tableName/columns/:columnName
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Table name
 - `columnName` (path) - Column name
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -1229,9 +1317,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Body:**
+
 ```json
 {
   "query": "SELECT * FROM users WHERE id = 1;",
@@ -1240,6 +1330,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "results": [
@@ -1269,9 +1360,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Body:**
+
 ```json
 {
   "queries": [
@@ -1282,6 +1375,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "results": [
@@ -1313,10 +1407,12 @@ GET /api/query/:dbId/history?limit=100
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `limit` (query) - Number of history entries (default: 100)
 
 **Response:**
+
 ```json
 {
   "result": [
@@ -1346,9 +1442,11 @@ GET /api/saved-queries?dbId=:dbId
 ```
 
 **Parameters:**
+
 - `dbId` (query, optional) - Filter by database UUID
 
 **Response:**
+
 ```json
 {
   "result": [
@@ -1377,6 +1475,7 @@ Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "name": "Active Users",
@@ -1387,6 +1486,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -1407,9 +1507,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `queryId` (path) - Saved query ID
 
 **Body:**
+
 ```json
 {
   "name": "Active Users (Updated)",
@@ -1419,6 +1521,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -1437,9 +1540,11 @@ DELETE /api/saved-queries/:queryId
 ```
 
 **Parameters:**
+
 - `queryId` (path) - Saved query ID
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -1460,9 +1565,11 @@ GET /api/undo/:dbId/history
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1505,6 +1612,7 @@ GET /api/undo/:dbId/history
 ```
 
 **Operation Types:**
+
 - `DROP_TABLE` - Table deletion with full snapshot
 - `DROP_COLUMN` - Column deletion with data snapshot
 - `DELETE_ROW` - Row deletion with data snapshot
@@ -1520,10 +1628,12 @@ POST /api/undo/:dbId/restore/:undoId
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `undoId` (path) - Undo history entry ID
 
 **Response (Success):**
+
 ```json
 {
   "success": true,
@@ -1537,6 +1647,7 @@ POST /api/undo/:dbId/restore/:undoId
 ```
 
 **Response (Conflict):**
+
 ```json
 {
   "success": false,
@@ -1546,6 +1657,7 @@ POST /api/undo/:dbId/restore/:undoId
 ```
 
 **Response (Not Found):**
+
 ```json
 {
   "success": false,
@@ -1557,17 +1669,20 @@ POST /api/undo/:dbId/restore/:undoId
 **Restoration Behavior:**
 
 **DROP_TABLE:**
+
 - Recreates table with original schema
 - Restores all indexes
 - Restores all data rows
 - Fails if table name already exists
 
 **DROP_COLUMN:**
+
 - Adds column back to table
 - Restores column data for all rows
 - Fails if column name already exists
 
 **DELETE_ROW:**
+
 - Re-inserts deleted rows
 - Uses original WHERE clause for reference
 - May fail if primary key conflicts exist
@@ -1581,9 +1696,11 @@ DELETE /api/undo/:dbId/clear
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1592,6 +1709,7 @@ DELETE /api/undo/:dbId/clear
 ```
 
 **Notes:**
+
 - Permanently deletes all undo snapshots for the database
 - Cannot be undone
 - Frees up space in metadata database
@@ -1606,10 +1724,12 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `tableName` (path) - Table name
 
 **Body:**
+
 ```json
 {
   "whereClause": "id = 42"
@@ -1617,6 +1737,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -1629,6 +1750,7 @@ Content-Type: application/json
 ```
 
 **Process:**
+
 1. Captures snapshot of rows matching WHERE clause
 2. Saves snapshot to undo history
 3. Executes DELETE operation
@@ -1662,6 +1784,7 @@ GET /api/jobs
 | `offset` | number | Pagination offset |
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1698,9 +1821,11 @@ GET /api/jobs/:jobId
 ```
 
 **Parameters:**
+
 - `jobId` (path) - Job ID
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1730,9 +1855,11 @@ GET /api/jobs/:jobId/events
 ```
 
 **Parameters:**
+
 - `jobId` (path) - Job ID
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1760,7 +1887,10 @@ GET /api/jobs/:jobId/events
         "event_type": "failed",
         "user_email": "user@example.com",
         "timestamp": "2025-11-26T15:30:10.000Z",
-        "details": { "error": "FTS5 tables not supported", "database": "test-new" }
+        "details": {
+          "error": "FTS5 tables not supported",
+          "database": "test-new"
+        }
       },
       {
         "id": 4,
@@ -1799,9 +1929,11 @@ GET /api/time-travel/:dbId/bookmark
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1826,10 +1958,12 @@ GET /api/time-travel/:dbId/history?limit=50
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `limit` (query, optional) - Maximum entries to return (default: 50)
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1867,9 +2001,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Body:**
+
 ```json
 {
   "description": "Before schema migration"
@@ -1877,6 +2013,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1899,10 +2036,12 @@ DELETE /api/time-travel/:dbId/history/:id
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 - `id` (path) - Checkpoint history entry ID
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1925,9 +2064,11 @@ GET /api/r2-backup/:databaseId/list
 ```
 
 **Parameters:**
+
 - `databaseId` (path) - Database UUID
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1960,6 +2101,7 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `databaseId` (path) - Database UUID
 
 **Body:**
@@ -1969,6 +2111,7 @@ Content-Type: application/json
 | `source` | string | Yes | Backup source: `manual`, `rename_database`, `strict_mode`, `fts5_convert` |
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1990,6 +2133,7 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `databaseId` (path) - Database UUID
 
 **Body:**
@@ -1998,6 +2142,7 @@ Content-Type: application/json
 | `backupPath` | string | Yes | Path to the backup in R2 |
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -2014,10 +2159,12 @@ DELETE /api/r2-backup/:databaseId/:timestamp
 ```
 
 **Parameters:**
+
 - `databaseId` (path) - Database UUID
 - `timestamp` (path) - Backup timestamp identifier
 
 **Response:**
+
 ```json
 {
   "success": true
@@ -2034,9 +2181,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `databaseId` (path) - Database UUID
 
 **Request Body:**
+
 ```json
 {
   "timestamps": [1701619200000, 1701705600000]
@@ -2044,6 +2193,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -2068,6 +2218,7 @@ GET /api/webhooks
 ```
 
 **Response:**
+
 ```json
 {
   "webhooks": [
@@ -2094,6 +2245,7 @@ Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "name": "My Webhook",
@@ -2105,6 +2257,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "id": "wh_xyz789",
@@ -2126,6 +2279,7 @@ GET /api/webhooks/:id
 ```
 
 **Parameters:**
+
 - `id` (path) - Webhook ID
 
 ### Update Webhook
@@ -2138,9 +2292,11 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `id` (path) - Webhook ID
 
 **Body:**
+
 ```json
 {
   "name": "Updated Name",
@@ -2159,6 +2315,7 @@ DELETE /api/webhooks/:id
 ```
 
 **Parameters:**
+
 - `id` (path) - Webhook ID
 
 ### Test Webhook
@@ -2170,9 +2327,11 @@ POST /api/webhooks/:id/test
 ```
 
 **Parameters:**
+
 - `id` (path) - Webhook ID
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -2202,6 +2361,7 @@ POST /api/webhooks/:id/test
 | `error_info` | Info logged |
 
 **Webhook Payload:**
+
 ```json
 {
   "event": "database_create",
@@ -2223,15 +2383,16 @@ X-Webhook-Signature: sha256=<hex-encoded-hmac>
 ```
 
 Verify with:
-```typescript
-import { createHmac } from 'crypto';
 
-const signature = createHmac('sha256', secret)
+```typescript
+import { createHmac } from "crypto";
+
+const signature = createHmac("sha256", secret)
   .update(JSON.stringify(payload))
-  .digest('hex');
+  .digest("hex");
 
 const expected = `sha256=${signature}`;
-const received = request.headers.get('X-Webhook-Signature');
+const received = request.headers.get("X-Webhook-Signature");
 
 if (expected !== received) {
   // Invalid signature
@@ -2253,9 +2414,11 @@ POST /api/drizzle/:dbId/introspect
 ```
 
 **Parameters:**
+
 - `dbId` (path) - Database UUID
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -2295,6 +2458,7 @@ GET /api/drizzle/:dbId/migrations
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -2320,6 +2484,7 @@ POST /api/drizzle/:dbId/generate
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -2348,10 +2513,12 @@ Content-Type: application/json
 ```
 
 **Parameters:**
+
 - `statements` (body) - Array of SQL statements to execute
 - `dryRun` (body) - If true, simulate without applying changes
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -2383,6 +2550,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -2403,6 +2571,7 @@ GET /api/drizzle/:dbId/export
 ```
 
 **Response:**
+
 - Content-Type: `text/plain; charset=utf-8`
 - Content-Disposition: `attachment; filename="schema.ts"`
 - Body: Generated TypeScript schema file
@@ -2420,6 +2589,7 @@ GET /api/health
 ```
 
 **Response:**
+
 ```json
 {
   "databases": {
@@ -2473,18 +2643,19 @@ GET /api/health
 
 ## Error Codes
 
-| Status Code | Description |
-|-------------|-------------|
-| 200 | Success |
-| 400 | Bad Request - Invalid parameters |
-| 401 | Unauthorized - Authentication required |
-| 403 | Forbidden - Insufficient permissions |
-| 404 | Not Found - Resource doesn't exist |
-| 500 | Internal Server Error |
+| Status Code | Description                            |
+| ----------- | -------------------------------------- |
+| 200         | Success                                |
+| 400         | Bad Request - Invalid parameters       |
+| 401         | Unauthorized - Authentication required |
+| 403         | Forbidden - Insufficient permissions   |
+| 404         | Not Found - Resource doesn't exist     |
+| 500         | Internal Server Error                  |
 
 ## Rate Limiting
 
 Cloudflare Workers have built-in rate limiting:
+
 - **Free Plan:** 100,000 requests/day
 - **Paid Plan:** Unlimited requests
 
@@ -2493,6 +2664,7 @@ No custom rate limiting implemented in D1 Manager.
 ## CORS
 
 CORS is configured to allow requests from:
+
 - Same origin (production)
 - `http://localhost:5173` (local development)
 - `http://localhost:8787` (local Worker)
@@ -2512,4 +2684,3 @@ Custom origins can be added in `worker/utils/cors.ts`.
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

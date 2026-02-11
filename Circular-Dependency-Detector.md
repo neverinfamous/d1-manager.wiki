@@ -9,6 +9,7 @@ Proactive schema analysis tool that identifies and warns about circular foreign 
 The Circular Dependency Detector analyzes your database schema to find circular foreign key chains - situations where tables reference each other in a loop (e.g., A → B → C → A). These circular dependencies can cause unexpected behavior during DELETE operations and indicate potential schema design issues.
 
 **Key Features:**
+
 - **Automatic Detection** - Scans entire database for circular dependency chains
 - **Severity Classification** - Categorizes cycles as Low, Medium, or High risk
 - **Interactive Visualization** - ReactFlow-powered graph showing only tables in cycles
@@ -28,6 +29,7 @@ users → profiles → settings → users
 ```
 
 **Risks:**
+
 - **DELETE Complexity** - Deleting from any table in the cycle affects all tables
 - **CASCADE Chains** - Can trigger unexpected data loss across multiple tables
 - **RESTRICT Deadlocks** - May make it impossible to delete data at all
@@ -77,7 +79,7 @@ In the **"Relationships"** tab (Foreign Key Editor view):
 ```
 ✓ No Circular Dependencies Detected
 
-Your database schema has no circular foreign key dependencies. 
+Your database schema has no circular foreign key dependencies.
 This is a healthy schema design!
 ```
 
@@ -86,6 +88,7 @@ This is a healthy schema design!
 ### Cycles Found
 
 The detector displays:
+
 - **Total count** of circular dependency cycles
 - **Severity level** for each cycle (Low/Medium/High)
 - **Tables involved** in each cycle
@@ -108,16 +111,19 @@ The Circular Dependency Detector uses depth-first search (DFS) with path trackin
 ### Severity Classification
 
 **High Severity:**
+
 - Cycle length > 3 tables
 - OR contains CASCADE with cycle length > 2
 - **Impact:** High risk of unexpected data loss
 
 **Medium Severity:**
+
 - Cycle length = 3 tables
 - OR contains CASCADE operations
 - **Impact:** Moderate risk requiring careful management
 
 **Low Severity:**
+
 - Cycle length = 2 tables (simple bidirectional)
 - AND no CASCADE operations
 - **Impact:** Low risk but still a design smell
@@ -160,6 +166,7 @@ Displays all detected cycles with expandable details:
 ```
 
 **Actions:**
+
 - Click **accordion** to expand/collapse details
 - Click **View Graph** to visualize the cycle
 - Click **Edit FK** to navigate to Foreign Key Editor
@@ -169,6 +176,7 @@ Displays all detected cycles with expandable details:
 Interactive ReactFlow graph showing the cycle:
 
 **Features:**
+
 - **Red nodes** - Tables involved in the selected cycle
 - **Animated edges** - Foreign key relationships forming the loop
 - **Edge labels** - Shows ON DELETE action for each constraint
@@ -176,6 +184,7 @@ Interactive ReactFlow graph showing the cycle:
 - **Zoom Controls** - Custom dark-mode compatible buttons
 
 **Legend:**
+
 - 🔴 **Red edges** - High severity cycles
 - 🟡 **Yellow edges** - Medium severity cycles
 - ⚪ **Gray edges** - Low severity cycles
@@ -185,12 +194,14 @@ Interactive ReactFlow graph showing the cycle:
 Recommendations for resolving the cycle:
 
 **Common Strategies:**
+
 1. **Remove Optional FK** - If one relationship isn't critical
 2. **Change CASCADE to RESTRICT** - Prevent automatic deletions
 3. **Change CASCADE to SET NULL** - Allow orphaned records
 4. **Restructure Schema** - Use junction table or rethink relationships
 
 **Example:**
+
 ```
 Recommendations:
 • Consider if all relationships in the cycle are truly necessary
@@ -236,6 +247,7 @@ When adding a new foreign key, the system automatically checks if it would creat
 ```
 
 **Behavior:**
+
 - **Add FK button disabled** until checkbox is checked
 - **Checking animation** shown while simulation runs
 - **No blocking** if simulation fails (fail-open for availability)
@@ -249,6 +261,7 @@ In the Foreign Key Visualizer toolbar:
 **Button:** AlertTriangle icon with badge count
 
 **States:**
+
 - **Disabled** (grayed) - No cycles detected
 - **Enabled** - Cycles present, click to highlight
 - **Active** (blue) - Highlighting enabled
@@ -258,6 +271,7 @@ In the Foreign Key Visualizer toolbar:
 ### Highlighting Mode
 
 When enabled:
+
 - **Cycle nodes** - Red pulsing border animation
 - **Cycle edges** - Red color, increased width, animated
 - **Non-cycle elements** - Faded to 30% opacity
@@ -274,6 +288,7 @@ GET /api/tables/:dbId/circular-dependencies
 ```
 
 **Response:**
+
 ```json
 {
   "result": [
@@ -304,6 +319,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -342,9 +358,9 @@ Prevent automatic deletions:
 
 ```sql
 -- Before: CASCADE allows automatic deletion
-ALTER TABLE profiles 
+ALTER TABLE profiles
   DROP CONSTRAINT fk_profiles_user,
-  ADD CONSTRAINT fk_profiles_user 
+  ADD CONSTRAINT fk_profiles_user
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT;
 ```
 
@@ -359,9 +375,9 @@ Allow orphaned records:
 ALTER TABLE users ALTER COLUMN profile_id DROP NOT NULL;
 
 -- Then change the constraint
-ALTER TABLE users 
+ALTER TABLE users
   DROP CONSTRAINT fk_users_profile,
-  ADD CONSTRAINT fk_users_profile 
+  ADD CONSTRAINT fk_users_profile
   FOREIGN KEY (profile_id) REFERENCES profiles(id) ON DELETE SET NULL;
 ```
 
@@ -391,6 +407,7 @@ CREATE TABLE user_profiles (
 ### Design Phase
 
 **Before Creating FKs:**
+
 1. Plan your schema relationships on paper
 2. Identify natural hierarchies (e.g., user owns profile, not vice versa)
 3. Avoid bidirectional references unless absolutely necessary
@@ -399,12 +416,14 @@ CREATE TABLE user_profiles (
 ### Using the Detector
 
 **Regular Checks:**
+
 - Run detector after major schema changes
 - Check before deploying to production
 - Review cycles with your team
 - Document intentional cycles with clear justification
 
 **Responding to Warnings:**
+
 - Don't ignore cycle warnings
 - Understand the impact before proceeding
 - Choose appropriate ON DELETE behaviors
@@ -413,12 +432,14 @@ CREATE TABLE user_profiles (
 ### Schema Design Principles
 
 **Avoid Circular Dependencies:**
+
 - Establish clear ownership hierarchies
 - Use one-way references where possible
 - Separate concerns (e.g., authentication vs profile data)
 - Consider denormalization for derived relationships
 
 **When Cycles Are Acceptable:**
+
 - Rare advanced use cases only
 - Fully documented and understood by team
 - Tested thoroughly for DELETE scenarios
@@ -431,6 +452,7 @@ CREATE TABLE user_profiles (
 **Issue:** Detector reports a cycle that doesn't seem problematic
 
 **Check:**
+
 - Is the cycle genuinely circular in the schema?
 - Are all FK relationships necessary?
 - Could one direction be removed or made optional?
@@ -442,12 +464,14 @@ CREATE TABLE user_profiles (
 **Issue:** You suspect a cycle but detector doesn't find it
 
 **Verify:**
+
 ```sql
 -- Check for foreign keys manually
 SELECT * FROM pragma_foreign_key_list('table_name');
 ```
 
 **Possible Causes:**
+
 - Foreign keys not properly defined in schema
 - Using triggers instead of FK constraints
 - Application-level relationships not in database
@@ -457,6 +481,7 @@ SELECT * FROM pragma_foreign_key_list('table_name');
 **Issue:** Detection is slow on large databases
 
 **Optimization:**
+
 - Algorithm is O(V + E) where V = tables, E = foreign keys
 - Should be fast even for 100+ tables
 - If slow, check for network issues or Worker timeouts
@@ -478,4 +503,3 @@ SELECT * FROM pragma_foreign_key_list('table_name');
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

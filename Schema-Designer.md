@@ -14,6 +14,7 @@ The Schema Designer provides a graphical interface for creating tables without w
 ## Accessing Schema Designer
 
 From any database view:
+
 1. Click **"Create Table"** button
 2. Schema Designer dialog opens
 3. Build your table visually
@@ -32,18 +33,21 @@ From any database view:
 ```
 
 **Requirements:**
+
 - 1-255 characters
 - Letters, numbers, underscores
 - Must start with letter or underscore
 - Cannot be SQLite reserved word
 
 **Valid Examples:**
+
 - `users`
 - `blog_posts`
 - `user_sessions`
 - `product_categories_v2`
 
 **Invalid Examples:**
+
 - `123users` (starts with number)
 - `user-data` (hyphens not allowed)
 - `select` (reserved word)
@@ -70,12 +74,14 @@ Each column has these fields:
 #### Column Name
 
 **Rules:**
+
 - 1-255 characters
 - Letters, numbers, underscores
 - Must start with letter or underscore
 - Unique within table
 
 **Tips:**
+
 - Use lowercase for consistency
 - Use underscores for multi-word names
 - Avoid reserved words
@@ -85,17 +91,18 @@ Each column has these fields:
 
 **Available Types:**
 
-| Type | Description | Examples |
-|------|-------------|----------|
-| **TEXT** | String data | Names, emails, descriptions |
-| **INTEGER** | Whole numbers | IDs, counts, years |
-| **REAL** | Decimal numbers | Prices, measurements |
-| **BLOB** | Binary data | Images, files (base64) |
-| **NUMERIC** | Flexible numeric | Any numeric value |
+| Type        | Description      | Examples                    |
+| ----------- | ---------------- | --------------------------- |
+| **TEXT**    | String data      | Names, emails, descriptions |
+| **INTEGER** | Whole numbers    | IDs, counts, years          |
+| **REAL**    | Decimal numbers  | Prices, measurements        |
+| **BLOB**    | Binary data      | Images, files (base64)      |
+| **NUMERIC** | Flexible numeric | Any numeric value           |
 
 **Type Selection Guide:**
 
 **Use TEXT for:**
+
 - Names, descriptions
 - Email addresses, URLs
 - JSON data
@@ -103,6 +110,7 @@ Each column has these fields:
 - Any text content
 
 **Use INTEGER for:**
+
 - Primary keys
 - Foreign keys
 - Row counts
@@ -110,6 +118,7 @@ Each column has these fields:
 - Years, quantities
 
 **Use REAL for:**
+
 - Prices (monetary values)
 - Percentages
 - Measurements
@@ -117,12 +126,14 @@ Each column has these fields:
 - Ratings
 
 **Use BLOB for:**
+
 - File uploads (base64 encoded)
 - Binary protocols
 - Encrypted data
 - Rarely used in practice
 
 **Use NUMERIC for:**
+
 - When type flexibility needed
 - Legacy database compatibility
 - Mixed numeric formats
@@ -130,32 +141,38 @@ Each column has these fields:
 #### Constraints
 
 **NOT NULL**
+
 - Checkbox: Requires value for this column
 - When enabled: INSERT must provide value
 - When disabled: NULL allowed
 
 **Use NOT NULL when:**
+
 - Data is always required
 - Essential to table purpose
 - Required for application logic
 
 **PRIMARY KEY**
+
 - Checkbox: Makes column unique identifier
 - Automatically adds NOT NULL
 - Only one PRIMARY KEY per table
 - Often used with AUTOINCREMENT
 
 **Use PRIMARY KEY for:**
+
 - Auto-incrementing IDs
 - Unique identifiers
 - Single-column keys
 
 **UNIQUE**
+
 - Checkbox: No duplicate values allowed
 - NULL values allowed (unless NOT NULL)
 - Multiple UNIQUE columns allowed
 
 **Use UNIQUE for:**
+
 - Email addresses
 - Usernames
 - SKU codes
@@ -168,6 +185,7 @@ Each column has these fields:
 **Examples:**
 
 **Text Defaults:**
+
 ```
 Default: 'pending'
 Default: 'N/A'
@@ -175,6 +193,7 @@ Default: 'Unknown'
 ```
 
 **Numeric Defaults:**
+
 ```
 Default: 0
 Default: 1.0
@@ -182,12 +201,14 @@ Default: -1
 ```
 
 **Boolean Defaults:**
+
 ```
 Default: 0    (false)
 Default: 1    (true)
 ```
 
 **SQL Functions:**
+
 ```
 Default: CURRENT_TIMESTAMP
 Default: datetime('now')
@@ -196,6 +217,7 @@ Default: time('now')
 ```
 
 **NULL Default:**
+
 ```
 Default: NULL
 (or leave empty)
@@ -204,21 +226,25 @@ Default: NULL
 ### Managing Columns
 
 **Add Column:**
+
 - Click **"+ Add Column"** button
 - New column row appears
 - Configure as needed
 
 **Remove Column:**
+
 - Click **"Remove"** button on column row
 - Confirmation dialog appears
 - Cannot remove last column (minimum 1)
 
 **Reorder Columns:**
+
 - Columns appear in order added
 - Cannot reorder in UI
 - Edit SQL directly if order matters
 
 **Validation:**
+
 - Column names must be unique
 - At least one column required
 - Only one PRIMARY KEY allowed
@@ -240,12 +266,14 @@ CREATE TABLE users (
 ```
 
 **Preview Features:**
+
 - Updates as you type
 - Syntax highlighted
 - Copy-pasteable
 - Shows final SQL exactly
 
 **Use Preview to:**
+
 - Verify structure
 - Learn SQL syntax
 - Debug issues
@@ -338,19 +366,23 @@ updated_at      DATETIME    DEFAULT CURRENT_TIMESTAMP
 ### Example: Creating a "users" Table
 
 **Step 1: Open Schema Designer**
+
 - Navigate to a database
 - Click **"Create Table"**
 
 **Step 2: Name the Table**
+
 - Enter `users` in Table Name field
 
 **Step 3: Add ID Column**
+
 - Name: `id`
 - Type: `INTEGER`
 - Check: `PRIMARY KEY`
 - Note: `NOT NULL` automatically enabled
 
 **Step 4: Add Username Column**
+
 - Click **"+ Add Column"**
 - Name: `username`
 - Type: `TEXT`
@@ -358,6 +390,7 @@ updated_at      DATETIME    DEFAULT CURRENT_TIMESTAMP
 - Check: `UNIQUE`
 
 **Step 5: Add Email Column**
+
 - Click **"+ Add Column"**
 - Name: `email`
 - Type: `TEXT`
@@ -365,12 +398,14 @@ updated_at      DATETIME    DEFAULT CURRENT_TIMESTAMP
 - Check: `UNIQUE`
 
 **Step 6: Add Created Timestamp**
+
 - Click **"+ Add Column"**
 - Name: `created_at`
 - Type: `DATETIME`
 - Default: `CURRENT_TIMESTAMP`
 
 **Step 7: Review SQL Preview**
+
 ```sql
 CREATE TABLE users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -381,6 +416,7 @@ CREATE TABLE users (
 ```
 
 **Step 8: Create Table**
+
 - Click **"Create"** button
 - Wait for confirmation
 - Table appears in database view
@@ -396,17 +432,20 @@ id INTEGER PRIMARY KEY AUTOINCREMENT
 ```
 
 **Behavior:**
+
 - Automatically generates unique IDs
 - Starts at 1, increments by 1
 - Never reuses deleted IDs
 - Recommended for most tables
 
 **When to use:**
+
 - Primary key columns
 - Auto-generated IDs
 - Sequential numbering
 
 **When NOT to use:**
+
 - Natural keys (emails, SKUs)
 - UUID-style IDs
 - Non-numeric keys
@@ -416,6 +455,7 @@ id INTEGER PRIMARY KEY AUTOINCREMENT
 Schema Designer creates **single-column constraints**. For advanced constraints, use Query Console:
 
 **Composite Primary Key:**
+
 ```sql
 CREATE TABLE user_roles (
   user_id INTEGER NOT NULL,
@@ -425,6 +465,7 @@ CREATE TABLE user_roles (
 ```
 
 **Foreign Keys:**
+
 ```sql
 CREATE TABLE posts (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -434,6 +475,7 @@ CREATE TABLE posts (
 ```
 
 **Check Constraints:**
+
 ```sql
 CREATE TABLE products (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -443,6 +485,7 @@ CREATE TABLE products (
 ```
 
 **Table-Level Unique:**
+
 ```sql
 CREATE TABLE user_profiles (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -457,6 +500,7 @@ CREATE TABLE user_profiles (
 **Supported Functions:**
 
 **Date/Time:**
+
 ```
 CURRENT_TIMESTAMP    -- 2024-11-03 10:30:45
 CURRENT_DATE         -- 2024-11-03
@@ -467,6 +511,7 @@ time('now')          -- Same as CURRENT_TIME
 ```
 
 **Numeric:**
+
 ```
 0
 -1
@@ -474,6 +519,7 @@ time('now')          -- Same as CURRENT_TIME
 ```
 
 **Text:**
+
 ```
 'default_value'
 'N/A'
@@ -481,6 +527,7 @@ time('now')          -- Same as CURRENT_TIME
 ```
 
 **NULL:**
+
 ```
 NULL
 (or leave blank)
@@ -491,18 +538,21 @@ NULL
 ### Table Name Validation
 
 **Valid:**
+
 - `users`
 - `blog_posts`
 - `_temp_data`
 - `data2024`
 
 **Invalid:**
+
 - `` (empty)
 - `user-data` (hyphen)
 - `123table` (starts with number)
 - `select` (reserved word)
 
 **Error Messages:**
+
 - "Table name is required"
 - "Table name contains invalid characters"
 - "Table name is a reserved word"
@@ -510,23 +560,27 @@ NULL
 ### Column Validation
 
 **Duplicate Names:**
+
 ```
 ❌ Error: Column names must be unique
    Columns: "email", "email"
 ```
 
 **Empty Names:**
+
 ```
 ❌ Error: All columns must have names
    Column 3 is missing a name
 ```
 
 **No Columns:**
+
 ```
 ❌ Error: Table must have at least one column
 ```
 
 **Multiple PRIMARY KEYs:**
+
 ```
 ❌ Error: Only one PRIMARY KEY allowed
    Columns: "id", "uuid" both marked PRIMARY KEY
@@ -551,11 +605,13 @@ All types are valid, but warnings may appear:
 ### Naming Conventions
 
 **Tables:**
+
 - Use plural nouns: `users`, `posts`, `products`
 - Lowercase with underscores: `user_sessions`
 - Be descriptive: `email_templates` not `templates`
 
 **Columns:**
+
 - Lowercase with underscores
 - Descriptive: `created_at` not `ts`
 - Include units: `duration_seconds` not `duration`
@@ -564,11 +620,13 @@ All types are valid, but warnings may appear:
 ### Primary Keys
 
 **Always include a PRIMARY KEY:**
+
 ```sql
 id INTEGER PRIMARY KEY AUTOINCREMENT
 ```
 
 **Alternatives:**
+
 - UUID: `uuid TEXT PRIMARY KEY`
 - Natural key: `email TEXT PRIMARY KEY`
 - Composite: Use Query Console for multi-column
@@ -576,11 +634,13 @@ id INTEGER PRIMARY KEY AUTOINCREMENT
 ### Timestamps
 
 **Include creation timestamp:**
+
 ```sql
 created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 ```
 
 **Include update timestamp:**
+
 ```sql
 updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 ```
@@ -590,12 +650,14 @@ updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 ### Default Values
 
 **Use defaults for:**
+
 - Status fields: `DEFAULT 'pending'`
 - Boolean flags: `DEFAULT 0`
 - Timestamps: `DEFAULT CURRENT_TIMESTAMP`
 - Counters: `DEFAULT 0`
 
 **Don't use defaults for:**
+
 - Required user input
 - Unique identifiers (use AUTOINCREMENT)
 - Sensitive data
@@ -603,12 +665,14 @@ updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 ### Data Types
 
 **Choose appropriate types:**
+
 - **TEXT** for variable-length strings
 - **INTEGER** for whole numbers, IDs
 - **REAL** for decimals, money
 - **DATETIME** for timestamps (stored as TEXT in ISO 8601)
 
 **Avoid:**
+
 - BLOB unless necessary
 - NUMERIC unless type flexibility required
 
@@ -617,6 +681,7 @@ updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 ### Not Supported in UI
 
 The Schema Designer **cannot create:**
+
 - Foreign key constraints
 - Check constraints
 - Composite primary keys
@@ -630,6 +695,7 @@ The Schema Designer **cannot create:**
 ### Cannot Modify Existing Tables
 
 Schema Designer is **create-only**. To modify:
+
 - Use **[[Column Management]]** for column changes
 - Use **[[Query Console]]** for complex modifications
 - Drop and recreate table (data loss!)
@@ -637,6 +703,7 @@ Schema Designer is **create-only**. To modify:
 ### Single Table Only
 
 Cannot create:
+
 - Multiple tables at once
 - Related tables with foreign keys
 - Table hierarchies
@@ -650,8 +717,10 @@ Cannot create:
 **Cause:** Table name conflicts with existing table.
 
 **Solution:**
+
 1. Choose different name
 2. Or drop existing table first:
+
 ```sql
 DROP TABLE IF EXISTS users;
 ```
@@ -661,6 +730,7 @@ DROP TABLE IF EXISTS users;
 **Cause:** Generated SQL has errors (rare).
 
 **Solution:**
+
 1. Check SQL preview for issues
 2. Copy SQL and fix manually in Query Console
 3. Report bug if reproducible
@@ -670,10 +740,12 @@ DROP TABLE IF EXISTS users;
 **Cause:** Using SQLite reserved word as column name.
 
 **Solution:**
+
 1. Choose different column name
 2. Or wrap in quotes: `"select"` (not recommended)
 
 **Reserved Words:**
+
 - `select`, `from`, `where`, `order`
 - `table`, `index`, `create`, `drop`
 - `and`, `or`, `not`, `null`
@@ -683,6 +755,7 @@ DROP TABLE IF EXISTS users;
 **Cause:** SQLite requires PRIMARY KEY for some operations.
 
 **Solution:**
+
 - Add an `id INTEGER PRIMARY KEY AUTOINCREMENT` column
 - Or use natural key with PRIMARY KEY constraint
 
@@ -691,6 +764,7 @@ DROP TABLE IF EXISTS users;
 **Cause:** Default value syntax error.
 
 **Solution:**
+
 - Text values need quotes: `'pending'` not `pending`
 - Functions no quotes: `CURRENT_TIMESTAMP` not `'CURRENT_TIMESTAMP'`
 - NULL is keyword: `NULL` not `'NULL'`
@@ -698,26 +772,29 @@ DROP TABLE IF EXISTS users;
 ## Comparison: Schema Designer vs. Query Console
 
 ### Use Schema Designer when:
+
 ✅ Creating simple tables  
 ✅ Learning SQL syntax  
 ✅ Rapid prototyping  
 ✅ Standard table structures  
-✅ Visual preference  
+✅ Visual preference
 
 ### Use Query Console when:
+
 ✅ Complex constraints needed  
 ✅ Foreign keys required  
 ✅ Creating indexes  
 ✅ Creating views or triggers  
 ✅ Modifying existing tables  
 ✅ Batch operations  
-✅ Advanced SQL features  
+✅ Advanced SQL features
 
 ## Examples Gallery
 
 ### E-commerce Order System
 
 **Table: orders**
+
 ```
 id              INTEGER     PRIMARY KEY AUTOINCREMENT
 user_id         INTEGER     NOT NULL
@@ -727,6 +804,7 @@ created_at      DATETIME    DEFAULT CURRENT_TIMESTAMP
 ```
 
 **Table: order_items**
+
 ```
 id              INTEGER     PRIMARY KEY AUTOINCREMENT
 order_id        INTEGER     NOT NULL
@@ -738,6 +816,7 @@ price           REAL        NOT NULL
 ### Content Management System
 
 **Table: pages**
+
 ```
 id              INTEGER     PRIMARY KEY AUTOINCREMENT
 title           TEXT        NOT NULL
@@ -751,6 +830,7 @@ created_at      DATETIME    DEFAULT CURRENT_TIMESTAMP
 ### User Profiles
 
 **Table: profiles**
+
 ```
 id              INTEGER     PRIMARY KEY AUTOINCREMENT
 user_id         INTEGER     NOT NULL UNIQUE
@@ -771,4 +851,3 @@ updated_at      DATETIME    DEFAULT CURRENT_TIMESTAMP
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

@@ -7,6 +7,7 @@ Search across multiple D1 databases simultaneously for tables, columns, or data.
 Cross-Database Search allows you to search across all your D1 databases at once, making it easy to find tables, columns, or specific data without navigating through each database individually.
 
 **Key Features:**
+
 - 🔍 **Multi-Database Search** - Search all databases simultaneously
 - 🎯 **Multiple Search Scopes** - Table names, column names, or table data
 - ⚡ **Fast Results** - Efficient parallel searching
@@ -43,11 +44,13 @@ From the home page (database list):
 **What it searches:** Names of tables across all databases.
 
 **Use when:**
+
 - Looking for a specific table
 - Finding tables with similar names
 - Discovering related tables
 
 **Example:**
+
 ```
 Search term: "user"
 
@@ -65,6 +68,7 @@ Results:
 ```
 
 **Matching Logic:**
+
 - Case-insensitive partial match
 - Matches anywhere in table name
 - `"user"` matches `users`, `user_sessions`, `oauth_users`
@@ -74,11 +78,13 @@ Results:
 **What it searches:** Column names within all tables across all databases.
 
 **Use when:**
+
 - Finding tables with a specific column
 - Tracking usage of a field
 - Schema analysis
 
 **Example:**
+
 ```
 Search term: "email"
 
@@ -95,6 +101,7 @@ Results:
 ```
 
 **Matching Logic:**
+
 - Case-insensitive partial match
 - Searches all columns in all tables
 - Shows database → table → columns
@@ -104,11 +111,13 @@ Results:
 **What it searches:** Actual data within TEXT columns across all tables.
 
 **Use when:**
+
 - Finding specific values
 - Searching for names, emails, or keywords
 - Data discovery
 
 **Example:**
+
 ```
 Search term: "alice@example.com"
 
@@ -125,6 +134,7 @@ Results:
 ```
 
 **Matching Logic:**
+
 - Case-insensitive partial match
 - TEXT columns only (not INTEGER/REAL/BLOB)
 - Limited to first 100 matches per table
@@ -137,6 +147,7 @@ Results:
 ### Result Display Format
 
 **Grouped by Database:**
+
 ```
 ┌──────────────────────────────────────────┐
 │ Search Results (3 databases, 7 matches)  │
@@ -165,6 +176,7 @@ Results:
 ### Result Information
 
 Each result shows:
+
 - **Database name**
 - **Table name**
 - **Match details** (column name or data value)
@@ -193,16 +205,19 @@ Each result shows:
 Results include clickable links:
 
 **For Table Names:**
+
 ```
 [View Table] → Opens database view, highlights table
 ```
 
 **For Column Names:**
+
 ```
 [View Table] → Opens database view, shows table schema
 ```
 
 **For Data Matches:**
+
 ```
 [View Row] → Opens table view, filters to matching rows
 ```
@@ -210,6 +225,7 @@ Results include clickable links:
 ### Breadcrumb Navigation
 
 After clicking:
+
 ```
 Home > database-name > table-name
 ```
@@ -230,12 +246,14 @@ Matches: users, user_sessions, oauth_user, app_users
 ### Be Specific for Better Results
 
 **Too broad:**
+
 ```
 Search: "id"
 Result: Hundreds of matches (most tables have "id" column)
 ```
 
 **More specific:**
+
 ```
 Search: "user_id"
 Result: Focused matches
@@ -244,6 +262,7 @@ Result: Focused matches
 ### Use Different Scopes
 
 **Try multiple searches:**
+
 1. Table names: Find tables
 2. Column names: Find specific fields
 3. Data: Find actual values
@@ -261,25 +280,30 @@ All searches are case-insensitive.
 ### Search Speed
 
 **Fast (< 1 second):**
+
 - Table name search
 - Column name search (small databases)
 
 **Medium (1-5 seconds):**
+
 - Column name search (many databases/tables)
 
 **Slower (5-30 seconds):**
+
 - Data search (large tables)
 - Many databases simultaneously
 
 ### Optimization Tips
 
 **For faster searches:**
+
 1. Use table/column search when possible
 2. Limit number of databases
 3. Use more specific search terms
 4. Consider indexing frequently searched columns
 
 **For data searches:**
+
 - Add indexes on searchable TEXT columns
 - Use [[Row Level Filtering]] for single-table searches
 - Use [[Query Console]] for complex queries
@@ -291,6 +315,7 @@ All searches are case-insensitive.
 **Scenario:** Find all tables using `user_id` column for schema update.
 
 **Steps:**
+
 1. Search scope: **Column names**
 2. Search term: `user_id`
 3. Review results
@@ -301,6 +326,7 @@ All searches are case-insensitive.
 **Scenario:** Find test data across all databases.
 
 **Steps:**
+
 1. Search scope: **Table data**
 2. Search term: `test@example.com`
 3. Locate all test records
@@ -311,6 +337,7 @@ All searches are case-insensitive.
 **Scenario:** Understand how user data is stored.
 
 **Steps:**
+
 1. Search scope: **Table names**
 2. Search term: `user`
 3. Find all user-related tables
@@ -321,6 +348,7 @@ All searches are case-insensitive.
 **Scenario:** Find all tables storing email addresses.
 
 **Steps:**
+
 1. Search scope: **Column names**
 2. Search term: `email`
 3. Document all locations
@@ -331,6 +359,7 @@ All searches are case-insensitive.
 **Scenario:** Find where a specific ID is referenced.
 
 **Steps:**
+
 1. Search scope: **Table data**
 2. Search term: `abc-123-def`
 3. Find all occurrences
@@ -341,6 +370,7 @@ All searches are case-insensitive.
 ### Data Search Limitations
 
 **Not Searched:**
+
 - INTEGER columns
 - REAL columns
 - BLOB columns
@@ -349,6 +379,7 @@ All searches are case-insensitive.
 **Only TEXT columns** are searched for data.
 
 **Workaround:** Use [[Query Console]] for numeric searches:
+
 ```sql
 SELECT * FROM table WHERE numeric_column = 123;
 ```
@@ -358,11 +389,13 @@ SELECT * FROM table WHERE numeric_column = 123;
 Searches use simple partial matching:
 
 **Supported:**
+
 ```
 "user" matches "users", "user_data"
 ```
 
 **Not Supported:**
+
 ```
 ^user$ (regex patterns)
 user|admin (OR logic)
@@ -370,6 +403,7 @@ user* (wildcards)
 ```
 
 **Workaround:** Use [[Query Console]] for regex:
+
 ```sql
 SELECT * FROM table WHERE column GLOB 'pattern*';
 ```
@@ -377,6 +411,7 @@ SELECT * FROM table WHERE column GLOB 'pattern*';
 ### Result Limits
 
 **Per-table limit:**
+
 - Maximum 100 matches per table (data search)
 - All matches shown (table/column search)
 
@@ -401,10 +436,12 @@ GET /api/search?term=user&scope=columns
 ```
 
 **Query Parameters:**
+
 - `term` (required) - Search term
 - `scope` (required) - One of: `tables`, `columns`, `data`
 
 **Response:**
+
 ```json
 {
   "results": [
@@ -441,6 +478,7 @@ See [[API Reference]] for complete documentation.
 ### Document Your Findings
 
 When searching for compliance or auditing:
+
 1. Export search results (screenshot)
 2. Document database/table locations
 3. Note any unexpected findings
@@ -449,6 +487,7 @@ When searching for compliance or auditing:
 ### Combine with Other Tools
 
 **Workflow:**
+
 1. **Cross-Database Search** - Find candidate tables
 2. **[[Row Level Filtering]]** - Filter specific data
 3. **[[Query Console]]** - Complex analysis
@@ -457,6 +496,7 @@ When searching for compliance or auditing:
 ### Regular Searches for Monitoring
 
 **Set up routine searches:**
+
 - Weekly: Search for "test" data
 - Monthly: Audit email storage locations
 - Quarterly: Review schema consistency
@@ -468,6 +508,7 @@ When searching for compliance or auditing:
 **Cause:** Searching large amount of data.
 
 **Solutions:**
+
 1. Use table/column search instead of data search
 2. Use more specific search terms
 3. Search individual databases instead
@@ -478,6 +519,7 @@ When searching for compliance or auditing:
 **Cause:** Search term too broad.
 
 **Solutions:**
+
 1. Use more specific term: "user_id" vs "id"
 2. Use different search scope
 3. Navigate to specific database and use [[Row Level Filtering]]
@@ -487,6 +529,7 @@ When searching for compliance or auditing:
 **Cause:** Data in non-TEXT column or incorrect scope.
 
 **Solutions:**
+
 1. Verify correct search scope selected
 2. Check column data types
 3. Try different search scopes
@@ -507,7 +550,7 @@ Step 1: Table Names
 Search: "user"
 → Find: users, user_sessions, user_prefs
 
-Step 2: Column Names  
+Step 2: Column Names
 Search: "user"
 → Find all tables with user_id, username, user_email
 
@@ -549,6 +592,7 @@ Result: Audit encryption/protection
 ## Future Enhancements
 
 Planned features:
+
 - **Advanced Filters** - Filter by data type, table size
 - **Export Results** - Download search results as CSV/JSON
 - **Search History** - Track previous searches
@@ -565,4 +609,3 @@ Planned features:
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

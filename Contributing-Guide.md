@@ -29,17 +29,20 @@ Thank you for considering contributing to D1 Database Manager! This guide will h
 1. **Fork the repository** on GitHub
 
 2. **Clone your fork:**
+
 ```bash
 git clone https://github.com/YOUR_USERNAME/d1-manager.git
 cd d1-manager
 ```
 
 3. **Install dependencies:**
+
 ```bash
 npm install
 ```
 
 4. **Set up environment:**
+
 ```bash
 cp .env.example .env
 ```
@@ -47,11 +50,13 @@ cp .env.example .env
 5. **Start development servers:**
 
 Terminal 1 - Frontend:
+
 ```bash
 npm run dev
 ```
 
 Terminal 2 - Worker:
+
 ```bash
 npx wrangler dev --config wrangler.dev.toml --local
 ```
@@ -65,6 +70,7 @@ See **[[Local Development]]** for detailed setup.
 ### TypeScript
 
 **Use strict typing:**
+
 ```typescript
 // ✅ Good
 interface Database {
@@ -77,6 +83,7 @@ const db: any = {...};
 ```
 
 **Avoid `any`:**
+
 ```typescript
 // ✅ Good
 function process(data: unknown): string {
@@ -92,6 +99,7 @@ function process(data: any): any {
 ### React
 
 **Use functional components:**
+
 ```typescript
 // ✅ Good
 function MyComponent({ prop }: Props) {
@@ -107,11 +115,13 @@ class MyComponent extends React.Component {
 ```
 
 **Use hooks for state:**
+
 ```typescript
 const [state, setState] = useState<Type>(initialValue);
 ```
 
 **Custom hooks for reusable logic:**
+
 ```typescript
 function useCustomHook() {
   // Reusable logic
@@ -122,6 +132,7 @@ function useCustomHook() {
 ### Styling
 
 **Use Tailwind CSS:**
+
 ```typescript
 <div className="flex items-center justify-between p-4">
   <h2 className="text-xl font-bold">Title</h2>
@@ -129,6 +140,7 @@ function useCustomHook() {
 ```
 
 **Use shadcn/ui components:**
+
 ```typescript
 import { Button } from '@/components/ui/button';
 
@@ -138,6 +150,7 @@ import { Button } from '@/components/ui/button';
 ### Git Commits
 
 **Use Conventional Commits:**
+
 ```
 feat: add cascade impact simulator
 fix: resolve filter URL persistence bug
@@ -149,6 +162,7 @@ chore: update dependencies
 ```
 
 **Format:**
+
 ```
 type(scope): description
 
@@ -158,6 +172,7 @@ type(scope): description
 ```
 
 **Types:**
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation
@@ -175,6 +190,7 @@ git checkout -b feature/your-feature-name
 ```
 
 **Branch naming:**
+
 - `feature/cascade-simulator`
 - `fix/filter-bug`
 - `docs/update-readme`
@@ -189,12 +205,14 @@ git checkout -b feature/your-feature-name
 ### 3. Test Locally
 
 **Manual testing:**
+
 - Test in development (mock data)
 - Test all affected features
 - Check different browsers
 - Test mobile responsive
 
 **Optional: Test with production:**
+
 - Deploy to your Cloudflare account
 - Test with real D1 databases
 - Verify authentication works
@@ -227,6 +245,7 @@ git push origin feature/your-feature-name
 ### PR Title
 
 Use Conventional Commits format:
+
 ```
 feat: add database comparison feature
 fix: resolve table deletion bug
@@ -236,6 +255,7 @@ docs: update installation guide
 ### PR Description
 
 Include:
+
 - **What** - What does this PR do?
 - **Why** - Why is this change needed?
 - **How** - How does it work?
@@ -243,25 +263,31 @@ Include:
 - **Screenshots** - For UI changes
 
 **Template:**
+
 ```markdown
 ## Description
+
 Brief description of changes
 
 ## Motivation
+
 Why this change is needed
 
 ## Changes
+
 - Added X feature
 - Fixed Y bug
 - Updated Z documentation
 
 ## Testing
+
 - [ ] Tested locally with mock data
 - [ ] Tested in browser (Chrome, Firefox)
 - [ ] Tested mobile responsive
 - [ ] Tested with production Worker (optional)
 
 ## Screenshots
+
 (if applicable)
 ```
 
@@ -273,6 +299,7 @@ Why this change is needed
 4. **Approved and merged**
 
 **Timeline:**
+
 - Initial review: 1-3 days
 - Follow-up: As needed
 - Merge: After approval
@@ -289,28 +316,35 @@ Why this change is needed
 
 ```markdown
 ## Description
+
 Clear description of the bug
 
 ## Steps to Reproduce
+
 1. Go to...
 2. Click on...
 3. See error
 
 ## Expected Behavior
+
 What should happen
 
 ## Actual Behavior
+
 What actually happens
 
 ## Environment
+
 - OS: Windows 10
 - Browser: Chrome 120
 - Version: 1.1.1
 
 ## Screenshots
+
 (if applicable)
 
 ## Additional Context
+
 Any other relevant information
 ```
 
@@ -322,18 +356,23 @@ Any other relevant information
 
 ```markdown
 ## Feature Description
+
 Clear description of the feature
 
 ## Problem It Solves
+
 What problem does this address?
 
 ## Proposed Solution
+
 How should it work?
 
 ## Alternatives Considered
+
 Other ways to solve this
 
 ## Additional Context
+
 Mockups, examples, references
 ```
 
@@ -344,12 +383,14 @@ Mockups, examples, references
 ### Updating Docs
 
 **When to update:**
+
 - New features added
 - API changes
 - Configuration changes
 - Bug fixes affecting usage
 
 **Files to update:**
+
 - README.md
 - Wiki pages
 - Code comments
@@ -368,6 +409,7 @@ Mockups, examples, references
 ### As Reviewer
 
 **Check for:**
+
 - Code quality
 - Test coverage
 - Documentation updates
@@ -375,6 +417,7 @@ Mockups, examples, references
 - Performance impacts
 
 **Provide:**
+
 - Constructive feedback
 - Specific suggestions
 - Praise good work
@@ -383,11 +426,13 @@ Mockups, examples, references
 ### As Contributor
 
 **Respond to:**
+
 - All review comments
 - Requested changes
 - Questions
 
 **Be:**
+
 - Responsive
 - Open to feedback
 - Professional
@@ -398,6 +443,7 @@ Mockups, examples, references
 See **[[Testing Guide]]** for complete testing procedures.
 
 **Minimum testing:**
+
 - Local development works
 - No console errors
 - Features work as expected
@@ -410,6 +456,7 @@ See **[[Testing Guide]]** for complete testing procedures.
 See CODE_OF_CONDUCT.md
 
 **Be:**
+
 - Respectful
 - Inclusive
 - Professional
@@ -424,6 +471,7 @@ See CODE_OF_CONDUCT.md
 ## Recognition
 
 Contributors are recognized in:
+
 - GitHub contributors page
 - Release notes
 - Documentation credits
@@ -448,4 +496,3 @@ By contributing, you agree that your contributions will be licensed under the MI
 ---
 
 **Thank you for contributing to D1 Database Manager!** 🎉
-

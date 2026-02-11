@@ -12,13 +12,13 @@ AI Search uses a **D1→R2 connector pattern**:
 
 ## Features
 
-| Feature | Description |
-|---------|-------------|
-| **Compatibility Analysis** | View table count, row count, and estimated export size |
-| **One-click Export** | Export database schema and data to R2 in markdown format |
-| **Semantic Search** | Find relevant tables, columns, and data based on meaning |
-| **AI-powered Search** | Get AI-generated answers and SQL suggestions |
-| **Instance Management** | List AI Search instances and trigger re-indexing |
+| Feature                    | Description                                              |
+| -------------------------- | -------------------------------------------------------- |
+| **Compatibility Analysis** | View table count, row count, and estimated export size   |
+| **One-click Export**       | Export database schema and data to R2 in markdown format |
+| **Semantic Search**        | Find relevant tables, columns, and data based on meaning |
+| **AI-powered Search**      | Get AI-generated answers and SQL suggestions             |
+| **Instance Management**    | List AI Search instances and trigger re-indexing         |
 
 ## Prerequisites
 
@@ -41,6 +41,7 @@ binding = "AI"
 3. Click **Export to R2** to create searchable documents
 
 The export creates:
+
 - `schema.md` - Full database schema with CREATE TABLE statements
 - `tables/{name}.md` - Per-table documentation
 - `relationships.md` - Foreign key relationships
@@ -67,12 +68,12 @@ Wait for indexing to complete (shown on the instance overview page).
 
 ## Example Queries
 
-| Query | Mode | Result |
-|-------|------|--------|
-| "How do I find users by email?" | AI | SQL query suggestion with explanation |
-| "tables with timestamps" | Semantic | List of tables containing created_at, updated_at columns |
-| "foreign key relationships" | Semantic | Documents describing FK constraints |
-| "What columns are in the orders table?" | AI | Column list with types and constraints |
+| Query                                   | Mode     | Result                                                   |
+| --------------------------------------- | -------- | -------------------------------------------------------- |
+| "How do I find users by email?"         | AI       | SQL query suggestion with explanation                    |
+| "tables with timestamps"                | Semantic | List of tables containing created_at, updated_at columns |
+| "foreign key relationships"             | Semantic | Documents describing FK constraints                      |
+| "What columns are in the orders table?" | AI       | Column list with types and constraints                   |
 
 ## Export Format
 
@@ -95,14 +96,14 @@ ai-search/
 
 ### Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/ai-search/compatibility/:dbId` | Analyze database for indexability |
-| `POST` | `/api/ai-search/export/:dbId` | Export database to R2 |
-| `GET` | `/api/ai-search/instances` | List AI Search instances |
-| `POST` | `/api/ai-search/instances/:name/sync` | Trigger re-indexing |
-| `POST` | `/api/ai-search/:name/search` | Semantic search |
-| `POST` | `/api/ai-search/:name/ai-search` | AI-powered search |
+| Method | Endpoint                              | Description                       |
+| ------ | ------------------------------------- | --------------------------------- |
+| `GET`  | `/api/ai-search/compatibility/:dbId`  | Analyze database for indexability |
+| `POST` | `/api/ai-search/export/:dbId`         | Export database to R2             |
+| `GET`  | `/api/ai-search/instances`            | List AI Search instances          |
+| `POST` | `/api/ai-search/instances/:name/sync` | Trigger re-indexing               |
+| `POST` | `/api/ai-search/:name/search`         | Semantic search                   |
+| `POST` | `/api/ai-search/:name/ai-search`      | AI-powered search                 |
 
 ### Export Request
 

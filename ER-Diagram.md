@@ -7,6 +7,7 @@ Visual entity-relationship diagram for understanding database schema at a glance
 The ER (Entity-Relationship) Diagram provides a read-only, visual representation of your database schema, showing all tables with their primary keys, foreign keys, and relationships. Unlike the Foreign Key Visualizer/Editor which allows you to modify constraints, the ER Diagram focuses purely on visualization and documentation, making it perfect for understanding complex schemas and generating documentation.
 
 **Key Features:**
+
 - **Visual Schema Display** - See all tables with column details
 - **Primary & Foreign Key Indicators** - 🔑 for primary keys, 🔗 for foreign keys
 - **Interactive Navigation** - Click tables to view their data
@@ -49,6 +50,7 @@ Each table is displayed as a card showing:
 ```
 
 **Node Components:**
+
 - **Header** - Table name in primary color
 - **Column Icons:**
   - 🔑 (key emoji) - Primary key column
@@ -59,6 +61,7 @@ Each table is displayed as a card showing:
 - **Click Action** - Navigate to table data view
 
 **Visual Properties:**
+
 - Minimum width: 250px
 - Maximum height: 300px (scrollable if more columns)
 - Border: 2px primary color
@@ -69,18 +72,21 @@ Each table is displayed as a card showing:
 Edges (lines) represent foreign key constraints:
 
 **Edge Colors (by ON DELETE action):**
+
 - 🟡 **Yellow** (#eab308) - CASCADE (deletes propagate)
 - 🔴 **Red** (#ef4444) - RESTRICT (blocks deletion)
 - 🔵 **Blue** (#3b82f6) - SET NULL (nullifies FK)
 - ⚪ **Gray** (#6b7280) - NO ACTION (default)
 
 **Edge Features:**
+
 - **Direction** - Arrow points from child to parent table
 - **Label** - Shows ON DELETE action (if not NO ACTION)
 - **Stroke Width** - 2px for visibility
 - **Marker** - Closed arrow at target
 
 **Example:**
+
 ```
 posts ──[user_id]──> users
       (CASCADE)
@@ -106,6 +112,7 @@ Legend:
 Uses the dagre algorithm for top-to-bottom hierarchical arrangement:
 
 **Characteristics:**
+
 - Parent tables positioned at top
 - Child tables positioned below
 - Clear dependency flow
@@ -113,12 +120,14 @@ Uses the dagre algorithm for top-to-bottom hierarchical arrangement:
 - Automatic rank assignment
 
 **Best For:**
+
 - Databases with clear parent-child relationships
 - Understanding data flow and dependencies
 - Visualizing cascade operations
 - Documentation purposes
 
 **Configuration:**
+
 - Direction: Top to Bottom (TB)
 - Node separation: 80px horizontal
 - Rank separation: 100px vertical
@@ -129,6 +138,7 @@ Uses the dagre algorithm for top-to-bottom hierarchical arrangement:
 Uses physics simulation for natural clustering:
 
 **Characteristics:**
+
 - Tables positioned by relationship strength
 - Natural clustering of related tables
 - Circular initial arrangement
@@ -136,12 +146,14 @@ Uses physics simulation for natural clustering:
 - 150 iterations for stability
 
 **Best For:**
+
 - Densely connected schemas
 - Finding relationship clusters
 - Identifying hub tables
 - Alternative visualization perspective
 
 **Physics Parameters:**
+
 - Repulsion force: 5000 (keeps nodes apart)
 - Attraction force: 0.01 (pulls related nodes together)
 - Damping: 0.85 (stabilizes movement)
@@ -155,6 +167,7 @@ Use the layout selector in the top-left control panel to toggle between layouts.
 ### Navigation Controls
 
 **Navigation:**
+
 - **Zoom In/Out** - Use mouse wheel or scroll gestures
 - **Pan** - Click and drag on empty space
 - **Zoom Range** - 0.1x (10%) to 2x (200%)
@@ -162,12 +175,14 @@ Use the layout selector in the top-left control panel to toggle between layouts.
 ### Table Navigation
 
 **Click to Navigate:**
+
 1. Click any table node in the diagram
 2. Automatically navigates to TableView for that table
 3. View and filter table data
 4. Use browser back button to return to diagram
 
 **Use Cases:**
+
 - Quick access to table data after reviewing schema
 - Navigate between related tables
 - Verify data relationships
@@ -180,17 +195,20 @@ Use the layout selector in the top-left control panel to toggle between layouts.
 Exports the current diagram view as a high-quality PNG image.
 
 **Process:**
+
 1. Click **"Export as PNG"** button in top-right panel
 2. html2canvas captures the ReactFlow viewport
 3. Downloads as `{database-name}-er-diagram.png`
 
 **Specifications:**
+
 - Format: PNG (Portable Network Graphics)
 - Scale: 2x for high DPI displays
 - Background: White (#ffffff)
 - Includes: Current zoom and pan view
 
 **Best For:**
+
 - Documentation in Word/PDF documents
 - Presentations and slides
 - Quick sharing via email/chat
@@ -203,11 +221,13 @@ Exports the current diagram view as a high-quality PNG image.
 Exports complete schema metadata as structured JSON.
 
 **Process:**
+
 1. Click **"Export as JSON"** button
 2. Compiles schema data from current view
 3. Downloads as `{database-name}-er-diagram.json`
 
 **JSON Structure:**
+
 ```json
 {
   "database": "my-database",
@@ -254,6 +274,7 @@ Exports complete schema metadata as structured JSON.
 ```
 
 **Best For:**
+
 - Programmatic schema analysis
 - Database documentation generators
 - CI/CD schema validation
@@ -261,6 +282,7 @@ Exports complete schema metadata as structured JSON.
 - Import into other tools
 
 **Use Cases:**
+
 - Compare schemas across environments
 - Generate API documentation
 - Create migration scripts
@@ -271,6 +293,7 @@ Exports complete schema metadata as structured JSON.
 ### Example 1: Simple Blog System
 
 **Schema:**
+
 ```sql
 CREATE TABLE users (
   id INTEGER PRIMARY KEY,
@@ -297,6 +320,7 @@ CREATE TABLE comments (
 ```
 
 **ER Diagram Visualization:**
+
 ```
        users (152 rows)
       /             \
@@ -310,6 +334,7 @@ CREATE TABLE comments (
 ```
 
 **Insights from Diagram:**
+
 - Users is the parent table (no incoming relationships)
 - Deleting a user cascades to their posts and comments
 - Comments depend on both posts and users
@@ -318,6 +343,7 @@ CREATE TABLE comments (
 ### Example 2: E-commerce System
 
 **Schema:**
+
 ```sql
 CREATE TABLE customers (id INTEGER PRIMARY KEY);
 CREATE TABLE products (id INTEGER PRIMARY KEY);
@@ -347,6 +373,7 @@ CREATE TABLE product_categories (
 ```
 
 **ER Diagram Insights:**
+
 - Customers protected from deletion if orders exist (RESTRICT)
 - Orders cascade to order_items when deleted
 - Products protected if in any orders (RESTRICT)
@@ -354,12 +381,14 @@ CREATE TABLE product_categories (
 - Three parent tables: customers, products, categories
 
 **Color Coding:**
+
 - Red edges: customer→order, product→order_item (RESTRICT)
 - Yellow edges: order→order_item, product/category→junction (CASCADE)
 
 ### Example 3: Self-Referencing Organization
 
 **Schema:**
+
 ```sql
 CREATE TABLE employees (
   id INTEGER PRIMARY KEY,
@@ -370,6 +399,7 @@ CREATE TABLE employees (
 ```
 
 **ER Diagram Visualization:**
+
 ```
   employees
       ↺ (self-reference)
@@ -377,6 +407,7 @@ CREATE TABLE employees (
 ```
 
 **Insights:**
+
 - Single table with self-reference
 - Blue edge (SET NULL) indicates manager_id nullified on deletion
 - Organizational hierarchy: managers and their reports
@@ -387,18 +418,21 @@ CREATE TABLE employees (
 ### Using the ER Diagram Effectively
 
 **For Schema Understanding:**
+
 1. Start with hierarchical layout to see data flow
 2. Identify root tables (no incoming edges)
 3. Follow cascade paths to understand deletion impact
 4. Note RESTRICT edges for protected relationships
 
 **For Documentation:**
+
 1. Export as PNG for technical documentation
 2. Export as JSON for automated documentation tools
 3. Include diagram in onboarding materials
 4. Update diagrams when schema changes
 
 **For Communication:**
+
 1. Use PNG exports in presentations
 2. Show to non-technical stakeholders
 3. Discuss data relationships in meetings
@@ -407,6 +441,7 @@ CREATE TABLE employees (
 ### Comparing with Foreign Key Visualizer
 
 **Use ER Diagram When:**
+
 - Need quick schema overview
 - Creating documentation
 - Explaining schema to others
@@ -414,6 +449,7 @@ CREATE TABLE employees (
 - Exporting for external use
 
 **Use Foreign Key Visualizer When:**
+
 - Adding new foreign keys
 - Modifying constraint behaviors
 - Deleting relationships
@@ -421,6 +457,7 @@ CREATE TABLE employees (
 - Testing different CASCADE options
 
 **Workflow:**
+
 1. Use ER Diagram to understand current schema
 2. Switch to FK Visualizer to make changes
 3. Return to ER Diagram to verify changes
@@ -431,16 +468,19 @@ CREATE TABLE employees (
 ### Diagram Not Loading
 
 **Symptoms:**
+
 - Loading spinner persists
 - "No tables found" message
 - Blank screen
 
 **Possible Causes:**
+
 1. Database has no tables
 2. Database has no foreign key relationships
 3. Network/API error
 
 **Solutions:**
+
 ```bash
 # Verify tables exist
 wrangler d1 execute <db-name> --remote --command "SELECT name FROM sqlite_master WHERE type='table'"
@@ -457,6 +497,7 @@ wrangler d1 execute <db-name> --remote --command "PRAGMA foreign_key_list(table_
 **Cause:** Force-directed layout with many tables
 
 **Solutions:**
+
 1. Switch to hierarchical layout
 2. Zoom out to see full schema
 3. Consider breaking database into smaller databases
@@ -467,6 +508,7 @@ wrangler d1 execute <db-name> --remote --command "PRAGMA foreign_key_list(table_
 
 **Problem:** "Failed to export" error
 **Solution:**
+
 - Ensure diagram is fully loaded
 - Try smaller zoom level (less data)
 - Check browser console for specific error
@@ -476,6 +518,7 @@ wrangler d1 execute <db-name> --remote --command "PRAGMA foreign_key_list(table_
 
 **Problem:** Empty or incomplete JSON
 **Solution:**
+
 - Ensure all tables loaded successfully
 - Check that schema data was fetched
 - Verify no network errors in console
@@ -483,11 +526,13 @@ wrangler d1 execute <db-name> --remote --command "PRAGMA foreign_key_list(table_
 ### Performance Issues
 
 **Symptoms:**
+
 - Slow loading with many tables (>50)
 - Laggy zoom/pan
 - High CPU usage
 
 **Solutions:**
+
 1. Use hierarchical layout (faster than force-directed)
 2. Consider database normalization to reduce complexity
 3. Close other browser tabs
@@ -499,11 +544,13 @@ wrangler d1 execute <db-name> --remote --command "PRAGMA foreign_key_list(table_
 **Problem:** Expected relationships not showing
 
 **Possible Causes:**
+
 1. Foreign keys not defined in schema (data convention only)
 2. Foreign keys added via SQL not reflected yet
 3. Cache issue
 
 **Solutions:**
+
 ```sql
 -- Verify foreign key exists
 PRAGMA foreign_key_list(table_name);
@@ -521,10 +568,12 @@ PRAGMA foreign_key_list(table_name);
 **Problem:** Too many columns, can't see all
 
 **Current Behavior:**
+
 - Node max height: 300px
 - Scrollable if more columns
 
 **Workaround:**
+
 - Click table to navigate to full schema view
 - Export JSON to see complete column list
 - Future enhancement: collapsible column groups
@@ -532,16 +581,19 @@ PRAGMA foreign_key_list(table_name);
 ## Keyboard Shortcuts
 
 **Zoom:**
+
 - `+` or `=` - Zoom in
 - `-` - Zoom out
 - `0` - Reset zoom to 100%
 - `Mouse Wheel` - Zoom in/out
 
 **Navigation:**
+
 - `Arrow Keys` - Pan view (when diagram focused)
 - `Space + Drag` - Pan view (alternative)
 
 **Actions:**
+
 - `F` - Fit all nodes in view (future enhancement)
 - `Esc` - Deselect selected node
 
@@ -550,6 +602,7 @@ PRAGMA foreign_key_list(table_name);
 The ER Diagram uses existing API endpoints:
 
 **Get Foreign Keys:**
+
 ```http
 GET /api/tables/:dbId/foreign-keys
 ```
@@ -557,6 +610,7 @@ GET /api/tables/:dbId/foreign-keys
 Returns graph data with nodes (tables) and edges (relationships).
 
 **Get Table Schema:**
+
 ```http
 GET /api/tables/:dbId/schema/:tableName
 ```
@@ -575,19 +629,20 @@ See **[[API Reference]]** for complete documentation.
 
 ## Differences from Foreign Key Visualizer
 
-| Feature | ER Diagram | FK Visualizer |
-|---------|-----------|---------------|
-| **Purpose** | Visualization & documentation | Interactive editing |
-| **Editable** | No (read-only) | Yes (add/modify/delete FKs) |
-| **Export** | PNG, JSON | None |
-| **Navigation** | Click to view table data | Optional callback |
-| **Focus** | Understanding schema | Managing constraints |
-| **Node Display** | All columns with PK/FK icons | First 10 columns |
-| **Best For** | Documentation, overview | Constraint management |
+| Feature          | ER Diagram                    | FK Visualizer               |
+| ---------------- | ----------------------------- | --------------------------- |
+| **Purpose**      | Visualization & documentation | Interactive editing         |
+| **Editable**     | No (read-only)                | Yes (add/modify/delete FKs) |
+| **Export**       | PNG, JSON                     | None                        |
+| **Navigation**   | Click to view table data      | Optional callback           |
+| **Focus**        | Understanding schema          | Managing constraints        |
+| **Node Display** | All columns with PK/FK icons  | First 10 columns            |
+| **Best For**     | Documentation, overview       | Constraint management       |
 
 ## Future Enhancements
 
 **Planned Features:**
+
 1. **Table Filtering** - Show only specific tables and their relationships
 2. **Column Type Colors** - Visual distinction for INTEGER, TEXT, etc.
 3. **Cardinality Display** - Show 1:1, 1:N, N:M relationship types
@@ -608,4 +663,3 @@ See **[[Roadmap]]** for timeline and priority.
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

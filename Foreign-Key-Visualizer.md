@@ -9,6 +9,7 @@ Interactive graph-based foreign key relationship management with visual editing 
 The Foreign Key Visualizer/Editor provides a comprehensive visual interface for managing foreign key constraints in your D1 databases. Using an interactive graph powered by ReactFlow, you can see all table relationships at a glance, add new constraints, modify existing ones, and delete relationships - all through an intuitive visual interface.
 
 **Key Features:**
+
 - **Interactive Graph Visualization** - Pan, zoom, and explore table relationships
 - **Dual Layout System** - Switch between hierarchical and force-directed layouts
 - **Add Foreign Keys** - Create new constraints with guided validation
@@ -40,6 +41,7 @@ The Foreign Key Visualizer is accessible within the Relationships tab:
 ### Layout Modes
 
 **Hierarchical Layout (Default):**
+
 ```
 Top-to-bottom hierarchical arrangement using dagre algorithm
 - Parent tables at top
@@ -49,6 +51,7 @@ Top-to-bottom hierarchical arrangement using dagre algorithm
 ```
 
 **Force-Directed Layout:**
+
 ```
 Physics-based layout with circular arrangement
 - Tables positioned by relationship strength
@@ -58,6 +61,7 @@ Physics-based layout with circular arrangement
 ```
 
 **Switching Layouts:**
+
 - Use the layout selector in the toolbar
 - Graph automatically re-arranges
 - Node positions calculated dynamically
@@ -79,12 +83,14 @@ Each table is displayed as a node with:
 ```
 
 **Node Information:**
+
 - **Table Name** - Bold text at top
 - **Row Count** - Total rows in table
 - **Columns** - Name, type, and PK indicator
 - **Border Color** - Primary color scheme
 
 **Node Interactions:**
+
 - **Click** - Select node (optional callback to navigate to table)
 - **Drag** - Reposition in graph (force-directed mode)
 - **Hover** - Highlight connections
@@ -94,22 +100,26 @@ Each table is displayed as a node with:
 Edges represent foreign key constraints with visual indicators:
 
 **Edge Colors (by ON DELETE action):**
+
 - 🟡 **Yellow** - CASCADE (data will be deleted)
 - 🔴 **Red** - RESTRICT/NO ACTION (blocks deletion)
 - 🔵 **Blue** - SET NULL/SET DEFAULT (data modified)
 - ⚪ **Gray** - Default/no action
 
 **Edge Labels:**
+
 - Shows ON DELETE action (if not NO ACTION)
 - Positioned along edge path
 - Color matches edge
 
 **Edge Styles:**
+
 - **Solid Line** - Standard constraint
 - **Dashed Line** - ON UPDATE is not NO ACTION (future enhancement)
 - **Arrow** - Points from source to target table
 
 **Example:**
+
 ```
 posts ──CASCADE──> users
 (posts.user_id references users.id)
@@ -118,12 +128,14 @@ posts ──CASCADE──> users
 ### Interactive Features
 
 **Pan & Zoom:**
+
 - **Mouse Wheel** - Zoom in/out
 - **Click & Drag** - Pan across graph
 
 **Tip:** Click on a relationship line (edge) to edit or delete a constraint.
 
 **Background:**
+
 - Dotted grid pattern
 - Helps with alignment
 - Visible at all zoom levels
@@ -133,10 +145,12 @@ posts ──CASCADE──> users
 ### Opening the Editor
 
 **From Toolbar:**
+
 1. Click **"Add Foreign Key"** button in top-left panel
 2. Editor dialog opens
 
 **Editor Layout:**
+
 ```
 ┌─────────────────────────────────────┐
 │ Add Foreign Key                     │
@@ -160,25 +174,30 @@ posts ──CASCADE──> users
 ### Step-by-Step Process
 
 **1. Select Source Table**
+
 - Dropdown lists all tables in database
 - Select the table that will contain the foreign key
 
 **2. Select Source Column**
+
 - Dropdown lists all columns in selected source table
 - Shows column type for reference
 - Example: `user_id (INTEGER)`
 
 **3. Select Target Table (References)**
+
 - Dropdown lists all tables in database
 - This is the table being referenced
 - Example: `users`
 
 **4. Select Target Column (References)**
+
 - Dropdown lists all columns in selected target table
 - Shows column type and PK indicator
 - Example: `id (INTEGER) (PK)`
 
 **5. Choose ON DELETE Action**
+
 - `NO ACTION` (default) - Blocks deletion if references exist
 - `CASCADE` - Automatically delete dependent rows
 - `RESTRICT` - Explicitly blocks deletion
@@ -186,15 +205,18 @@ posts ──CASCADE──> users
 - `SET DEFAULT` - Set foreign key column to default value
 
 **6. Choose ON UPDATE Action**
+
 - Same options as ON DELETE
 - Typically left as `NO ACTION`
 
 **7. Optional Constraint Name**
+
 - Auto-generated: `fk_sourcetable_sourcecolumn`
 - Customize if desired
 - Used for modification and deletion
 
 **8. Add Foreign Key**
+
 - Click **"Add Foreign Key"** button
 - Backend validates and creates constraint
 - Graph refreshes automatically
@@ -204,6 +226,7 @@ posts ──CASCADE──> users
 The backend performs comprehensive validation before creating the foreign key:
 
 **Column Type Compatibility:**
+
 ```
 ✓ INTEGER → INTEGER
 ✓ TEXT → TEXT
@@ -213,6 +236,7 @@ The backend performs comprehensive validation before creating the foreign key:
 ```
 
 **Target Column Requirements:**
+
 ```
 ✓ Target column is PRIMARY KEY
 ✓ Target column has UNIQUE constraint
@@ -220,23 +244,27 @@ The backend performs comprehensive validation before creating the foreign key:
 ```
 
 **Orphan Row Detection:**
+
 ```
 ✓ All source values exist in target table
 ✗ Orphaned rows detected (rejected with count)
 ```
 
 **Validation Errors:**
+
 - Display in red error box
 - Clear error message
 - Specific guidance on resolution
 
 **Example Error:**
+
 ```
-❌ Cannot add foreign key: 
+❌ Cannot add foreign key:
 Column type mismatch (INTEGER vs TEXT)
 ```
 
 **Example Warning:**
+
 ```
 ❌ Cannot add foreign key:
 Would create 15 orphaned rows.
@@ -248,10 +276,12 @@ Target column values not found in reference table.
 ### Selecting a Constraint
 
 **1. Click an Edge**
+
 - Click any edge (relationship line) in the graph
 - Details panel appears in bottom-right corner
 
 **Details Panel:**
+
 ```
 ┌─────────────────────────────┐
 │ Foreign Key Details         │
@@ -266,6 +296,7 @@ Target column values not found in reference table.
 ```
 
 **2. Click Edit Button**
+
 - Opens Foreign Key Editor in modify mode
 - Source/target tables and columns are read-only
 - ON DELETE and ON UPDATE are editable
@@ -273,6 +304,7 @@ Target column values not found in reference table.
 ### Modification Dialog
 
 **Read-Only Fields:**
+
 - Constraint Name (shown for reference)
 - Source Table (grayed out)
 - Source Column (grayed out)
@@ -280,16 +312,19 @@ Target column values not found in reference table.
 - References Column (grayed out)
 
 **Editable Fields:**
+
 - ON DELETE action (dropdown)
 - ON UPDATE action (dropdown)
 
 **Process:**
+
 1. Modify ON DELETE or ON UPDATE
 2. Click **"Save Changes"**
 3. Backend recreates table with new constraint
 4. Graph refreshes automatically
 
 **Example Modification:**
+
 ```
 Change: CASCADE → RESTRICT
 Result: Deletions now blocked if references exist
@@ -317,13 +352,16 @@ Foreign key modification in SQLite requires table recreation:
 ### Deletion Process
 
 **1. Select Edge**
+
 - Click the edge representing the constraint
 - Details panel appears
 
 **2. Click Delete Button**
+
 - Confirmation dialog opens
 
 **Confirmation Dialog:**
+
 ```
 ┌─────────────────────────────────────┐
 │ Delete Foreign Key?                 │
@@ -339,11 +377,13 @@ Foreign key modification in SQLite requires table recreation:
 ```
 
 **3. Confirm Deletion**
+
 - Click **"Delete Foreign Key"**
 - Backend removes constraint via table recreation
 - Graph refreshes automatically
 
 **Result:**
+
 - Edge disappears from graph
 - Constraint removed from table schema
 - Referential integrity no longer enforced
@@ -351,12 +391,14 @@ Foreign key modification in SQLite requires table recreation:
 ### When to Delete Foreign Keys
 
 **Valid Reasons:**
+
 - Relationship no longer needed
 - Changing schema design
 - Constraint causing issues
 - Preparing for data migration
 
 **Caution:**
+
 - Data integrity no longer enforced
 - Orphaned rows may occur
 - Consider implications before deleting
@@ -366,6 +408,7 @@ Foreign key modification in SQLite requires table recreation:
 ### Example 1: Blog System
 
 **Schema:**
+
 ```sql
 CREATE TABLE users (
   id INTEGER PRIMARY KEY,
@@ -389,24 +432,28 @@ CREATE TABLE comments (
 **Adding Foreign Keys via Visualizer:**
 
 **Step 1: posts → users**
+
 - Source: `posts` table, `user_id` column
 - Target: `users` table, `id` column
 - ON DELETE: `CASCADE` (delete posts when user deleted)
 - ON UPDATE: `NO ACTION`
 
 **Step 2: comments → posts**
+
 - Source: `comments` table, `post_id` column
 - Target: `posts` table, `id` column
 - ON DELETE: `CASCADE` (delete comments when post deleted)
 - ON UPDATE: `NO ACTION`
 
 **Step 3: comments → users**
+
 - Source: `comments` table, `user_id` column
 - Target: `users` table, `id` column
 - ON DELETE: `CASCADE` (delete comments when user deleted)
 - ON UPDATE: `NO ACTION`
 
 **Resulting Graph:**
+
 ```
        users
       /     \
@@ -422,6 +469,7 @@ CREATE TABLE comments (
 ### Example 2: E-commerce System
 
 **Schema:**
+
 ```sql
 CREATE TABLE customers (
   id INTEGER PRIMARY KEY
@@ -458,6 +506,7 @@ CREATE TABLE products (
    - Data integrity
 
 **Resulting Graph:**
+
 ```
 customers ←RESTRICT─ orders ─CASCADE→ order_items ─RESTRICT→ products
 ```
@@ -467,22 +516,26 @@ customers ←RESTRICT─ orders ─CASCADE→ order_items ─RESTRICT→ product
 **Scenario:** Change user deletion from CASCADE to RESTRICT
 
 **Original:**
+
 ```sql
 FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ```
 
 **Process:**
+
 1. Click edge between `posts` and `users`
 2. Click **Edit** in details panel
 3. Change ON DELETE from `CASCADE` to `RESTRICT`
 4. Click **Save Changes**
 
 **New Behavior:**
+
 ```sql
 FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
 ```
 
 **Result:**
+
 - User deletion now blocked if posts exist
 - Must delete posts first before deleting user
 - More safety, less automation
@@ -492,6 +545,7 @@ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
 ### Table Filtering (Future Enhancement)
 
 **Concept:**
+
 - Enter table name to filter graph
 - Only show selected table and direct dependencies
 - Useful for complex schemas
@@ -504,6 +558,7 @@ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
 ### Relationship Metadata
 
 **Shown in Details Panel:**
+
 - Constraint name
 - Source/target tables and columns
 - ON DELETE and ON UPDATE actions
@@ -512,6 +567,7 @@ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
 ### Export Relationships
 
 **Future Enhancement:**
+
 - Export graph as PNG/SVG
 - Export relationships as JSON
 - Generate documentation
@@ -525,6 +581,7 @@ GET /api/tables/:dbId/foreign-keys
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -533,8 +590,8 @@ GET /api/tables/:dbId/foreign-keys
         "id": "users",
         "label": "users",
         "columns": [
-          {"name": "id", "type": "INTEGER", "isPK": true},
-          {"name": "name", "type": "TEXT", "isPK": false}
+          { "name": "id", "type": "INTEGER", "isPK": true },
+          { "name": "name", "type": "TEXT", "isPK": false }
         ],
         "rowCount": 152
       },
@@ -542,9 +599,9 @@ GET /api/tables/:dbId/foreign-keys
         "id": "posts",
         "label": "posts",
         "columns": [
-          {"name": "id", "type": "INTEGER", "isPK": true},
-          {"name": "user_id", "type": "INTEGER", "isPK": false},
-          {"name": "title", "type": "TEXT", "isPK": false}
+          { "name": "id", "type": "INTEGER", "isPK": true },
+          { "name": "user_id", "type": "INTEGER", "isPK": false },
+          { "name": "title", "type": "TEXT", "isPK": false }
         ],
         "rowCount": 487
       }
@@ -573,6 +630,7 @@ Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "sourceTable": "posts",
@@ -586,6 +644,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -603,6 +662,7 @@ Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "onDelete": "RESTRICT",
@@ -611,6 +671,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -627,6 +688,7 @@ DELETE /api/tables/:dbId/foreign-keys/:constraintName
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -643,6 +705,7 @@ See **[[API Reference]]** for complete API documentation.
 ### Design Relationships Thoughtfully
 
 **Choose appropriate ON DELETE:**
+
 - **CASCADE** - For dependent data (comments, order items)
 - **RESTRICT** - For important records (invoices, audit logs)
 - **SET NULL** - For optional relationships (nullable foreign keys)
@@ -651,12 +714,14 @@ See **[[API Reference]]** for complete API documentation.
 ### Use the Visualizer for Schema Understanding
 
 **Before Making Changes:**
+
 1. Open the visualizer
 2. Understand existing relationships
 3. Plan new constraints
 4. Consider cascade impact
 
 **During Development:**
+
 - Add constraints as you build
 - Visualize relationships immediately
 - Test cascade behavior
@@ -665,11 +730,13 @@ See **[[API Reference]]** for complete API documentation.
 ### Document Constraint Decisions
 
 **Constraint Names:**
+
 - Use descriptive names
 - Include table and column
 - Example: `fk_posts_user_id` not `fk1`
 
 **Comments in Schema:**
+
 ```sql
 -- User posts: CASCADE because posts have no meaning without user
 CREATE TABLE posts (
@@ -682,6 +749,7 @@ CREATE TABLE posts (
 ### Test Cascade Behavior
 
 **Workflow:**
+
 1. Add constraint in visualizer
 2. Test deletion in development
 3. Use [[Cascade Impact Simulator]] for preview
@@ -691,6 +759,7 @@ CREATE TABLE posts (
 ### Combine with Dependency Analysis
 
 **Use Both Tools:**
+
 - **Visualizer** - Schema design and constraint management
 - **[[Foreign Key Dependencies]]** - Pre-deletion impact analysis
 - **[[Cascade Impact Simulator]]** - Detailed cascade preview
@@ -700,11 +769,13 @@ CREATE TABLE posts (
 ### Graph Not Loading
 
 **Possible Causes:**
+
 - No tables in database
 - No foreign key constraints defined
 - Network error
 
 **Solution:**
+
 - Check that tables exist
 - Verify foreign keys with `PRAGMA foreign_key_list(table_name)`
 - Click **Refresh** button in toolbar
@@ -714,18 +785,21 @@ CREATE TABLE posts (
 **Common Errors:**
 
 **Type Mismatch:**
+
 ```
 ❌ Column type mismatch (INTEGER vs TEXT)
 Solution: Ensure source and target columns have compatible types
 ```
 
 **Orphaned Rows:**
+
 ```
 ❌ Would create 15 orphaned rows
 Solution: Clean up data first or remove/update orphaned values
 ```
 
 **Target Column Not Unique:**
+
 ```
 ❌ Target column must be PRIMARY KEY or have UNIQUE constraint
 Solution: Add UNIQUE constraint or use a different column
@@ -736,11 +810,13 @@ Solution: Add UNIQUE constraint or use a different column
 **Cause:** Large table requires recreation
 
 **What's Happening:**
+
 - SQLite is recreating table with new constraint
 - Copying all data to temporary table
 - May take 10-30 seconds for large tables (>100k rows)
 
 **Solution:**
+
 - Wait for operation to complete
 - Avoid modifying very large tables during peak hours
 
@@ -749,6 +825,7 @@ Solution: Add UNIQUE constraint or use a different column
 **Cause:** Node overlap or zoom level
 
 **Solution:**
+
 - Zoom in/out to see all edges
 - Switch to hierarchical layout
 - Click on node to highlight connections
@@ -758,21 +835,25 @@ Solution: Add UNIQUE constraint or use a different column
 ### SQLite Constraints
 
 **Cannot Change:**
+
 - Source table/column (must delete and recreate)
 - Target table/column (must delete and recreate)
 
 **Can Change:**
+
 - ON DELETE action (via modification)
 - ON UPDATE action (via modification)
 
 ### Performance Considerations
 
 **Large Tables:**
+
 - Table recreation may be slow (>100k rows)
 - Consider maintenance windows
 - Test with smaller datasets first
 
 **Many Relationships:**
+
 - Graph may become cluttered (>50 tables)
 - Use table filtering (future enhancement)
 - Consider breaking into multiple databases
@@ -800,4 +881,3 @@ Solution: Add UNIQUE constraint or use a different column
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

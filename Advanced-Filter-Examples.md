@@ -17,12 +17,14 @@ Practical examples of complex filtering using the advanced row filter features.
 **Goal:** Find users with Gmail or Yahoo emails
 
 **Filters:**
+
 ```
 email: contains "gmail"      [OR]
 email: contains "yahoo"
 ```
 
 **Generated SQL:**
+
 ```sql
 WHERE (email LIKE '%gmail%' OR email LIKE '%yahoo%')
 ```
@@ -36,6 +38,7 @@ WHERE (email LIKE '%gmail%' OR email LIKE '%yahoo%')
 **Goal:** Find tasks that are active, pending, or in review
 
 **Filters:**
+
 ```
 status: equals "active"      [OR]
 status: equals "pending"     [OR]
@@ -43,11 +46,13 @@ status: equals "review"
 ```
 
 **Generated SQL:**
+
 ```sql
 WHERE (status = 'active' OR status = 'pending' OR status = 'review')
 ```
 
 **Alternative:** Use IN operator:
+
 ```
 status: in "active, pending, review"
 ```
@@ -59,6 +64,7 @@ status: in "active, pending, review"
 **Goal:** Find high-priority tasks that are either active or pending
 
 **Filters:**
+
 ```
 status: equals "active"      [OR]
 status: equals "pending"     [AND]
@@ -66,6 +72,7 @@ priority: >= 8
 ```
 
 **Generated SQL:**
+
 ```sql
 WHERE (status = 'active' OR status = 'pending') AND priority >= 8
 ```
@@ -81,6 +88,7 @@ WHERE (status = 'active' OR status = 'pending') AND priority >= 8
 **Goal:** Find users between 18 and 65 years old
 
 **Filters:**
+
 ```
 age: between
   Min: 18
@@ -88,6 +96,7 @@ age: between
 ```
 
 **Generated SQL:**
+
 ```sql
 WHERE age BETWEEN 18 AND 65
 ```
@@ -101,6 +110,7 @@ WHERE age BETWEEN 18 AND 65
 **Goal:** Find products priced between $50 and $200
 
 **Filters:**
+
 ```
 price: between
   Min: 50.00
@@ -108,6 +118,7 @@ price: between
 ```
 
 **Generated SQL:**
+
 ```sql
 WHERE price BETWEEN 50.00 AND 200.00
 ```
@@ -119,6 +130,7 @@ WHERE price BETWEEN 50.00 AND 200.00
 **Goal:** Find orders from November 2024
 
 **Filters:**
+
 ```
 created_at: between
   Min: 2024-11-01
@@ -126,6 +138,7 @@ created_at: between
 ```
 
 **Generated SQL:**
+
 ```sql
 WHERE created_at BETWEEN '2024-11-01' AND '2024-11-30'
 ```
@@ -137,6 +150,7 @@ WHERE created_at BETWEEN '2024-11-01' AND '2024-11-30'
 **Goal:** Find abnormal temperature readings (outside 60-80°F)
 
 **Filters:**
+
 ```
 temperature: not between
   Min: 60
@@ -144,6 +158,7 @@ temperature: not between
 ```
 
 **Generated SQL:**
+
 ```sql
 WHERE temperature NOT BETWEEN 60 AND 80
 ```
@@ -157,12 +172,14 @@ WHERE temperature NOT BETWEEN 60 AND 80
 **Goal:** Find users with IDs 1, 5, 10, 25, 100
 
 **Filters:**
+
 ```
 id: in
   Values: 1, 5, 10, 25, 100
 ```
 
 **Generated SQL:**
+
 ```sql
 WHERE id IN (1, 5, 10, 25, 100)
 ```
@@ -174,12 +191,14 @@ WHERE id IN (1, 5, 10, 25, 100)
 **Goal:** Find tasks with specific statuses
 
 **Filters:**
+
 ```
 status: in
   Values: active, pending, review, testing
 ```
 
 **Generated SQL:**
+
 ```sql
 WHERE status IN ('active', 'pending', 'review', 'testing')
 ```
@@ -191,12 +210,14 @@ WHERE status IN ('active', 'pending', 'review', 'testing')
 **Goal:** Find all users except test accounts
 
 **Filters:**
+
 ```
 email: not in
   Values: test@example.com, admin@example.com, demo@example.com
 ```
 
 **Generated SQL:**
+
 ```sql
 WHERE email NOT IN ('test@example.com', 'admin@example.com', 'demo@example.com')
 ```
@@ -208,12 +229,14 @@ WHERE email NOT IN ('test@example.com', 'admin@example.com', 'demo@example.com')
 **Goal:** Find products in specific categories
 
 **Filters:**
+
 ```
 category: in
   Values: electronics, computers, smartphones, tablets
 ```
 
 **Generated SQL:**
+
 ```sql
 WHERE category IN ('electronics', 'computers', 'smartphones', 'tablets')
 ```
@@ -227,6 +250,7 @@ WHERE category IN ('electronics', 'computers', 'smartphones', 'tablets')
 **Goal:** Find active Gmail users over 18 who registered recently
 
 **Filters:**
+
 ```
 email: contains "gmail"      [AND]
 age: > 18                    [AND]
@@ -235,10 +259,11 @@ created_at: >= 2024-01-01
 ```
 
 **Generated SQL:**
+
 ```sql
-WHERE email LIKE '%gmail%' 
-  AND age > 18 
-  AND status = 'active' 
+WHERE email LIKE '%gmail%'
+  AND age > 18
+  AND status = 'active'
   AND created_at >= '2024-01-01'
 ```
 
@@ -249,6 +274,7 @@ WHERE email LIKE '%gmail%'
 **Goal:** Find electronics or computers priced $100-$1000 in stock
 
 **Filters:**
+
 ```
 category: equals "electronics"   [OR]
 category: equals "computers"     [AND]
@@ -259,9 +285,10 @@ stock: > 0
 ```
 
 **Generated SQL:**
+
 ```sql
-WHERE (category = 'electronics' OR category = 'computers') 
-  AND price BETWEEN 100 AND 1000 
+WHERE (category = 'electronics' OR category = 'computers')
+  AND price BETWEEN 100 AND 1000
   AND stock > 0
 ```
 
@@ -272,6 +299,7 @@ WHERE (category = 'electronics' OR category = 'computers')
 **Goal:** Find premium users from specific cities who are active
 
 **Filters:**
+
 ```
 subscription: equals "premium"   [AND]
 city: in
@@ -281,10 +309,11 @@ last_login: >= 2024-10-01
 ```
 
 **Generated SQL:**
+
 ```sql
-WHERE subscription = 'premium' 
-  AND city IN ('New York', 'Los Angeles', 'Chicago') 
-  AND status = 'active' 
+WHERE subscription = 'premium'
+  AND city IN ('New York', 'Los Angeles', 'Chicago')
+  AND status = 'active'
   AND last_login >= '2024-10-01'
 ```
 
@@ -295,6 +324,7 @@ WHERE subscription = 'premium'
 **Goal:** Find orders that are pending or processing, with high value, from last month
 
 **Filters:**
+
 ```
 status: equals "pending"         [OR]
 status: equals "processing"      [AND]
@@ -305,9 +335,10 @@ order_date: between
 ```
 
 **Generated SQL:**
+
 ```sql
-WHERE (status = 'pending' OR status = 'processing') 
-  AND total >= 500.00 
+WHERE (status = 'pending' OR status = 'processing')
+  AND total >= 500.00
   AND order_date BETWEEN '2024-10-01' AND '2024-10-31'
 ```
 
@@ -320,6 +351,7 @@ WHERE (status = 'pending' OR status = 'processing')
 **Goal:** Find urgent support tickets from premium customers
 
 **Filters:**
+
 ```
 priority: in
   Values: urgent, critical       [AND]
@@ -329,9 +361,10 @@ status: not in
 ```
 
 **SQL:**
+
 ```sql
-WHERE priority IN ('urgent', 'critical') 
-  AND customer_tier = 'premium' 
+WHERE priority IN ('urgent', 'critical')
+  AND customer_tier = 'premium'
   AND status NOT IN ('closed', 'resolved')
 ```
 
@@ -344,6 +377,7 @@ WHERE priority IN ('urgent', 'critical')
 **Goal:** Find low-stock items in popular categories
 
 **Filters:**
+
 ```
 stock: between
   Min: 1
@@ -354,9 +388,10 @@ status: equals "active"
 ```
 
 **SQL:**
+
 ```sql
-WHERE stock BETWEEN 1 AND 10 
-  AND category IN ('electronics', 'smartphones', 'laptops') 
+WHERE stock BETWEEN 1 AND 10
+  AND category IN ('electronics', 'smartphones', 'laptops')
   AND status = 'active'
 ```
 
@@ -369,6 +404,7 @@ WHERE stock BETWEEN 1 AND 10
 **Goal:** Find recently registered users who haven't been active
 
 **Filters:**
+
 ```
 created_at: >= 2024-10-01        [AND]
 last_login: is null              [OR]
@@ -376,8 +412,9 @@ last_login: < 2024-10-15
 ```
 
 **SQL:**
+
 ```sql
-WHERE created_at >= '2024-10-01' 
+WHERE created_at >= '2024-10-01'
   AND (last_login IS NULL OR last_login < '2024-10-15')
 ```
 
@@ -390,6 +427,7 @@ WHERE created_at >= '2024-10-01'
 **Goal:** Find high-value sales from specific regions in Q4
 
 **Filters:**
+
 ```
 amount: >= 10000.00              [AND]
 region: in
@@ -400,9 +438,10 @@ sale_date: between
 ```
 
 **SQL:**
+
 ```sql
-WHERE amount >= 10000.00 
-  AND region IN ('North', 'West', 'Central') 
+WHERE amount >= 10000.00
+  AND region IN ('North', 'West', 'Central')
   AND sale_date BETWEEN '2024-10-01' AND '2024-12-31'
 ```
 
@@ -415,6 +454,7 @@ WHERE amount >= 10000.00
 **Goal:** Find flagged content that needs review
 
 **Filters:**
+
 ```
 flags: > 5                       [AND]
 status: equals "published"       [AND]
@@ -424,10 +464,11 @@ reviewed: is null
 ```
 
 **SQL:**
+
 ```sql
-WHERE flags > 5 
-  AND status = 'published' 
-  AND category NOT IN ('archived', 'deleted') 
+WHERE flags > 5
+  AND status = 'published'
+  AND category NOT IN ('archived', 'deleted')
   AND reviewed IS NULL
 ```
 
@@ -440,6 +481,7 @@ WHERE flags > 5
 **Goal:** Find expiring subscriptions for renewal reminders
 
 **Filters:**
+
 ```
 expires_at: between
   Min: 2024-11-01
@@ -451,10 +493,11 @@ auto_renew: equals 0
 ```
 
 **SQL:**
+
 ```sql
-WHERE expires_at BETWEEN '2024-11-01' AND '2024-11-15' 
-  AND status = 'active' 
-  AND plan IN ('premium', 'enterprise') 
+WHERE expires_at BETWEEN '2024-11-01' AND '2024-11-15'
+  AND status = 'active'
+  AND plan IN ('premium', 'enterprise')
   AND auto_renew = 0
 ```
 
@@ -467,12 +510,14 @@ WHERE expires_at BETWEEN '2024-11-01' AND '2024-11-15'
 ### 1. Use BETWEEN for Ranges
 
 **Bad:**
+
 ```
 age: >= 18  [AND]
 age: <= 65
 ```
 
 **Good:**
+
 ```
 age: between
   Min: 18
@@ -486,6 +531,7 @@ age: between
 ### 2. Use IN for Multiple Values
 
 **Bad:**
+
 ```
 status: equals "active"   [OR]
 status: equals "pending"  [OR]
@@ -493,6 +539,7 @@ status: equals "review"
 ```
 
 **Good:**
+
 ```
 status: in
   Values: active, pending, review
@@ -555,4 +602,3 @@ CREATE INDEX idx_products_price ON products(price);
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

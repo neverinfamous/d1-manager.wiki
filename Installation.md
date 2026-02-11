@@ -201,6 +201,7 @@ After installation, verify everything works:
 **Error:** `The engine "node" is incompatible with this module`
 
 **Solution:** Upgrade to Node.js 20 or higher:
+
 ```bash
 node --version  # Check current version
 # Download latest LTS from https://nodejs.org/
@@ -211,6 +212,7 @@ node --version  # Check current version
 **Error:** `npm ERR! peer dependency errors`
 
 **Solution:** Clear npm cache and reinstall:
+
 ```bash
 npm cache clean --force
 rm -rf node_modules package-lock.json
@@ -222,6 +224,7 @@ npm install
 **Error:** `Port 5173 is already in use`
 
 **Solution:** Kill the process using the port or use a different port:
+
 ```bash
 # Kill process on port 5173 (Linux/Mac)
 lsof -ti:5173 | xargs kill -9
@@ -235,11 +238,13 @@ npm run dev -- --port 3000
 **Error:** `wrangler: command not found`
 
 **Solution:** Install Wrangler globally:
+
 ```bash
 npm install -g wrangler
 ```
 
 Or use npx to run it without global installation:
+
 ```bash
 npx wrangler dev
 ```
@@ -247,6 +252,7 @@ npx wrangler dev
 ## System Requirements
 
 ### Minimum Requirements
+
 - **CPU:** 1 core
 - **RAM:** 512MB
 - **Storage:** 500MB for installation
@@ -254,6 +260,7 @@ npx wrangler dev
 - **Browser:** Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
 
 ### Recommended Requirements
+
 - **CPU:** 2+ cores
 - **RAM:** 2GB+
 - **Storage:** 1GB+
@@ -287,4 +294,3 @@ wrangler delete  # Delete Worker
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

@@ -9,6 +9,7 @@ See **[[Configuration]]** for complete environment variable documentation.
 ### Frontend Variables
 
 **VITE_WORKER_API:**
+
 - Worker API endpoint
 - Local dev: `http://localhost:8787`
 - Production: Comment out (uses `window.location.origin`)
@@ -36,4 +37,3 @@ See **[[Authentication Setup]]** and **[[Configuration]]** for setup instruction
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

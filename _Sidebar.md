@@ -1,6 +1,7 @@
 # D1 Manager Wiki
 
 ## 🚀 Getting Started
+
 - [[Home]]
 - [[Installation]]
 - [[Quick Start Guide]]
@@ -9,6 +10,7 @@
 - [[Upgrade Guide]]
 
 ## 📚 Core Features
+
 - [[Database Management]]
 - [[R2 Backup Restore]]
 - [[Scheduled Backups]]
@@ -23,6 +25,7 @@
 - [[Undo Rollback]]
 
 ## 🔗 Relationships
+
 - [[Foreign Key Visualizer]]
 - [[ER Diagram]]
 - [[Foreign Key Dependencies]]
@@ -31,6 +34,7 @@
 - [[Cascade Impact Simulator]]
 
 ## 🔍 Search & Analysis
+
 - [[AI Search]]
 - [[FTS5 Full Text Search]]
 - [[Cross Database Search]]
@@ -39,17 +43,20 @@
 - [[Database Optimization]]
 
 ## 📊 Observability
+
 - [[Metrics Dashboard]]
 - [[Health Dashboard]]
 - [[Webhooks]]
 - [[Observability]]
 
 ## 🔧 Advanced Features
+
 - [[Row Level Filtering]]
 - [[Advanced Filter Examples]]
 - [[Migration Wizard]]
 
 ## ⚙️ Development
+
 - [[Architecture]]
 - [[API Reference]]
 - [[FTS5 API Reference]]
@@ -63,11 +70,13 @@
 - [[Testing Guide]]
 
 ## 🌐 Deployment
+
 - [[Production Deployment]]
 - [[Docker Deployment]]
 - [[Troubleshooting]]
 
 ## 📖 Reference
+
 - [[File Structure]]
 - [[Security Best Practices]]
 - [[Environment Variables]]
@@ -76,4 +85,3 @@
 - [[Contributing Guide]]
 - [GitHub Repo](https://github.com/neverinfamous/d1-manager)
 - [Live Demo](https://d1.adamic.tech/)
-

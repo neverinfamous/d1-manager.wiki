@@ -38,6 +38,7 @@ When you navigate via a foreign key:
 4. You see only the relevant records related to your starting point
 
 **Example**: Click `customer_id = 42` in the `orders` table:
+
 - Navigates to the `customers` table
 - Automatically filters to `WHERE id = 42`
 - Shows only the customer with ID 42
@@ -187,12 +188,14 @@ Instead of clicking back multiple times, click directly on the table you want in
 ### 2. Clear Filters When Needed
 
 After navigating via FK, you may want to see the entire target table:
+
 - Click "Clear All" in the filter bar
 - The breadcrumb history remains intact
 
 ### 3. Combine with Regular Filters
 
 FK filters and regular filters work together:
+
 - Navigate via FK to get initial filter
 - Add additional filters to narrow results further
 
@@ -215,6 +218,7 @@ GET /api/tables/:dbId/foreign-keys/:tableName
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -245,6 +249,7 @@ The `fkFilter` parameter format: `column:value`
 ### Foreign Keys Not Clickable
 
 **Possible Causes**:
+
 1. Foreign key constraints not defined in the database
 2. Table has no foreign keys
 3. Value is NULL
@@ -254,6 +259,7 @@ The `fkFilter` parameter format: `column:value`
 ### Navigation Not Working
 
 **Check**:
+
 1. Referenced table exists in the database
 2. You have permissions to view the target table
 3. Browser console for JavaScript errors
@@ -261,12 +267,14 @@ The `fkFilter` parameter format: `column:value`
 ### Breadcrumbs Not Showing
 
 **Expected**: Breadcrumbs only appear when `navigationHistory` has entries
+
 - First table you view: No breadcrumb (starting point)
 - After first FK navigation: Breadcrumb appears
 
 ### Filter Not Auto-Applying
 
 **Check**:
+
 1. `fkFilter` parameter in URL
 2. Column name matches in target table
 3. Filter bar is enabled
@@ -328,6 +336,7 @@ Planned improvements to FK Navigation:
 ### E-Commerce Example
 
 Database schema:
+
 ```sql
 CREATE TABLE customers (
   id INTEGER PRIMARY KEY,
@@ -350,6 +359,7 @@ CREATE TABLE order_items (
 ```
 
 **Navigation Path**:
+
 1. View `orders` table
 2. Click `customer_id = 5` → Navigates to `customers` filtered to ID 5
 3. View customer details
@@ -380,6 +390,7 @@ CREATE TABLE comments (
 ```
 
 **Workflow**: Investigate a comment
+
 1. Start at `comments` table
 2. Click `user_id` → See who wrote the comment
 3. Back to `comments`
@@ -392,6 +403,7 @@ CREATE TABLE comments (
 Foreign Key Navigation transforms the way you explore relational data in D1 Database Manager. By making foreign keys clickable and maintaining a breadcrumb trail, you can quickly traverse complex database relationships without writing a single SQL query.
 
 **Key Benefits**:
+
 - ⚡ Faster data exploration
 - 🎯 Better understanding of relationships
 - 🔍 Easier debugging and auditing
@@ -399,4 +411,3 @@ Foreign Key Navigation transforms the way you explore relational data in D1 Data
 - ⌨️ Keyboard-friendly workflow
 
 For questions or issues, visit the [GitHub Issues](https://github.com/neverinfamous/d1-manager/issues) page.
-

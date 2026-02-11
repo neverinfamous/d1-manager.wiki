@@ -5,6 +5,7 @@ Planned features and improvements for D1 Database Manager.
 ## ✅ Completed in v2.3.0
 
 ### Major Features
+
 - ✅ **Query Insights Tab** - New tab in Metrics Dashboard for slow query analysis
   - Powered by Cloudflare's `d1QueriesAdaptiveGroups` GraphQL Analytics API
   - Performance summary cards: Critical (>100ms), Moderate (50-100ms), Fast (<50ms) queries
@@ -13,6 +14,7 @@ Planned features and improvements for D1 Database Manager.
   - Tabbed interface: "Overview" for existing charts, "Query Insights" for slow queries
 
 ### Dependencies
+
 - ✅ **@cloudflare/workers-types** - Updated 4.20260103.0 → 4.20260107.1
 - ✅ **@radix-ui/react-tabs** - Added for Query Insights tabbed interface
 
@@ -21,6 +23,7 @@ Planned features and improvements for D1 Database Manager.
 ## ✅ Completed in v2.2.0
 
 ### Major Features
+
 - ✅ **Portable Export Formats** - Export databases in SQL, JSON, or CSV/ZIP format
   - SQL: Full database dump with schema and data
   - JSON: Portable format with metadata and table data as arrays
@@ -34,11 +37,13 @@ Planned features and improvements for D1 Database Manager.
   - Progress indicator with database name and progress bar
 
 ### Enhancements
+
 - ✅ **Export Rate Limiting** - 300ms inter-table delay with exponential backoff
 - ✅ **Import Cache Refresh** - Database list auto-refreshes after import
 - ✅ **Local vs Production Auto-detect** - Vite auto-loads .env.development
 
 ### Security
+
 - ✅ **Node.js 22-alpine** - Upgraded from Node 20 (EOL April 2026)
 - ✅ **CodeQL Escaping Fix** - Fixed incomplete string escaping bypass
 
@@ -47,6 +52,7 @@ Planned features and improvements for D1 Database Manager.
 ## ✅ Completed in v2.1.0
 
 ### Major Features
+
 - ✅ **AI Search Integration** - Semantic search over database schemas and data using Cloudflare AI Search (AutoRAG)
   - D1→R2 connector pattern for markdown export and indexing
   - Natural language queries with AI-generated SQL suggestions
@@ -58,14 +64,17 @@ Planned features and improvements for D1 Database Manager.
   - Low backup coverage alerts and failed backup tracking
 
 ### Enhancements
+
 - ✅ **FTS5 Warning for Scheduled Backups** - Visual warning when configuring backups for databases with FTS5 tables
 - ✅ **TailwindCSS v4 Upgrade** - Migrated to CSS-first configuration
 
 ### Security
+
 - ✅ **jspdf Update** - Updated to 4.0.0 to address path traversal vulnerability
 - ✅ **glob CVE** - Proactively addressed command injection vulnerability
 
 ### CI/CD
+
 - ✅ **Explicit Docker Gating** - Docker builds now require lint + CodeQL to pass
 - ✅ **Dependabot Grouping** - 8 npm dependency groups for cleaner PR management
 
@@ -74,6 +83,7 @@ Planned features and improvements for D1 Database Manager.
 ## ✅ Completed in v2.0.0
 
 ### Major Features
+
 - ✅ **Drizzle ORM Console** - Introspect, migrate, push, and export TypeScript schemas
 - ✅ **Scheduled R2 Backups** - Daily/weekly/monthly automated backups with cron triggers
 - ✅ **Metrics Dashboard** - Query volume, latency, rows read, and storage trends via GraphQL Analytics
@@ -86,11 +96,13 @@ Planned features and improvements for D1 Database Manager.
 - ✅ **Create All Indexes Button** - One-click apply all recommendations
 
 ### Performance
+
 - ✅ **ER Diagram Optimization** - Single API call instead of N+1 (60-70% faster)
 - ✅ **Comprehensive Client-Side Caching** - 5-minute TTL for tables, schemas, FKs, indexes
 - ✅ **Parallel Batch Processing** - Index Analyzer processes 5 tables at a time
 
 ### UI/UX
+
 - ✅ **Database & Table List Views** - Toggle between grid and sortable list views
 - ✅ **Fullscreen Mode for Graphs** - FK Editor and ER Diagram fullscreen toggle
 - ✅ **Sticky Navigation** - Fixed header with backdrop blur
@@ -134,6 +146,7 @@ See **[[Changelog]]** for detailed version history.
 Want to implement a feature? See **[[Contributing Guide]]** for guidelines.
 
 ### Good First Issues
+
 - Documentation improvements
 - UI/UX enhancements
 - Additional export formats
@@ -144,4 +157,3 @@ Want to implement a feature? See **[[Contributing Guide]]** for guidelines.
 **Version:** 2.3.0  
 **Last Updated:** January 7, 2026  
 **Status:** Active Development
-

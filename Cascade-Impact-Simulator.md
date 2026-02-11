@@ -7,6 +7,7 @@ Interactive visualization tool for previewing deletion cascade impacts before ex
 The Cascade Impact Simulator is a powerful feature that provides a **theoretical, non-destructive preview** of what will happen when you delete rows or tables with foreign key relationships. It helps prevent accidental data loss by showing exactly which rows will be affected by cascade operations.
 
 **Key Features:**
+
 - 🎯 **Interactive Graph Visualization** - ReactFlow-powered dependency graph
 - 🔍 **Detailed Impact Analysis** - Row counts, cascade depth, severity warnings
 - 📊 **Multi-Format Export** - CSV, JSON, Text, and PDF reports with graph
@@ -22,7 +23,7 @@ Use the Cascade Impact Simulator when:
 ✅ Need to understand cascade depth and scope  
 ✅ Want to document deletion impact for compliance  
 ✅ Unsure about CASCADE behavior  
-✅ Working with complex database schemas  
+✅ Working with complex database schemas
 
 ## Accessing the Simulator
 
@@ -96,21 +97,25 @@ Shows key metrics at a glance:
 **Metrics Explained:**
 
 **Total Affected Rows:**
+
 - Includes the target row(s)/table
 - Plus all cascaded deletions
 - Sum across all affected tables
 
 **Maximum Cascade Depth:**
+
 - How many "levels" of cascades
 - Depth 0: Target only
 - Depth 1: Direct dependencies
 - Depth 2+: Cascades of cascades
 
 **Tables Affected:**
+
 - Number of distinct tables impacted
 - Includes target table
 
 **Cascade Paths:**
+
 - Number of distinct cascade relationships
 - Each foreign key with CASCADE creates a path
 
@@ -141,17 +146,20 @@ Shows key metrics at a glance:
 ```
 
 **Color Coding:**
+
 - 🔴 **Red** - Source table/row being deleted
 - 🟡 **Yellow** - CASCADE: Will be deleted
 - 🔵 **Blue** - SET NULL: Will be nullified
 - ⚪ **Gray** - RESTRICT/NO ACTION: Blocks deletion
 
 **Edge Labels:**
+
 - Show ON DELETE action (CASCADE, SET NULL, etc.)
 - Arrow direction shows dependency flow
 - Dashed lines for SET NULL actions
 
 **Graph Controls:**
+
 - **Zoom** - Mouse wheel or +/- buttons
 - **Pan** - Click and drag background
 - **Center** - Click "Fit View" button
@@ -191,16 +199,19 @@ Expand to see complete analysis:
 Warnings are color-coded by severity:
 
 **🔴 High Severity:**
+
 - Large number of rows affected (>100)
 - Deep cascade chains (depth >3)
 - RESTRICT blocking deletion
 
 **🟡 Medium Severity:**
+
 - Moderate row count (20-100)
 - Multiple cascade paths
 - SET NULL affecting many rows
 
 **🟢 Low Severity:**
+
 - Small row counts (<20)
 - Simple cascade (depth 1-2)
 - No blocking constraints
@@ -223,29 +234,34 @@ Table 'audit_logs' has RESTRICT constraint preventing deletion
 ### Simulation Process
 
 **Step 1: Analyze Foreign Keys**
+
 ```sql
 -- For each affected table
 PRAGMA foreign_key_list(table_name);
 ```
 
 **Step 2: Build Dependency Graph**
+
 - Identifies all foreign key relationships
 - Maps CASCADE, SET NULL, RESTRICT, NO ACTION
 - Creates directed graph of dependencies
 
 **Step 3: Calculate Row Counts**
+
 ```sql
 -- For each dependent table
-SELECT COUNT(*) FROM dependent_table 
+SELECT COUNT(*) FROM dependent_table
 WHERE foreign_key_column = target_value;
 ```
 
 **Step 4: Traverse Graph Recursively**
+
 - Follows CASCADE relationships
 - Calculates depth at each level
 - Detects circular dependencies
 
 **Step 5: Generate Warnings**
+
 - Analyzes row counts
 - Checks cascade depth
 - Identifies constraints
@@ -255,12 +271,14 @@ WHERE foreign_key_column = target_value;
 **Important:** The simulator performs a **theoretical analysis**:
 
 ✅ **What It Does:**
+
 - Analyzes schema relationships
 - Counts affected rows
 - Predicts cascade behavior
 - Shows what **would** happen
 
 ❌ **What It Doesn't Do:**
+
 - Actually delete data
 - Execute SQL commands
 - Modify database
@@ -269,6 +287,7 @@ WHERE foreign_key_column = target_value;
 ### Algorithm Details
 
 **Graph Traversal:**
+
 ```
 1. Start at source node (target row/table)
 2. Find all outbound foreign keys (tables this references)
@@ -283,6 +302,7 @@ WHERE foreign_key_column = target_value;
 ```
 
 **Circular Dependency Handling:**
+
 ```
 If node already visited:
   - Mark as circular dependency
@@ -304,6 +324,7 @@ likes,CASCADE,15,0,1,post_id,posts
 ```
 
 **Use Cases:**
+
 - Import into Excel/Google Sheets
 - Data analysis
 - Reporting
@@ -336,6 +357,7 @@ Machine-readable format:
 ```
 
 **Use Cases:**
+
 - API integration
 - Automated processing
 - Custom analysis tools
@@ -383,6 +405,7 @@ WARNINGS
 ```
 
 **Use Cases:**
+
 - Documentation
 - Audit trails
 - Email reports
@@ -393,6 +416,7 @@ WARNINGS
 Professional report with graph visualization:
 
 **Includes:**
+
 - Cover page with summary
 - Embedded graph visualization (screenshot)
 - Detailed table breakdown
@@ -400,6 +424,7 @@ Professional report with graph visualization:
 - Timestamp and metadata
 
 **Use Cases:**
+
 - Compliance documentation
 - Management reports
 - Archival records
@@ -412,6 +437,7 @@ Professional report with graph visualization:
 **Scenario:** Delete a user account
 
 **Steps:**
+
 1. Navigate to `users` table
 2. Find user row to delete
 3. Click delete button
@@ -430,6 +456,7 @@ Professional report with graph visualization:
 **Scenario:** Drop an unused table
 
 **Steps:**
+
 1. Navigate to database
 2. Select table to drop
 3. Click **"Delete"**
@@ -447,6 +474,7 @@ Professional report with graph visualization:
 **Scenario:** Document major schema change
 
 **Steps:**
+
 1. Simulate deletion impact
 2. Export to PDF
 3. Attach to change request
@@ -459,6 +487,7 @@ Professional report with graph visualization:
 **Scenario:** Understand table relationships
 
 **Steps:**
+
 1. Simulate deletion of sample row
 2. View graph visualization
 3. Understand dependency chain
@@ -472,6 +501,7 @@ Professional report with graph visualization:
 **Target:** Delete blog post (id = 42)
 
 **Simulation Results:**
+
 ```
 Total Affected: 203 rows
 Depth: 2
@@ -493,6 +523,7 @@ comments → comment_likes (101 rows)
 **Target:** Delete user (id = 123)
 
 **Simulation Results:**
+
 ```
 Total Affected: 1,245 rows
 Depth: 3
@@ -511,6 +542,7 @@ Recommendation: Archive invoices or change foreign key to SET NULL
 **Target:** Delete old test data (status = 'test')
 
 **Simulation Results:**
+
 ```
 Total Affected: 47 rows
 Depth: 1
@@ -525,6 +557,7 @@ All CASCADE, no warnings
 ### Always Simulate Before Deleting
 
 **Never delete without simulation when:**
+
 - Table has foreign keys
 - Deleting multiple rows
 - Working with production data
@@ -533,6 +566,7 @@ All CASCADE, no warnings
 ### Export Reports for Important Operations
 
 **Export when:**
+
 - Deleting large amounts of data
 - Making schema changes
 - Need audit trail
@@ -541,6 +575,7 @@ All CASCADE, no warnings
 ### Review Warnings Carefully
 
 **High severity warnings require:**
+
 - Extra attention
 - Stakeholder approval
 - Backup before proceeding
@@ -549,6 +584,7 @@ All CASCADE, no warnings
 ### Use for Schema Documentation
 
 **Benefits:**
+
 - Visualize relationships
 - Understand dependencies
 - Onboard new developers
@@ -557,6 +593,7 @@ All CASCADE, no warnings
 ### Test in Development First
 
 **Workflow:**
+
 1. Simulate in development environment
 2. Review and adjust
 3. Document expected behavior
@@ -569,6 +606,7 @@ All CASCADE, no warnings
 ### Triggers Not Included
 
 **Note:** The simulation does not account for:
+
 - BEFORE DELETE triggers
 - AFTER DELETE triggers
 - Complex trigger logic
@@ -582,6 +620,7 @@ All CASCADE, no warnings
 Views depending on deleted data are not shown in simulation.
 
 **Workaround:** Check view definitions manually:
+
 ```sql
 SELECT sql FROM sqlite_master WHERE type = 'view';
 ```
@@ -605,6 +644,7 @@ Simulating deletion on very large tables (millions of rows) may be slow due to C
 **Cause:** ReactFlow library not loaded or rendering error.
 
 **Solution:**
+
 1. Refresh page
 2. Check browser console for errors
 3. Try different browser
@@ -615,6 +655,7 @@ Simulating deletion on very large tables (millions of rows) may be slow due to C
 **Cause:** Counts cached or database changed.
 
 **Solution:**
+
 1. Re-run simulation
 2. Ensure database not modified during simulation
 3. Check for active transactions
@@ -624,6 +665,7 @@ Simulating deletion on very large tables (millions of rows) may be slow due to C
 **Cause:** Tables reference each other (legitimate or design issue).
 
 **Example:**
+
 ```sql
 -- users references profiles
 CREATE TABLE users (..., profile_id INT, FOREIGN KEY (profile_id) REFERENCES profiles(id));
@@ -633,6 +675,7 @@ CREATE TABLE profiles (..., user_id INT, FOREIGN KEY (user_id) REFERENCES users(
 ```
 
 **Solution:**
+
 - Review schema design
 - Consider breaking circular reference
 - Document intentional circles
@@ -642,6 +685,7 @@ CREATE TABLE profiles (..., user_id INT, FOREIGN KEY (user_id) REFERENCES users(
 **Cause:** Large dataset or browser memory limit.
 
 **Solution:**
+
 1. Try different export format
 2. Close other browser tabs
 3. Use CSV instead of PDF for large reports
@@ -662,6 +706,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "targetTable": "posts",
@@ -680,6 +725,7 @@ See **[[API Reference]]** for complete documentation.
 ## Future Enhancements
 
 Planned features:
+
 - **What-If Analysis** - Test different deletion strategies
 - **Undo Simulation** - Preview restoration after deletion
 - **Historical Reports** - Track deletion patterns over time

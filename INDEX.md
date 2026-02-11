@@ -8,7 +8,7 @@ This wiki contains **34 comprehensive documentation files** covering all aspects
 
 1. **Home.md** - Main wiki landing page with navigation
 2. **README.md** - Wiki overview and documentation coverage
-3. **_Sidebar.md** - Wiki navigation sidebar
+3. **\_Sidebar.md** - Wiki navigation sidebar
 
 ### Getting Started Section (5 pages)
 
@@ -266,6 +266,7 @@ This wiki contains **34 comprehensive documentation files** covering all aspects
 ## Documentation Statistics
 
 ### Coverage
+
 - **Total Pages**: 39 comprehensive documents (36 content pages + 3 meta pages)
 - **Total Word Count**: ~80,000+ words
 - **Code Examples**: 400+ code snippets
@@ -276,12 +277,14 @@ This wiki contains **34 comprehensive documentation files** covering all aspects
 ### Content Breakdown
 
 **Getting Started** (13% - 5 pages)
+
 - Installation and setup
 - Quick start guide
 - Configuration
 - Authentication
 
 **Core Features** (26% - 9 pages)
+
 - Database operations
 - Table operations
 - Query console
@@ -292,12 +295,14 @@ This wiki contains **34 comprehensive documentation files** covering all aspects
 - Foreign key dependencies
 
 **Advanced Features** (11% - 4 pages)
+
 - Cross-database search
 - Database comparison
 - Migration wizard
 - Database optimization
 
 **Development** (24% - 9 pages)
+
 - Architecture overview
 - API reference
 - Technology stack
@@ -309,11 +314,13 @@ This wiki contains **34 comprehensive documentation files** covering all aspects
 - Testing guide
 
 **Deployment** (8% - 3 pages)
+
 - Production deployment
 - Docker deployment
 - Troubleshooting guide
 
 **Reference** (16% - 6 pages)
+
 - File structure
 - Security best practices
 - Environment variables
@@ -322,6 +329,7 @@ This wiki contains **34 comprehensive documentation files** covering all aspects
 - Contributing guide
 
 **Meta** (3 pages)
+
 - Home page
 - README
 - Sidebar navigation
@@ -329,32 +337,37 @@ This wiki contains **34 comprehensive documentation files** covering all aspects
 ## Key Features Documented
 
 ### Database Management
+
 ✅ Create, rename, delete databases  
 ✅ Bulk download (SQL dumps in ZIP)  
 ✅ Bulk delete with progress tracking  
 ✅ Bulk optimize (ANALYZE)  
-✅ Upload/import SQL files  
+✅ Upload/import SQL files
 
 ### Table Management
+
 ✅ Browse, create, rename, clone tables  
 ✅ Export as SQL or CSV  
 ✅ Delete with dependency analysis  
-✅ Bulk clone/export/delete  
+✅ Bulk clone/export/delete
 
 ### Column Management
+
 ✅ Add columns with constraints  
 ✅ Rename columns (fast)  
 ✅ Modify type/constraints  
-✅ Drop columns with validation  
+✅ Drop columns with validation
 
 ### Query Features
+
 ✅ SQL editor with syntax highlighting  
 ✅ Execute queries (Ctrl+Enter)  
 ✅ Query history (automatic)  
 ✅ Saved queries (reusable)  
-✅ CSV export results  
+✅ CSV export results
 
 ### Advanced Features
+
 ✅ **Schema Designer** (visual table creation with STRICT mode and generated columns)  
 ✅ **Drizzle ORM Console** (introspect, migrate, push, export TypeScript schemas)  
 ✅ **Unified Backup & Restore Hub** (undo + R2 backups with bulk actions and orphaned backups)  
@@ -369,11 +382,12 @@ This wiki contains **34 comprehensive documentation files** covering all aspects
 ✅ **Database Comparison** (schema diff tool)  
 ✅ **Migration Wizard** (guided data transfer)  
 ✅ **SQL Formatter & Autocomplete Toggle** (one-click formatting, preference persistence)  
-✅ Dark/light/system themes  
+✅ Dark/light/system themes
 
 ## Documentation Quality
 
 ### Comprehensive Coverage
+
 - Every feature explained in detail
 - Step-by-step instructions
 - Code examples for clarity
@@ -381,6 +395,7 @@ This wiki contains **34 comprehensive documentation files** covering all aspects
 - Troubleshooting included
 
 ### User-Friendly
+
 - Clear navigation structure
 - Consistent formatting
 - Progressive disclosure (basic → advanced)
@@ -388,6 +403,7 @@ This wiki contains **34 comprehensive documentation files** covering all aspects
 - Common workflows documented
 
 ### Developer-Friendly
+
 - Architecture explained
 - API reference complete
 - Technology stack detailed
@@ -397,6 +413,7 @@ This wiki contains **34 comprehensive documentation files** covering all aspects
 ## File Naming Convention
 
 All wiki pages follow this format:
+
 - **Spaces replaced with hyphens**: `Quick-Start-Guide.md`
 - **Title case**: Each word capitalized
 - **Descriptive names**: Clear purpose from filename
@@ -453,24 +470,28 @@ Home
 ## How to Use This Wiki
 
 ### For New Users
+
 1. Start with **Home.md**
 2. Follow **Installation.md**
 3. Read **Quick-Start-Guide.md**
 4. Explore **Database-Management.md**
 
 ### For Developers
+
 1. Read **Architecture.md**
 2. Study **API-Reference.md**
 3. Review **Technology-Stack.md**
 4. Check **Configuration.md**
 
 ### For Deploying
+
 1. Follow **Installation.md**
 2. Configure **Authentication-Setup.md**
 3. Deploy using **Production-Deployment.md**
 4. Reference **Configuration.md**
 
 ### For Troubleshooting
+
 1. Check **Troubleshooting.md** first
 2. Review relevant feature page
 3. Check **API-Reference.md** for API issues
@@ -479,18 +500,21 @@ Home
 ## Contributing to Documentation
 
 ### Adding New Pages
+
 1. Create `New-Page-Name.md` file
 2. Add to `_Sidebar.md` navigation
 3. Link from `Home.md` if needed
 4. Follow existing format and style
 
 ### Updating Pages
+
 1. Edit the relevant `.md` file
 2. Maintain consistent formatting
 3. Update code examples if needed
 4. Check links still work
 
 ### Documentation Standards
+
 - Use Markdown format
 - Include code examples
 - Provide step-by-step instructions
@@ -508,11 +532,13 @@ Home
 ## Wiki Maintenance
 
 ### Last Updated
+
 - **Date**: January 7, 2026
 - **Version**: 2.4.0
 - **Status**: Complete and Production-Ready
 
 ### Version History
+
 - **v2.4.0** (Jan 13, 2026) - Schema Comparison with Migration Script Generation
 - **v2.3.0** (Jan 7, 2026) - Query Insights feature release
 - **v2.2.0** (Jan 7, 2026) - Feature release
@@ -529,7 +555,7 @@ Home
 
 - **v2.0.0** (Dec 5, 2025) - Major feature release
   - Added Drizzle ORM Console documentation
-  - Added Scheduled Backups documentation  
+  - Added Scheduled Backups documentation
   - Added Metrics Dashboard documentation
   - Updated all feature pages for v2.0.0
   - Reorganized sidebar navigation
@@ -556,4 +582,3 @@ This documentation is part of D1 Database Manager and is licensed under the MIT 
 **Made with ❤️ for the Cloudflare community**
 
 For questions or issues, visit the [GitHub repository](https://github.com/neverinfamous/d1-manager/issues).
-

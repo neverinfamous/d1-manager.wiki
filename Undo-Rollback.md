@@ -7,6 +7,7 @@ Comprehensive guide to the undo and rollback system in D1 Database Manager.
 The **Undo/Rollback System** (also called "Quick Restore") provides safety and confidence when performing destructive operations by automatically capturing snapshots before changes are made. This allows you to quickly restore dropped tables, deleted columns, or removed rows with a single click.
 
 **Key Features:**
+
 - 🕐 **10-Operation History** - Last 10 operations per database
 - 📸 **Automatic Snapshots** - Captures table schemas, indexes, and data
 - 🗄️ **Per-Database Storage** - Undo history stored in metadata database
@@ -18,40 +19,46 @@ The **Undo/Rollback System** (also called "Quick Restore") provides safety and c
 
 D1 Manager offers two complementary backup systems, both accessible from the **Backup & Restore Hub**:
 
-| Feature | Quick Restore (Undo) | R2 Backups |
-|---------|---------------------|------------|
-| **Purpose** | Recover from accidental deletions | Full database recovery |
-| **Scope** | Individual tables, columns, rows | Entire database |
-| **Storage** | Metadata database (D1) | R2 cloud storage |
-| **Retention** | Last 10 operations per database | Unlimited (depends on R2 storage) |
-| **Best For** | "Oops" moments, quick recovery | Disaster recovery, point-in-time restores |
-| **Automatic** | Yes, on destructive operations | Manual or before specific operations |
-| **FTS5 Support** | Yes | No (D1 export API limitation) |
+| Feature          | Quick Restore (Undo)              | R2 Backups                                |
+| ---------------- | --------------------------------- | ----------------------------------------- |
+| **Purpose**      | Recover from accidental deletions | Full database recovery                    |
+| **Scope**        | Individual tables, columns, rows  | Entire database                           |
+| **Storage**      | Metadata database (D1)            | R2 cloud storage                          |
+| **Retention**    | Last 10 operations per database   | Unlimited (depends on R2 storage)         |
+| **Best For**     | "Oops" moments, quick recovery    | Disaster recovery, point-in-time restores |
+| **Automatic**    | Yes, on destructive operations    | Manual or before specific operations      |
+| **FTS5 Support** | Yes                               | No (D1 export API limitation)             |
 
 **Recommendation**: Use Quick Restore for recent mistakes and R2 Backups for critical data protection.
 
 ## Supported Operations
 
 ### DROP TABLE
+
 When you delete a table (regular or FTS5 virtual table), D1 Manager captures:
+
 - ✅ Complete table schema (CREATE statement)
 - ✅ All indexes
 - ✅ All data rows
 - ✅ Table metadata
 
 **Sources:**
+
 - Manual table deletion from Tables view
 - FTS5 table deletion from FTS5 Manager
 - FTS5 table deleted during "Convert to Regular Table" operation
 
 **Restoration:**
+
 - Recreates the table with exact schema
 - Restores all indexes
 - Restores all data rows
 - Warns if table name already exists
 
 ### STRICT Mode Conversion
+
 When you convert a table to STRICT mode, D1 Manager captures:
+
 - ✅ Original non-STRICT table schema
 - ✅ All indexes
 - ✅ All data rows
@@ -59,30 +66,37 @@ When you convert a table to STRICT mode, D1 Manager captures:
 **Note:** STRICT mode conversion drops the original table and creates a new STRICT version. The undo snapshot allows you to restore the original non-STRICT table if needed.
 
 **Restoration:**
+
 - Restores the original non-STRICT table
 - Restores all original data
 - Useful if STRICT mode causes compatibility issues
 
 ### DROP COLUMN
+
 When you delete a column, D1 Manager captures:
+
 - ✅ Column name and type
 - ✅ Column constraints (NOT NULL, DEFAULT)
 - ✅ Column position
 - ✅ All row data for that column
 
 **Restoration:**
+
 - Adds column back with original type
 - Restores NOT NULL and DEFAULT constraints
 - Restores all column data
 - Warns if column already exists
 
 ### DELETE ROW
+
 When you delete rows, D1 Manager captures:
+
 - ✅ WHERE clause used for deletion
 - ✅ All row data before deletion
 - ✅ Row count
 
 **Restoration:**
+
 - Re-inserts deleted rows
 - Preserves original data
 - Warns if rows would conflict with existing data
@@ -100,6 +114,7 @@ Located in the application header, **always visible**:
 ```
 
 **Badge Count:**
+
 - When viewing a database/table: Shows undo count for that database
 - On database list view: Shows total undo count across all databases
 - Updates automatically after destructive operations
@@ -174,6 +189,7 @@ The hub provides a **tabbed interface** with two sections:
 ```
 
 **Operation Details:**
+
 - **Operation Type** - DROP_TABLE, DROP_COLUMN, or DELETE_ROW
 - **Description** - What was changed
 - **Timestamp** - When the operation occurred
@@ -182,6 +198,7 @@ The hub provides a **tabbed interface** with two sections:
 ### Restoring Operations
 
 **Steps:**
+
 1. Click **"Undo History"** button in header
 2. Review the list of operations
 3. Click **"Restore"** on the operation you want to undo
@@ -210,28 +227,32 @@ The hub provides a **tabbed interface** with two sections:
 If restoration would cause conflicts, you'll see warnings:
 
 **Table Name Conflict:**
+
 ```
 ⚠️ Warning: Table 'users' already exists
-Cannot restore dropped table because a table with 
-this name exists. Rename or delete the existing 
+Cannot restore dropped table because a table with
+this name exists. Rename or delete the existing
 table first.
 ```
 
 **Column Name Conflict:**
+
 ```
 ⚠️ Warning: Column 'email' already exists
-Cannot restore dropped column because a column with 
+Cannot restore dropped column because a column with
 this name exists in the table.
 ```
 
 ## Operation Limits
 
 ### 10-Operation History
+
 - Only the last **10 operations per database** are kept
 - Older operations are automatically removed
 - FIFO (First In, First Out) deletion
 
 **Why 10 operations?**
+
 - Balances between usefulness and storage
 - Covers most "oops" moments
 - Prevents metadata database bloat
@@ -241,6 +262,7 @@ this name exists in the table.
 Undo history is stored in the **d1-manager-metadata** database:
 
 **Table: `undo_history`**
+
 ```sql
 CREATE TABLE undo_history (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -254,30 +276,30 @@ CREATE TABLE undo_history (
   user_email TEXT
 );
 
-CREATE INDEX idx_undo_history_database 
+CREATE INDEX idx_undo_history_database
   ON undo_history(database_id, executed_at DESC);
 ```
 
 ### Snapshot Data Structure
 
 **DROP_TABLE Snapshot:**
+
 ```json
 {
   "operation_type": "DROP_TABLE",
   "tableSchema": {
     "createStatement": "CREATE TABLE users (...)",
-    "indexes": [
-      "CREATE INDEX idx_users_email ON users(email)"
-    ],
+    "indexes": ["CREATE INDEX idx_users_email ON users(email)"],
     "data": [
-      {"id": 1, "name": "Alice", "email": "alice@example.com"},
-      {"id": 2, "name": "Bob", "email": "bob@example.com"}
+      { "id": 1, "name": "Alice", "email": "alice@example.com" },
+      { "id": 2, "name": "Bob", "email": "bob@example.com" }
     ]
   }
 }
 ```
 
 **DROP_COLUMN Snapshot:**
+
 ```json
 {
   "operation_type": "DROP_COLUMN",
@@ -288,22 +310,21 @@ CREATE INDEX idx_undo_history_database
     "defaultValue": null,
     "position": 3,
     "rowData": [
-      {"id": 1, "phone": "555-0100"},
-      {"id": 2, "phone": "555-0200"}
+      { "id": 1, "phone": "555-0100" },
+      { "id": 2, "phone": "555-0200" }
     ]
   }
 }
 ```
 
 **DELETE_ROW Snapshot:**
+
 ```json
 {
   "operation_type": "DELETE_ROW",
   "rowData": {
     "whereClause": "id = 42",
-    "rows": [
-      {"id": 42, "title": "Post Title", "content": "..."}
-    ]
+    "rows": [{ "id": 42, "title": "Post Title", "content": "..." }]
   }
 }
 ```
@@ -319,6 +340,7 @@ GET /api/undo/:dbId/history
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -347,6 +369,7 @@ POST /api/undo/:dbId/restore/:undoId
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -355,6 +378,7 @@ POST /api/undo/:dbId/restore/:undoId
 ```
 
 **Error Response:**
+
 ```json
 {
   "success": false,
@@ -372,6 +396,7 @@ DELETE /api/undo/:dbId/clear
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -401,11 +426,7 @@ When deleting rows with undo capture:
 
 ```typescript
 // Delete rows with undo snapshot
-await api.deleteRowsWithUndo(
-  databaseId, 
-  tableName, 
-  "id = 42"
-);
+await api.deleteRowsWithUndo(databaseId, tableName, "id = 42");
 ```
 
 This automatically captures the snapshot before deletion.
@@ -415,6 +436,7 @@ This automatically captures the snapshot before deletion.
 ### 1. Review Before Restoring
 
 Always review the operation details before restoring:
+
 - Check the timestamp
 - Verify the table/column name
 - Confirm the operation type
@@ -422,12 +444,14 @@ Always review the operation details before restoring:
 ### 2. Handle Name Conflicts
 
 If you see a conflict warning:
+
 - **Table conflicts:** Rename or delete the existing table first
 - **Column conflicts:** Rename or delete the existing column first
 
 ### 3. Regular Cleanup
 
 Clear old undo history if you no longer need it:
+
 - Keeps metadata database clean
 - Frees up storage space
 - Click **"Clear All History"** in the undo dialog
@@ -435,6 +459,7 @@ Clear old undo history if you no longer need it:
 ### 4. Understand Limitations
 
 Undo cannot restore:
+
 - ❌ Foreign key references (tables restored without FKs to other tables)
 - ❌ Triggers (not captured in snapshots)
 - ❌ Operations beyond the 10-operation limit
@@ -452,6 +477,7 @@ npx wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
 ```
 
 **This is safe to run:**
+
 - Existing tables won't be affected
 - Only adds new tables and indexes
 - No data loss
@@ -466,6 +492,7 @@ npx wrangler d1 execute d1-manager-metadata --remote \
 ```
 
 **Expected output:**
+
 ```
 name
 undo_history
@@ -482,12 +509,14 @@ undo_history
 ### "Failed to restore operation"
 
 **Possible causes:**
+
 - Table name conflict (table already exists)
 - Column name conflict (column already exists)
 - Database permissions issue
 - Corrupted snapshot data
 
 **Solution:**
+
 - Check for name conflicts first
 - Review error message for specific issue
 - Try clearing and re-creating the conflicting resource
@@ -507,6 +536,7 @@ undo_history
 **Cause:** The `undo_history` table doesn't exist in your metadata database.
 
 **Solution:** Run the schema upgrade command:
+
 ```bash
 npx wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
 ```
@@ -516,11 +546,13 @@ npx wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
 **Issue:** Very large tables may create large snapshots
 
 **Current Limits:**
+
 - No hard limit on snapshot size
 - Stored as JSON TEXT in SQLite
 - May impact performance for tables with millions of rows
 
 **Recommendations:**
+
 - Undo works best for small-to-medium tables (< 100K rows)
 - For very large tables, consider manual backups instead
 
@@ -529,6 +561,7 @@ npx wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
 ### User Attribution
 
 Undo history tracks which user performed each operation:
+
 - Stored in `user_email` field
 - Extracted from Cloudflare Access JWT
 - Helps with audit trails
@@ -536,6 +569,7 @@ Undo history tracks which user performed each operation:
 ### Access Control
 
 Undo operations inherit the same access control as other operations:
+
 - Requires valid Cloudflare Access authentication
 - No additional permissions needed
 - All authenticated users can restore operations
@@ -543,6 +577,7 @@ Undo operations inherit the same access control as other operations:
 ### Data Retention
 
 Undo snapshots contain full row data:
+
 - Sensitive data is stored in snapshots
 - Stored in the same D1 account
 - Subject to same security policies as main databases
@@ -553,17 +588,20 @@ Undo snapshots contain full row data:
 ### Backend Implementation
 
 **Snapshot Capture (`worker/utils/undo.ts`):**
+
 - `captureTableSnapshot()` - Captures table before DROP
 - `captureColumnSnapshot()` - Captures column before DROP
 - `captureRowSnapshot()` - Captures rows before DELETE
 - `saveUndoSnapshot()` - Saves to metadata database
 
 **Snapshot Restoration (`worker/routes/undo.ts`):**
+
 - `restoreDroppedTable()` - Recreates table, indexes, and data
 - `restoreDroppedColumn()` - Adds column and restores data
 - `restoreDeletedRows()` - Re-inserts deleted rows
 
 **Error Handling:**
+
 - Graceful degradation if `undo_history` table doesn't exist
 - Detailed server-side logging
 - Generic error messages to users (security best practice)
@@ -571,10 +609,12 @@ Undo snapshots contain full row data:
 ### Frontend Implementation
 
 **Components:**
+
 - `UndoHistoryDialog.tsx` - Main undo UI dialog
 - Badge in `App.tsx` header - Shows undo count
 
 **Integration:**
+
 - `DatabaseView.tsx` - Notifies after table deletion, STRICT mode conversion
 - `TableView.tsx` - Notifies after row/column deletion
 - `FTS5Manager.tsx` - Notifies after FTS5 table deletion
@@ -585,12 +625,14 @@ Undo snapshots contain full row data:
 ### Snapshot Creation
 
 Snapshot creation happens synchronously:
+
 - Small tables (< 1K rows): < 100ms
 - Medium tables (1K-10K rows): 100-500ms
 - Large tables (10K-100K rows): 500ms-5s
 - Very large tables (> 100K rows): May timeout
 
 **Impact:**
+
 - DELETE operations slightly slower due to snapshot
 - Progress indicator shows during capture
 - User notified if snapshot fails (operation continues)
@@ -598,6 +640,7 @@ Snapshot creation happens synchronously:
 ### Snapshot Restoration
 
 Restoration speed depends on data size:
+
 - Small tables: < 1 second
 - Medium tables: 1-5 seconds
 - Large tables: 5-30 seconds
@@ -606,6 +649,7 @@ Restoration speed depends on data size:
 ### Storage Impact
 
 Each snapshot consumes metadata database storage:
+
 - Small table: ~1-10 KB
 - Medium table: ~10-100 KB
 - Large table: ~100 KB - 1 MB
@@ -636,6 +680,7 @@ See [[Roadmap]] for feature prioritization.
 ## Summary
 
 The Undo/Rollback System provides:
+
 - ✅ Safety net for destructive operations
 - ✅ Quick recovery from mistakes
 - ✅ Confidence to experiment
@@ -643,6 +688,7 @@ The Undo/Rollback System provides:
 - ✅ Simple, intuitive interface
 
 **Remember:**
+
 - Only last 10 operations per database
 - Requires metadata database schema upgrade for existing users
 - Works best for small-to-medium sized operations
@@ -651,4 +697,3 @@ The Undo/Rollback System provides:
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

@@ -22,6 +22,7 @@ All features are tested manually during development:
 ### Local Development Testing
 
 **Setup:**
+
 ```bash
 # Terminal 1 - Frontend
 npm run dev
@@ -37,6 +38,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 #### Database Operations
 
 **Create Database:**
+
 - [ ] Dialog opens correctly
 - [ ] Name validation works (3-63 chars, lowercase, hyphens)
 - [ ] Creation succeeds with valid name
@@ -44,6 +46,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 - [ ] New database appears in list
 
 **Rename Database:**
+
 - [ ] Dialog shows current name
 - [ ] Validation works
 - [ ] Progress indicator displays
@@ -52,12 +55,14 @@ npx wrangler dev --config wrangler.dev.toml --local
 - [ ] Success confirmation
 
 **Delete Database:**
+
 - [ ] Confirmation dialog appears
 - [ ] Database name displayed
 - [ ] Deletion succeeds
 - [ ] Database removed from list
 
 **Bulk Operations:**
+
 - [ ] Select/deselect checkboxes work
 - [ ] "Select All" works
 - [ ] Bulk download creates ZIP
@@ -67,12 +72,14 @@ npx wrangler dev --config wrangler.dev.toml --local
 #### Table Operations
 
 **Browse Tables:**
+
 - [ ] Tables load correctly
 - [ ] Search filters tables
 - [ ] Table cards display metadata
 - [ ] Actions menu works
 
 **Create Table (Schema Designer):**
+
 - [ ] Dialog opens
 - [ ] Add columns works
 - [ ] Type selection works
@@ -82,6 +89,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 - [ ] Table created successfully
 
 **View Table Data:**
+
 - [ ] Data loads with pagination
 - [ ] Column headers displayed
 - [ ] 50 rows per page
@@ -89,6 +97,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 - [ ] Empty tables show message
 
 **Row-Level Filtering:**
+
 - [ ] Filter bar appears above columns
 - [ ] Operator dropdown shows type-appropriate options
 - [ ] TEXT filters: contains, equals, starts/ends with
@@ -100,6 +109,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 - [ ] Clear filter works
 
 **Table Dependencies:**
+
 - [ ] Dependencies load when deleting
 - [ ] Outbound deps shown
 - [ ] Inbound deps shown
@@ -108,6 +118,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 - [ ] Confirmation checkbox required
 
 **Cascade Impact Simulator:**
+
 - [ ] Graph visualization loads
 - [ ] Nodes color-coded correctly
 - [ ] Edges show relationships
@@ -116,6 +127,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 - [ ] Warnings displayed appropriately
 
 **Column Management:**
+
 - [ ] Add column dialog works
 - [ ] Rename column succeeds
 - [ ] Modify column (type/constraints) works
@@ -123,6 +135,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 - [ ] Operations reflect in schema
 
 **Bulk Table Operations:**
+
 - [ ] Multi-select works
 - [ ] Bulk clone with name suggestions
 - [ ] Bulk export creates ZIP
@@ -131,6 +144,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 #### Query Console
 
 **SQL Execution:**
+
 - [ ] Editor loads with syntax highlighting
 - [ ] Ctrl/Cmd+Enter executes query
 - [ ] SELECT results displayed correctly
@@ -139,12 +153,14 @@ npx wrangler dev --config wrangler.dev.toml --local
 - [ ] Error messages shown for invalid SQL
 
 **Query Management:**
+
 - [ ] Save query dialog works
 - [ ] Load query dialog works
 - [ ] Saved queries persist
 - [ ] Query history displays (if enabled)
 
 **CSV Export:**
+
 - [ ] Export button appears for results
 - [ ] CSV downloads correctly
 - [ ] Column headers included
@@ -153,6 +169,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 #### Theme System
 
 **Theme Toggle:**
+
 - [ ] Cycles through System/Light/Dark
 - [ ] System matches OS preference
 - [ ] Light theme displays correctly
@@ -162,6 +179,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 #### Authentication (Production Only)
 
 **Cloudflare Access:**
+
 - [ ] Redirects to OAuth login
 - [ ] GitHub authentication works
 - [ ] JWT stored correctly
@@ -173,16 +191,19 @@ npx wrangler dev --config wrangler.dev.toml --local
 **Test in each browser:**
 
 **Chrome/Edge:**
+
 - [ ] All features work
 - [ ] UI renders correctly
 - [ ] No console errors
 
 **Firefox:**
+
 - [ ] All features work
 - [ ] UI renders correctly
 - [ ] No console errors
 
 **Safari:**
+
 - [ ] All features work
 - [ ] UI renders correctly
 - [ ] No console errors
@@ -190,16 +211,19 @@ npx wrangler dev --config wrangler.dev.toml --local
 ### Responsive Testing
 
 **Desktop (1920x1080):**
+
 - [ ] Layout optimal
 - [ ] All elements visible
 - [ ] No overflow
 
 **Tablet (768x1024):**
+
 - [ ] Sidebar collapses or adjusts
 - [ ] Tables readable
 - [ ] Dialogs fit screen
 
 **Mobile (375x667):**
+
 - [ ] Navigation accessible
 - [ ] Tables scroll horizontally
 - [ ] Buttons touchable
@@ -208,16 +232,19 @@ npx wrangler dev --config wrangler.dev.toml --local
 ### Performance Testing
 
 **Load Time:**
+
 - [ ] Initial load < 3 seconds
 - [ ] Database list loads quickly
 - [ ] Table data loads within 1 second
 
 **Large Datasets:**
+
 - [ ] 1000+ rows paginate smoothly
 - [ ] Filtering performs well
 - [ ] No UI freezing
 
 **Network:**
+
 - [ ] Works on slow connections
 - [ ] Loading states displayed
 - [ ] Graceful error handling
@@ -225,17 +252,20 @@ npx wrangler dev --config wrangler.dev.toml --local
 ### Security Testing
 
 **Input Validation:**
+
 - [ ] SQL injection prevented
 - [ ] XSS attempts blocked
 - [ ] Invalid names rejected
 - [ ] File upload validated
 
 **Authentication:**
+
 - [ ] Unauthenticated requests fail (production)
 - [ ] JWT validation works
 - [ ] Expired tokens handled
 
 **Authorization:**
+
 - [ ] Protected system DB hidden
 - [ ] Protected DB operations blocked (403)
 
@@ -256,6 +286,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 **Feature:** _Feature Name_
 
 **Test Cases:**
+
 1. **Happy Path:**
    - User performs expected action
    - Expected result occurs
@@ -280,6 +311,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 ### Bug Report Testing
 
 **Before reporting bug:**
+
 1. Reproduce consistently
 2. Test in different browser
 3. Clear cache and test again
@@ -287,6 +319,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 5. Note exact steps to reproduce
 
 **Bug report should include:**
+
 - Browser and version
 - Operating system
 - Steps to reproduce
@@ -300,17 +333,20 @@ npx wrangler dev --config wrangler.dev.toml --local
 ### Automated Testing (Planned)
 
 **Unit Tests:**
+
 - Utility functions
 - Filter logic
 - Data formatting
 - Validation functions
 
 **Integration Tests:**
+
 - API client methods
 - Component interactions
 - State management
 
 **E2E Tests:**
+
 - Full user workflows
 - Critical paths
 - Authentication flow
@@ -318,17 +354,20 @@ npx wrangler dev --config wrangler.dev.toml --local
 ### Test Framework Stack (Proposed)
 
 **Unit/Integration:**
+
 - **Vitest** - Fast, Vite-native test runner
 - **React Testing Library** - Component testing
 - **MSW** - API mocking
 
 **E2E:**
+
 - **Playwright** - Cross-browser E2E testing
 - **Axe** - Accessibility testing
 
 ### Test Coverage Goals
 
 **Target coverage:**
+
 - Utilities: 80%+
 - Components: 60%+
 - Critical paths: 100%
@@ -338,15 +377,18 @@ npx wrangler dev --config wrangler.dev.toml --local
 ### Local Development
 
 **"Can't connect to Worker":**
+
 - Check both terminals running
 - Verify ports: 5173 (frontend), 8787 (worker)
 - Check `.env` has `VITE_WORKER_API=http://localhost:8787`
 
 **"Mock data not loading":**
+
 - Ensure using `wrangler.dev.toml`
 - Check localhost detected in worker
 
 **"TypeScript errors":**
+
 - Run `npm install` to update types
 - Check for missing imports
 - Verify `tsconfig.json` correct
@@ -354,16 +396,19 @@ npx wrangler dev --config wrangler.dev.toml --local
 ### Production Testing
 
 **"Authentication loop":**
+
 - Verify `TEAM_DOMAIN` correct
 - Check `POLICY_AUD` matches Access app
 - Ensure user allowed in Access policy
 
 **"Failed to list databases":**
+
 - Check `ACCOUNT_ID` correct
 - Verify `API_KEY` has D1 Edit permissions
 - Check API token not expired
 
 **"Still seeing mock data":**
+
 - Verify `.env` has `VITE_WORKER_API` commented out
 - Rebuild: `npm run build && npx wrangler deploy`
 - Clear browser cache
@@ -373,21 +418,25 @@ npx wrangler dev --config wrangler.dev.toml --local
 ### Browser DevTools
 
 **Console:**
+
 - View errors
 - Check API responses
 - Debug JavaScript
 
 **Network Tab:**
+
 - Monitor API calls
 - Check request/response
 - Verify CORS headers
 
 **Application Tab:**
+
 - Check localStorage (theme)
 - View cookies (JWT)
 - Monitor storage
 
 **Lighthouse:**
+
 - Performance audit
 - Accessibility check
 - Best practices
@@ -395,16 +444,19 @@ npx wrangler dev --config wrangler.dev.toml --local
 ### Development Tools
 
 **TypeScript:**
+
 ```bash
 npx tsc --noEmit  # Type check
 ```
 
 **ESLint:**
+
 ```bash
 npm run lint  # Check code style
 ```
 
 **Build:**
+
 ```bash
 npm run build  # Verify build works
 ```
@@ -414,15 +466,18 @@ npm run build  # Verify build works
 ### Mock Data (Local)
 
 **Databases:**
+
 - `dev-database` - Development database
 - `test-database` - Test database
 
 **Tables:**
+
 - `users` - User accounts
 - `posts` - Blog posts
 - `comments` - Post comments
 
 **Relationships:**
+
 - `posts.user_id` → `users.id` (CASCADE)
 - `comments.post_id` → `posts.id` (CASCADE)
 - `comments.author_id` → `users.id` (SET NULL)
@@ -430,6 +485,7 @@ npm run build  # Verify build works
 ### Production Test Data
 
 **Create test database:**
+
 ```sql
 -- Create test database for safe testing
 CREATE TABLE test_users (
@@ -444,6 +500,7 @@ INSERT INTO test_users (name, email) VALUES
 ```
 
 **Clean up after testing:**
+
 ```sql
 DROP TABLE test_users;
 ```
@@ -468,4 +525,3 @@ DROP TABLE test_users;
 ---
 
 **Test thoroughly, ship confidently!** ✅
-

@@ -64,6 +64,7 @@ User → Cloudflare Access Login → Identity Provider (GitHub/Google/etc)
 #### Option C: Other Identity Providers
 
 Cloudflare Access supports:
+
 - Azure AD
 - Okta
 - LinkedIn
@@ -84,11 +85,13 @@ Follow similar steps for your chosen provider.
 #### Application Configuration
 
 **Application name:**
+
 ```
 D1 Database Manager
 ```
 
 **Session Duration:**
+
 ```
 24 hours (or your preference)
 ```
@@ -96,12 +99,14 @@ D1 Database Manager
 **Application domain:**
 
 For custom domain:
+
 ```
 Type: Custom
 Value: d1.yourdomain.com
 ```
 
 For workers.dev subdomain:
+
 ```
 Type: Custom
 Value: d1-manager.your-account.workers.dev
@@ -126,6 +131,7 @@ Create policies to control who can access D1 Manager.
 **Action:** Allow
 
 **Configure rules:**
+
 - **Rule type:** Emails
 - **Value:** `admin@yourdomain.com, developer@yourdomain.com`
 
@@ -136,6 +142,7 @@ Create policies to control who can access D1 Manager.
 **Action:** Allow
 
 **Configure rules:**
+
 - **Rule type:** GitHub organization
 - **Value:** `your-github-org`
 
@@ -146,6 +153,7 @@ Create policies to control who can access D1 Manager.
 **Action:** Allow
 
 **Configure rules:**
+
 - **Rule type:** Emails ending in
 - **Value:** `@yourcompany.com`
 
@@ -178,6 +186,7 @@ After creating the application:
 4. Copy the **Application Audience (AUD)** tag
 
 Example:
+
 ```
 a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6
 ```
@@ -188,6 +197,7 @@ a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6
 2. Copy your **Team Domain**
 
 Example:
+
 ```
 https://mycompany.cloudflareaccess.com
 ```
@@ -262,8 +272,8 @@ For local development, authentication is automatically bypassed:
 const isLocalhost = isLocalDevelopment(request);
 
 if (isLocalhost) {
-  console.log('[Auth] Localhost detected, skipping JWT validation');
-  userEmail = 'dev@localhost';
+  console.log("[Auth] Localhost detected, skipping JWT validation");
+  userEmail = "dev@localhost";
 }
 ```
 
@@ -309,10 +319,7 @@ curl -H "CF-Access-Client-Id: <client-id>" \
 If accessing from different domains, update CORS settings in `worker/utils/cors.ts`:
 
 ```typescript
-const allowedOrigins = [
-  'https://yourdomain.com',
-  'https://app.yourdomain.com',
-];
+const allowedOrigins = ["https://yourdomain.com", "https://app.yourdomain.com"];
 ```
 
 ### Session Duration
@@ -382,6 +389,7 @@ Block access from specific countries:
 **Cause:** JWT validation failed
 
 **Solutions:**
+
 1. Check `TEAM_DOMAIN` is correct (include `https://`)
 2. Verify `POLICY_AUD` matches your Access application
 3. Clear browser cookies and try again
@@ -392,6 +400,7 @@ Block access from specific countries:
 **Cause:** JWT cookie not being set or validated
 
 **Solutions:**
+
 1. Verify application domain in Access matches your deployed URL
 2. Check browser allows cookies
 3. Try incognito/private browsing mode
@@ -402,6 +411,7 @@ Block access from specific countries:
 **Cause:** User not in allowed policies
 
 **Solutions:**
+
 1. Check Access policies include the user's email or domain
 2. Verify user's GitHub org (if using GitHub OAuth)
 3. Review Access logs to see why user was denied
@@ -411,6 +421,7 @@ Block access from specific countries:
 **Cause:** Secrets misconfigured
 
 **Solutions:**
+
 ```bash
 # Verify secrets are set
 npx wrangler secret list
@@ -428,6 +439,7 @@ npx wrangler deploy
 **Cause:** Access application not configured for domain
 
 **Solutions:**
+
 1. Verify Access application domain matches deployment
 2. Check application is enabled
 3. Verify policies are active
@@ -441,9 +453,9 @@ To temporarily disable authentication (not recommended for production):
 export async function validateAccessJWT(request: Request, env: Env) {
   // Comment out JWT validation
   // return null;
-  
+
   // Return fake user
-  return 'admin@localhost';
+  return "admin@localhost";
 }
 ```
 
@@ -486,4 +498,3 @@ export async function validateAccessJWT(request: Request, env: Env) {
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

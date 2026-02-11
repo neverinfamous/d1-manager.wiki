@@ -36,24 +36,27 @@ Add a new column to an existing table.
 
 ### Column Types
 
-| Type | Description | Example Values |
-|------|-------------|----------------|
-| `TEXT` | String data | 'Alice', 'hello@example.com' |
-| `INTEGER` | Whole numbers | 1, 42, -100 |
-| `REAL` | Decimal numbers | 3.14, -0.001, 99.99 |
-| `BLOB` | Binary data | Images, files |
+| Type      | Description      | Example Values               |
+| --------- | ---------------- | ---------------------------- |
+| `TEXT`    | String data      | 'Alice', 'hello@example.com' |
+| `INTEGER` | Whole numbers    | 1, 42, -100                  |
+| `REAL`    | Decimal numbers  | 3.14, -0.001, 99.99          |
+| `BLOB`    | Binary data      | Images, files                |
 | `NUMERIC` | Flexible numeric | Can store as INTEGER or REAL |
 
 ### Constraints
 
 **NOT NULL:**
+
 ```sql
 ALTER TABLE users ADD COLUMN phone TEXT NOT NULL DEFAULT '';
 ```
+
 - Requires a value for all rows
 - Must provide default if table has existing rows
 
 **Default Values:**
+
 ```sql
 ALTER TABLE users ADD COLUMN status TEXT DEFAULT 'active';
 ALTER TABLE users ADD COLUMN created_at DATETIME DEFAULT CURRENT_TIMESTAMP;
@@ -169,6 +172,7 @@ SQLite doesn't support direct column modification, so D1 Manager uses table recr
 ### Type Conversions
 
 **Safe Conversions (no data loss):**
+
 ```sql
 INTEGER → REAL     -- 42 becomes 42.0
 INTEGER → TEXT     -- 42 becomes '42'
@@ -177,6 +181,7 @@ TEXT → TEXT        -- Always safe
 ```
 
 **Unsafe Conversions (potential data loss):**
+
 ```sql
 REAL → INTEGER     -- 3.14 becomes 3 (truncated)
 TEXT → INTEGER     -- 'abc' becomes 0 or NULL
@@ -254,17 +259,20 @@ Available in SQLite 3.35.0+ (D1 supports this).
 ### Validation
 
 **Cannot Delete If:**
+
 - Table would have zero columns (minimum 1 required)
 - Column is part of PRIMARY KEY (compound key)
 - Column is referenced by foreign key (in another table)
 - Column is part of unique index
 
 **Will Delete:**
+
 - Column data (permanent)
 - Indexes that use only this column
 - Default values and constraints
 
 **Will Preserve:**
+
 - Other columns and data
 - Indexes that use other columns
 - Foreign keys from other columns
@@ -310,31 +318,34 @@ DELETE /api/tables/:dbId/:tableName/columns/:columnName
 ### Before Making Changes
 
 1. **Backup the database:**
+
    ```bash
    # Use bulk download or Wrangler
    wrangler d1 execute database-name --remote --command=".dump" > backup.sql
    ```
 
 2. **Test on copy first:**
+
    ```sql
    -- Clone table
    CREATE TABLE users_test AS SELECT * FROM users;
-   
+
    -- Test change
    ALTER TABLE users_test ADD COLUMN phone TEXT;
-   
+
    -- Verify
    SELECT * FROM users_test LIMIT 5;
-   
+
    -- If good, apply to original
    ALTER TABLE users ADD COLUMN phone TEXT;
    ```
 
 3. **Check dependencies:**
+
    ```sql
    -- Check what references this column
    PRAGMA foreign_key_list(table_name);
-   
+
    -- Check indexes
    PRAGMA index_list(table_name);
    ```
@@ -415,6 +426,7 @@ notes TEXT DEFAULT ''
 **Error:** Table has existing rows, cannot add NOT NULL without default
 
 **Solution:**
+
 ```sql
 -- Provide a default value
 ALTER TABLE users ADD COLUMN email TEXT NOT NULL DEFAULT 'unknown@example.com';
@@ -430,6 +442,7 @@ UPDATE users SET email = 'default@example.com' WHERE email IS NULL;
 **Error:** Column name conflicts with existing column
 
 **Solution:**
+
 ```sql
 -- Check existing columns
 PRAGMA table_info(table_name);
@@ -444,6 +457,7 @@ ALTER TABLE users ADD COLUMN new_column TEXT;
 **Error:** Column is referenced by another table
 
 **Solution:**
+
 ```sql
 -- Check foreign key references
 PRAGMA foreign_key_list(table_name);
@@ -463,6 +477,7 @@ ALTER TABLE parent_table DROP COLUMN column_name;
 **Error:** Cannot convert data to new type
 
 **Solution:**
+
 ```sql
 -- Check problematic data
 SELECT column_name FROM table_name WHERE typeof(column_name) = 'text';
@@ -478,6 +493,7 @@ UPDATE table_name SET column_name = 0 WHERE column_name = 'invalid';
 **Error:** Modify operation takes too long on large table
 
 **Solution:**
+
 ```bash
 # Use Wrangler for large tables
 wrangler d1 execute database-name --remote --command="
@@ -557,4 +573,3 @@ ALTER TABLE users RENAME COLUMN age_int TO age;
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

@@ -138,14 +138,14 @@ Tables that exist in both but have schema differences:
 
 ```
 ▼ posts (2 differences)
-  
+
   Columns Only in Source:
   • published_at (DATETIME)
   • featured (INTEGER)
-  
+
   Columns Only in Target:
   (none)
-  
+
   Modified Columns:
   (none)
 ```
@@ -178,16 +178,19 @@ Differences:
 ### 1. Table Differences
 
 **Only in Source:**
+
 - Table exists in source, not in target
 - **Resolution:** Create table in target
 
 **Only in Target:**
+
 - Table exists in target, not in source
 - **Resolution:** Create in source or remove from target
 
 ### 2. Column Differences
 
 **Column Added:**
+
 ```
 Source has: created_at DATETIME
 Target has: (missing)
@@ -195,6 +198,7 @@ Target has: (missing)
 ```
 
 **Column Removed:**
+
 ```
 Source has: (missing)
 Target has: deprecated_field TEXT
@@ -202,6 +206,7 @@ Target has: deprecated_field TEXT
 ```
 
 **Column Modified:**
+
 ```
 Source has: price REAL
 Target has: price INTEGER
@@ -211,6 +216,7 @@ Target has: price INTEGER
 ### 3. Constraint Differences
 
 **NOT NULL:**
+
 ```
 Source: name TEXT NOT NULL
 Target: name TEXT
@@ -218,6 +224,7 @@ Target: name TEXT
 ```
 
 **UNIQUE:**
+
 ```
 Source: email TEXT
 Target: email TEXT UNIQUE
@@ -225,6 +232,7 @@ Target: email TEXT UNIQUE
 ```
 
 **DEFAULT:**
+
 ```
 Source: status TEXT DEFAULT 'pending'
 Target: status TEXT DEFAULT 'active'
@@ -232,6 +240,7 @@ Target: status TEXT DEFAULT 'active'
 ```
 
 **PRIMARY KEY:**
+
 ```
 Source: id INTEGER
 Target: id INTEGER PRIMARY KEY
@@ -249,6 +258,7 @@ Target: id INTEGER PRIMARY KEY
 **Scenario:** Ensure production has latest schema changes from development.
 
 **Workflow:**
+
 1. Compare development (source) → production (target)
 2. Review tables only in source
 3. Review column differences
@@ -257,6 +267,7 @@ Target: id INTEGER PRIMARY KEY
 6. Apply to production
 
 **Example Output:**
+
 ```
 Development has these changes:
 • New table: feature_flags
@@ -271,6 +282,7 @@ Action: Create migration script to apply to production
 **Scenario:** Compare feature branch database against main branch.
 
 **Workflow:**
+
 1. Compare feature-db (source) → main-db (target)
 2. Identify schema changes made in feature
 3. Document for code review
@@ -281,6 +293,7 @@ Action: Create migration script to apply to production
 **Scenario:** Verify schema before rolling back deployment.
 
 **Workflow:**
+
 1. Compare current production → backup snapshot
 2. Identify differences
 3. Assess rollback safety
@@ -291,6 +304,7 @@ Action: Create migration script to apply to production
 **Scenario:** Ensure all environments have consistent schemas.
 
 **Workflow:**
+
 1. Compare dev → staging
 2. Compare staging → production
 3. Document all differences
@@ -360,6 +374,7 @@ COMMIT;
 ### Compare Before Migration
 
 **Always compare:**
+
 1. Before deploying schema changes
 2. After deployment (verify)
 3. Regularly as part of CI/CD
@@ -368,6 +383,7 @@ COMMIT;
 ### Document Differences
 
 **Create reports for:**
+
 - Code review
 - Change management
 - Compliance audit
@@ -376,6 +392,7 @@ COMMIT;
 ### Test Migrations First
 
 **Safe workflow:**
+
 1. Compare databases
 2. Generate migration SQL
 3. Test in development
@@ -386,6 +403,7 @@ COMMIT;
 ### Keep Schemas in Sync
 
 **Regular maintenance:**
+
 - Weekly comparisons
 - Automated checks in CI/CD
 - Schema version control
@@ -394,6 +412,7 @@ COMMIT;
 ### Use Version Control for Schemas
 
 **Recommended approach:**
+
 ```
 migrations/
 ├── 001_create_users.sql
@@ -409,16 +428,19 @@ Track schemas in git alongside code.
 ### No Data Comparison
 
 **Only schema is compared:**
+
 - Table structures
 - Column definitions
 - Constraints
 
 **Data is NOT compared:**
+
 - Row counts
 - Actual data values
 - Row-by-row differences
 
 **Workaround:** Use [[Query Console]] to compare data:
+
 ```sql
 SELECT COUNT(*) FROM table;  -- Compare row counts
 ```
@@ -428,6 +450,7 @@ SELECT COUNT(*) FROM table;  -- Compare row counts
 Current version doesn't compare indexes.
 
 **Workaround:** Check manually:
+
 ```sql
 -- List indexes
 SELECT name, sql FROM sqlite_master WHERE type='index';
@@ -452,6 +475,7 @@ Foreign key relationships are detected but not fully compared.
 **Cause:** Large databases with many tables.
 
 **Solution:**
+
 - Comparison should complete in <30 seconds typically
 - If slower, check database sizes
 - Consider comparing specific tables only (future feature)
@@ -461,6 +485,7 @@ Foreign key relationships are detected but not fully compared.
 **Cause:** Schema changed since last sync.
 
 **Solution:**
+
 1. Review recent changes
 2. Check migration history
 3. Verify correct databases selected
@@ -470,6 +495,7 @@ Foreign key relationships are detected but not fully compared.
 **Cause:** Source and target must be different.
 
 **Solution:**
+
 - Choose two different databases
 - Cannot compare database to itself
 
@@ -478,6 +504,7 @@ Foreign key relationships are detected but not fully compared.
 **Cause:** Protected databases excluded.
 
 **Solution:**
+
 - `d1-manager-metadata` is automatically excluded
 - This is intentional for security
 
@@ -496,6 +523,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "source": {
@@ -594,6 +622,7 @@ Generated by D1 Database Manager v1.1.1
 ## Future Enhancements
 
 Planned features:
+
 - **Index Comparison** - Compare indexes between databases
 - **Trigger Comparison** - Compare triggers
 - **View Comparison** - Compare views
@@ -612,4 +641,3 @@ Planned features:
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

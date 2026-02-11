@@ -11,6 +11,7 @@ D1 Read Replication creates multiple copies of your database across Cloudflare's
 - **Sequential consistency** - Guaranteed with Sessions API
 
 D1 Manager allows you to:
+
 - View read replication status for each database
 - Enable/disable read replication
 - See which region served your queries
@@ -31,10 +32,12 @@ Databases with read replication enabled show a **Replicated** badge with a globe
 The Replication panel shows:
 
 ### Current Status
+
 - **Enabled** - Reads may be served by global replicas
 - **Disabled** - All queries go to the primary database
 
 ### Toggle Control
+
 Click **Enable** or **Disable** to change the replication mode.
 
 > **Note:** Disabling read replication takes up to 24 hours for replicas to stop processing requests.
@@ -43,14 +46,14 @@ Click **Enable** or **Disable** to change the replication mode.
 
 When enabled, D1 automatically creates replicas in these regions:
 
-| Code | Region |
-|------|--------|
+| Code | Region                |
+| ---- | --------------------- |
 | ENAM | Eastern North America |
 | WNAM | Western North America |
-| WEUR | Western Europe |
-| EEUR | Eastern Europe |
-| APAC | Asia Pacific |
-| OC | Oceania |
+| WEUR | Western Europe        |
+| EEUR | Eastern Europe        |
+| APAC | Asia Pacific          |
+| OC   | Oceania               |
 
 ## Query Console Serving Info
 
@@ -70,10 +73,8 @@ When using read replication in your own Cloudflare Workers applications, use the
 
 ```typescript
 // Start a session from the primary (latest data)
-const session = env.DB.withSession('first-primary');
-const result = await session
-  .prepare('SELECT * FROM users')
-  .run();
+const session = env.DB.withSession("first-primary");
+const result = await session.prepare("SELECT * FROM users").run();
 
 // Get the bookmark for future sessions
 const bookmark = session.getBookmark();
@@ -81,24 +82,30 @@ const bookmark = session.getBookmark();
 
 ### Session Modes
 
-| Mode | Description | Use Case |
-|------|-------------|----------|
-| `first-primary` | Start from primary database | Need latest data |
-| `first-unconstrained` | Start from any replica | Read-only, speed critical |
-| `<bookmark>` | Continue from specific state | Cross-request consistency |
+| Mode                  | Description                  | Use Case                  |
+| --------------------- | ---------------------------- | ------------------------- |
+| `first-primary`       | Start from primary database  | Need latest data          |
+| `first-unconstrained` | Start from any replica       | Read-only, speed critical |
+| `<bookmark>`          | Continue from specific state | Cross-request consistency |
 
 ### Example: Maintaining Consistency
 
 ```typescript
 // Request 1: Get user and store bookmark
-const session = env.DB.withSession('first-primary');
-const user = await session.prepare('SELECT * FROM users WHERE id = ?').bind(1).first();
-response.headers.set('x-d1-bookmark', session.getBookmark() ?? '');
+const session = env.DB.withSession("first-primary");
+const user = await session
+  .prepare("SELECT * FROM users WHERE id = ?")
+  .bind(1)
+  .first();
+response.headers.set("x-d1-bookmark", session.getBookmark() ?? "");
 
 // Request 2: Use bookmark for consistency
-const bookmark = request.headers.get('x-d1-bookmark') ?? 'first-unconstrained';
+const bookmark = request.headers.get("x-d1-bookmark") ?? "first-unconstrained";
 const session = env.DB.withSession(bookmark);
-const orders = await session.prepare('SELECT * FROM orders WHERE user_id = ?').bind(1).all();
+const orders = await session
+  .prepare("SELECT * FROM orders WHERE user_id = ?")
+  .bind(1)
+  .all();
 ```
 
 ## API Endpoints
@@ -110,6 +117,7 @@ GET /api/databases/:dbId/info
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -131,18 +139,20 @@ Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "mode": "auto"
 }
 ```
 
-| Mode | Description |
-|------|-------------|
-| `auto` | Enable read replication |
+| Mode       | Description              |
+| ---------- | ------------------------ |
+| `auto`     | Enable read replication  |
 | `disabled` | Disable read replication |
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -177,6 +187,7 @@ For full read replication benefits with sequential consistency, use the Sessions
 ### When to Enable Read Replication
 
 Enable read replication when you have:
+
 - High read volume from globally distributed users
 - Read-heavy workloads where eventual consistency is acceptable
 - Applications that can use Sessions API for consistency
@@ -184,6 +195,7 @@ Enable read replication when you have:
 ### When to Keep Disabled
 
 Keep read replication disabled when:
+
 - Your application requires strict consistency without Sessions API
 - All users are in a single geographic region
 - Write-heavy workloads (all writes go to primary)
@@ -191,6 +203,7 @@ Keep read replication disabled when:
 ### Using with Time Travel
 
 Read Replication and Time Travel both use bookmarks:
+
 - **Time Travel**: Bookmarks identify database state for point-in-time recovery
 - **Sessions API**: Bookmarks ensure sequential consistency across replicas
 
@@ -230,4 +243,3 @@ D1 read replication is built into D1 with no extra storage or compute costs. You
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

@@ -39,34 +39,34 @@ D1 Manager is a full-stack web application built on Cloudflare's edge platform.
 
 ### Frontend
 
-| Technology | Version | Purpose |
-|------------|---------|---------|
-| React | 19.2.1 | UI library with hooks |
-| TypeScript | 5.9.3 | Type-safe JavaScript |
-| Vite | 7.2.7 | Build tool & dev server |
-| Tailwind CSS | 4.1.17 | Utility-first styling |
-| shadcn/ui | Latest | Pre-built components |
-| Lucide React | Latest | Icon library |
-| JSZip | 3.10.1 | Client-side ZIP creation |
+| Technology   | Version | Purpose                  |
+| ------------ | ------- | ------------------------ |
+| React        | 19.2.1  | UI library with hooks    |
+| TypeScript   | 5.9.3   | Type-safe JavaScript     |
+| Vite         | 7.2.7   | Build tool & dev server  |
+| Tailwind CSS | 4.1.17  | Utility-first styling    |
+| shadcn/ui    | Latest  | Pre-built components     |
+| Lucide React | Latest  | Icon library             |
+| JSZip        | 3.10.1  | Client-side ZIP creation |
 
 ### Backend
 
-| Technology | Version | Purpose |
-|------------|---------|---------|
-| Cloudflare Workers | Runtime | Edge compute platform |
-| Cloudflare D1 | Latest | SQLite-compatible database |
-| Cloudflare Access | Zero Trust | Enterprise authentication |
-| TypeScript | 5.9.3 | Type-safe backend code |
-| Wrangler | 4.58.0 | Deployment & local dev |
+| Technology         | Version    | Purpose                    |
+| ------------------ | ---------- | -------------------------- |
+| Cloudflare Workers | Runtime    | Edge compute platform      |
+| Cloudflare D1      | Latest     | SQLite-compatible database |
+| Cloudflare Access  | Zero Trust | Enterprise authentication  |
+| TypeScript         | 5.9.3      | Type-safe backend code     |
+| Wrangler           | 4.58.0     | Deployment & local dev     |
 
 ### Development Tools
 
-| Tool | Purpose |
-|------|---------|
-| ESLint | Code linting |
+| Tool     | Purpose         |
+| -------- | --------------- |
+| ESLint   | Code linting    |
 | Prettier | Code formatting |
-| esbuild | Fast bundling |
-| PostCSS | CSS processing |
+| esbuild  | Fast bundling   |
+| PostCSS  | CSS processing  |
 
 ## Project Structure
 
@@ -211,16 +211,19 @@ App.tsx
 D1 Manager uses React's built-in state management (hooks + context).
 
 **Local State (useState):**
+
 - Component-specific state
 - Form inputs
 - Dialog visibility
 - Loading states
 
 **Context State (useContext):**
+
 - Theme preferences (light/dark/system)
 - Persisted to localStorage
 
 **No Redux/MobX:**
+
 - App is simple enough for React state
 - Keeps bundle size small
 - Reduces complexity
@@ -230,14 +233,20 @@ D1 Manager uses React's built-in state management (hooks + context).
 Client-side routing without react-router:
 
 ```typescript
-type View = 
-  | { type: 'list' }
-  | { type: 'database'; databaseId: string; databaseName: string }
-  | { type: 'table'; databaseId: string; databaseName: string; tableName: string }
-  | { type: 'query'; databaseId: string; databaseName: string }
+type View =
+  | { type: "list" }
+  | { type: "database"; databaseId: string; databaseName: string }
+  | {
+      type: "table";
+      databaseId: string;
+      databaseName: string;
+      tableName: string;
+    }
+  | { type: "query"; databaseId: string; databaseName: string };
 ```
 
 State-based navigation:
+
 - `currentView` state determines which component to render
 - Back buttons update `currentView`
 - URL query params used for filters (e.g., `?filter_email=contains&filterValue_email=gmail`)
@@ -249,24 +258,25 @@ Centralized API service (`src/services/api.ts`):
 ```typescript
 class APIService {
   // Database operations
-  async listDatabases(): Promise<D1Database[]>
-  async createDatabase(name: string): Promise<D1Database>
-  async deleteDatabase(id: string): Promise<void>
-  
+  async listDatabases(): Promise<D1Database[]>;
+  async createDatabase(name: string): Promise<D1Database>;
+  async deleteDatabase(id: string): Promise<void>;
+
   // Table operations
-  async listTables(dbId: string): Promise<TableInfo[]>
-  async getTableData(dbId: string, tableName: string): Promise<QueryResult>
-  
+  async listTables(dbId: string): Promise<TableInfo[]>;
+  async getTableData(dbId: string, tableName: string): Promise<QueryResult>;
+
   // Query operations
-  async executeQuery(dbId: string, query: string): Promise<QueryResult>
-  
+  async executeQuery(dbId: string, query: string): Promise<QueryResult>;
+
   // ... more methods
 }
 
-export const api = new APIService()
+export const api = new APIService();
 ```
 
 **Features:**
+
 - Automatic authentication (cookies sent automatically)
 - Error handling with meaningful messages
 - Type-safe responses with TypeScript
@@ -277,28 +287,29 @@ export const api = new APIService()
 Three-mode theme system:
 
 ```typescript
-type Theme = 'light' | 'dark' | 'system'
+type Theme = "light" | "dark" | "system";
 ```
 
 **Implementation:**
+
 ```typescript
 // ThemeContext.tsx
 const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState<Theme>('system')
-  
+
   useEffect(() => {
     const root = window.document.documentElement
     root.classList.remove('light', 'dark')
-    
+
     if (theme === 'system') {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches 
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
         ? 'dark' : 'light'
       root.classList.add(systemTheme)
     } else {
       root.classList.add(theme)
     }
   }, [theme])
-  
+
   return <ThemeContext.Provider value={{ theme, setTheme }}>
     {children}
   </ThemeContext.Provider>
@@ -306,6 +317,7 @@ const ThemeProvider = ({ children }) => {
 ```
 
 **CSS Variables:**
+
 ```css
 :root {
   --background: 0 0% 100%;
@@ -331,12 +343,15 @@ export default {
     try {
       return await handleApiRequest(request, env);
     } catch (err) {
-      console.error('[Worker] Unhandled error:', err);
-      return new Response(JSON.stringify({ 
-        error: 'Internal Server Error'
-      }), { status: 500 });
+      console.error("[Worker] Unhandled error:", err);
+      return new Response(
+        JSON.stringify({
+          error: "Internal Server Error",
+        }),
+        { status: 500 },
+      );
     }
-  }
+  },
 };
 ```
 
@@ -365,11 +380,12 @@ export async function handleDatabaseRoutes(
   env: Env,
   url: URL,
   corsHeaders: Record<string, string>,
-  isLocalDev: boolean
-): Promise<Response>
+  isLocalDev: boolean,
+): Promise<Response>;
 ```
 
 **Routes:**
+
 - `databases.ts` - Database CRUD operations
 - `tables.ts` - Table operations + column management
 - `queries.ts` - Query execution + history
@@ -383,21 +399,21 @@ export async function handleDatabaseRoutes(
 ```typescript
 // worker/utils/auth.ts
 export async function validateAccessJWT(
-  request: Request, 
-  env: Env
+  request: Request,
+  env: Env,
 ): Promise<string | null> {
   // 1. Extract JWT from CF_Authorization cookie
   const jwt = extractJWT(request);
-  
+
   // 2. Fetch Cloudflare Access public keys
   const keys = await fetchAccessKeys(env.TEAM_DOMAIN);
-  
+
   // 3. Verify JWT signature using jose library
   const { payload } = await jwtVerify(jwt, keys, {
     issuer: env.TEAM_DOMAIN,
-    audience: env.POLICY_AUD
+    audience: env.POLICY_AUD,
   });
-  
+
   // 4. Return user email from payload
   return payload.email as string;
 }
@@ -408,30 +424,35 @@ export async function validateAccessJWT(
 Two types of D1 access:
 
 **1. Metadata Database (Worker Binding):**
+
 ```typescript
 // Direct access via binding
 const result = await env.DB.prepare(
-  'SELECT * FROM query_history WHERE database_id = ?'
-).bind(dbId).all();
+  "SELECT * FROM query_history WHERE database_id = ?",
+)
+  .bind(dbId)
+  .all();
 ```
 
 **2. User Databases (REST API):**
+
 ```typescript
 // HTTP requests to D1 REST API
 const response = await fetch(
   `https://api.cloudflare.com/client/v4/accounts/${env.ACCOUNT_ID}/d1/database/${dbId}/query`,
   {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Authorization': `Bearer ${env.API_KEY}`,
-      'Content-Type': 'application/json'
+      Authorization: `Bearer ${env.API_KEY}`,
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify({ sql: query })
-  }
+    body: JSON.stringify({ sql: query }),
+  },
 );
 ```
 
 **Why Two Methods:**
+
 - Metadata DB: Fast, direct access for app data
 - User DBs: Dynamic, any database via API
 
@@ -440,37 +461,46 @@ const response = await fetch(
 Layered error handling:
 
 **1. Route Level:**
+
 ```typescript
 try {
   // Route logic
 } catch (error) {
-  return new Response(JSON.stringify({
-    error: error.message,
-    success: false
-  }), {
-    status: 500,
-    headers: corsHeaders
-  });
+  return new Response(
+    JSON.stringify({
+      error: error.message,
+      success: false,
+    }),
+    {
+      status: 500,
+      headers: corsHeaders,
+    },
+  );
 }
 ```
 
 **2. Worker Level:**
+
 ```typescript
 export default {
   async fetch(request, env) {
     try {
       return await handleApiRequest(request, env);
     } catch (err) {
-      console.error('[Worker] Unhandled error:', err);
-      return new Response(JSON.stringify({ 
-        error: 'Internal Server Error'
-      }), { status: 500 });
+      console.error("[Worker] Unhandled error:", err);
+      return new Response(
+        JSON.stringify({
+          error: "Internal Server Error",
+        }),
+        { status: 500 },
+      );
     }
-  }
+  },
 };
 ```
 
 **3. Frontend Level:**
+
 ```typescript
 try {
   const result = await api.someOperation();
@@ -484,18 +514,20 @@ try {
 ```typescript
 // worker/utils/cors.ts
 export function getCorsHeaders(request: Request): Record<string, string> {
-  const origin = request.headers.get('Origin');
+  const origin = request.headers.get("Origin");
   const allowedOrigins = [
-    'http://localhost:5173',
-    'http://localhost:8787',
+    "http://localhost:5173",
+    "http://localhost:8787",
     // Production origin determined dynamically
   ];
-  
+
   return {
-    'Access-Control-Allow-Origin': allowedOrigins.includes(origin) ? origin : '',
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-    'Access-Control-Allow-Credentials': 'true',
+    "Access-Control-Allow-Origin": allowedOrigins.includes(origin)
+      ? origin
+      : "",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Allow-Credentials": "true",
   };
 }
 ```
@@ -546,7 +578,7 @@ Frontend (App.tsx):
 Frontend (TableView.tsx):
   Filter inputs update URL params
     → ?filter_email=contains&filterValue_email=gmail
-  
+
   useEffect watches URL params
     → Detect change
     → Call loadTableData()
@@ -586,10 +618,10 @@ class APIService {
   }
 }
 
-export const api = new APIService()
+export const api = new APIService();
 
 // Usage in components
-import { api } from './services/api'
+import { api } from "./services/api";
 ```
 
 ### 2. Context Pattern
@@ -613,9 +645,9 @@ Reusable logic extraction:
 ```typescript
 // useTheme.ts
 export function useTheme() {
-  const context = useContext(ThemeContext)
-  if (!context) throw new Error('useTheme must be used within ThemeProvider')
-  return context
+  const context = useContext(ThemeContext);
+  if (!context) throw new Error("useTheme must be used within ThemeProvider");
+  return context;
 }
 ```
 
@@ -641,10 +673,13 @@ Graceful error handling:
 try {
   return await handleApiRequest(request, env);
 } catch (err) {
-  console.error('[Worker] Unhandled error:', err);
-  return new Response(JSON.stringify({ 
-    error: 'Internal Server Error'
-  }), { status: 500 });
+  console.error("[Worker] Unhandled error:", err);
+  return new Response(
+    JSON.stringify({
+      error: "Internal Server Error",
+    }),
+    { status: 500 },
+  );
 }
 ```
 
@@ -740,4 +775,3 @@ Layer 3: Authorization (future enhancement)
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

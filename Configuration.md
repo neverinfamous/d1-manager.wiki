@@ -21,20 +21,22 @@ cp .env.example .env
 
 ### Frontend Variables
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `VITE_WORKER_API` | Worker API URL | `window.location.origin` | No |
+| Variable          | Description    | Default                  | Required |
+| ----------------- | -------------- | ------------------------ | -------- |
+| `VITE_WORKER_API` | Worker API URL | `window.location.origin` | No       |
 
 #### VITE_WORKER_API
 
 Specifies where the frontend sends API requests.
 
 **Local Development:**
+
 ```env
 VITE_WORKER_API=http://localhost:8787
 ```
 
 **Production:**
+
 ```env
 # Comment out or remove this line
 # VITE_WORKER_API=http://localhost:8787
@@ -48,10 +50,10 @@ VITE_WORKER_API=http://localhost:8787
 
 D1 Manager uses two Wrangler config files:
 
-| File | Purpose |
-|------|---------|
-| `wrangler.toml` | Production configuration (committed to repo) |
-| `wrangler.dev.toml` | Local development configuration |
+| File                | Purpose                                      |
+| ------------------- | -------------------------------------------- |
+| `wrangler.toml`     | Production configuration (committed to repo) |
+| `wrangler.dev.toml` | Local development configuration              |
 
 ### wrangler.toml (Production)
 
@@ -100,27 +102,32 @@ enabled = true
 #### Configuration Options
 
 **name** - Worker name (must be unique in your account)
+
 ```toml
 name = "d1-manager"
 ```
 
 **main** - Entry point file
+
 ```toml
 main = "worker/index.ts"
 ```
 
 **compatibility_date** - Cloudflare Workers runtime version
+
 ```toml
 compatibility_date = "2024-10-15"
 ```
 
 **workers_dev** - Enable/disable workers.dev subdomain
+
 ```toml
 workers_dev = false  # Disable for production
 workers_dev = true   # Enable for testing
 ```
 
 **assets** - Frontend asset serving
+
 ```toml
 [assets]
 directory = "dist"      # Build output directory
@@ -128,6 +135,7 @@ binding = "ASSETS"      # Binding name in Worker code
 ```
 
 **routes** - Custom domain routing
+
 ```toml
 [[routes]]
 pattern = "d1.yourdomain.com/*"     # URL pattern
@@ -137,6 +145,7 @@ zone_name = "yourdomain.com"         # Cloudflare zone
 > Multiple routes can be defined for multiple domains.
 
 **d1_databases** - D1 database bindings
+
 ```toml
 [[d1_databases]]
 binding = "DB"                                    # Binding name
@@ -145,6 +154,7 @@ database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxx"  # Database UUID
 ```
 
 **r2_buckets** - R2 storage for backups (optional)
+
 ```toml
 [[r2_buckets]]
 binding = "BACKUP_BUCKET"                         # Binding name
@@ -152,6 +162,7 @@ bucket_name = "d1-manager-backups"                # R2 bucket name
 ```
 
 **durable_objects** - Async backup processing (required if using R2)
+
 ```toml
 [[durable_objects.bindings]]
 name = "BACKUP_DO"
@@ -164,6 +175,7 @@ new_classes = ["BackupDO"]
 ```
 
 **observability** - Logging and monitoring
+
 ```toml
 [observability]
 enabled = true  # Enable Worker analytics
@@ -188,12 +200,12 @@ Secrets are encrypted environment variables stored securely in Cloudflare.
 
 ### Required Secrets (Production)
 
-| Secret | Description | How to Get |
-|--------|-------------|------------|
-| `ACCOUNT_ID` | Cloudflare Account ID | Dashboard URL |
-| `API_KEY` | Cloudflare API Token | API Tokens page |
-| `TEAM_DOMAIN` | Cloudflare Access Team Domain | Zero Trust dashboard |
-| `POLICY_AUD` | Application Audience Tag | Access Application settings |
+| Secret        | Description                   | How to Get                  |
+| ------------- | ----------------------------- | --------------------------- |
+| `ACCOUNT_ID`  | Cloudflare Account ID         | Dashboard URL               |
+| `API_KEY`     | Cloudflare API Token          | API Tokens page             |
+| `TEAM_DOMAIN` | Cloudflare Access Team Domain | Zero Trust dashboard        |
+| `POLICY_AUD`  | Application Audience Tag      | Access Application settings |
 
 ### Setting Secrets
 
@@ -212,6 +224,7 @@ npx wrangler secret put POLICY_AUD
 #### ACCOUNT_ID
 
 Found in the Cloudflare dashboard URL:
+
 ```
 https://dash.cloudflare.com/YOUR_ACCOUNT_ID
                            ^^^^^^^^^^^^^^^^
@@ -233,6 +246,7 @@ Or go to: Workers & Pages → Overview → Account ID
 #### TEAM_DOMAIN
 
 Your Cloudflare Zero Trust team domain:
+
 ```
 https://yourteam.cloudflareaccess.com
 ```
@@ -250,6 +264,7 @@ Application Audience Tag from Cloudflare Access:
 3. Copy the **Application Audience (AUD)** tag
 
 Example:
+
 ```
 a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6
 ```
@@ -298,6 +313,7 @@ database_id = "YOUR_DATABASE_ID_FROM_CREATE_COMMAND"
 ### Protected System Database
 
 The `d1-manager-metadata` database is automatically protected from:
+
 - Deletion
 - Renaming
 - Export
@@ -315,8 +331,8 @@ In `worker/utils/cors.ts`, localhost is automatically allowed:
 
 ```typescript
 const allowedOrigins = [
-  'http://localhost:5173',  // Vite dev server
-  'http://localhost:8787',  // Wrangler dev
+  "http://localhost:5173", // Vite dev server
+  "http://localhost:8787", // Wrangler dev
 ];
 ```
 
@@ -342,6 +358,7 @@ npm run dev -- --port 3000
 ```
 
 Update `.env`:
+
 ```env
 VITE_WORKER_API=http://localhost:8787
 ```
@@ -353,6 +370,7 @@ npx wrangler dev --config wrangler.dev.toml --local --port 8788
 ```
 
 Update `.env`:
+
 ```env
 VITE_WORKER_API=http://localhost:8788
 ```
@@ -384,7 +402,7 @@ export default defineConfig({
     strictPort: false,
   },
   build: {
-    outDir: 'dist',
+    outDir: "dist",
     sourcemap: true,
   },
 });
@@ -432,6 +450,7 @@ npx wrangler deploy --dry-run
 **Cause:** Missing or incorrect `ACCOUNT_ID` or `API_KEY`
 
 **Fix:**
+
 ```bash
 npx wrangler secret list  # Check secrets are set
 npx wrangler secret put ACCOUNT_ID
@@ -443,6 +462,7 @@ npx wrangler secret put API_KEY
 **Cause:** Incorrect `TEAM_DOMAIN` or `POLICY_AUD`
 
 **Fix:**
+
 ```bash
 npx wrangler secret put TEAM_DOMAIN
 npx wrangler secret put POLICY_AUD
@@ -453,11 +473,13 @@ npx wrangler secret put POLICY_AUD
 **Cause:** `VITE_WORKER_API` is set to localhost
 
 **Fix:** Remove or comment out in `.env`:
+
 ```env
 # VITE_WORKER_API=http://localhost:8787
 ```
 
 Then rebuild:
+
 ```bash
 npm run build
 npx wrangler deploy
@@ -466,18 +488,21 @@ npx wrangler deploy
 ## Environment-Specific Tips
 
 ### Local Development
+
 - Keep `VITE_WORKER_API=http://localhost:8787` in `.env`
 - Use `wrangler.dev.toml` for Worker
 - No secrets required
 - Mock data automatically enabled
 
 ### Production
+
 - Remove or comment out `VITE_WORKER_API`
 - Use `wrangler.toml` (not tracked in git)
 - Set all required secrets
 - Real Cloudflare D1 data
 
 ### Staging/Testing
+
 - Create `wrangler.staging.toml`
 - Use separate D1 database for staging
 - Set separate secrets with `--env staging`
@@ -501,4 +526,3 @@ npx wrangler deploy
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

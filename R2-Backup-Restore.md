@@ -19,15 +19,15 @@ D1 Manager supports backing up your databases to Cloudflare R2 object storage, p
 
 D1 Manager offers two complementary backup systems, both accessible from the **Backup & Restore Hub**:
 
-| Feature | R2 Backups | Quick Restore (Undo) |
-|---------|------------|---------------------|
-| **Purpose** | Full database recovery | Recover from accidental deletions |
-| **Scope** | Entire database | Individual tables, columns, rows |
-| **Storage** | R2 cloud storage | Metadata database (D1) |
-| **Retention** | Unlimited (depends on R2 storage) | Last 10 operations per database |
-| **Best For** | Disaster recovery, point-in-time restores | "Oops" moments, quick recovery |
-| **Creation** | Manual or before specific operations | Automatic on destructive operations |
-| **FTS5 Support** | No (D1 export API limitation) | Yes |
+| Feature          | R2 Backups                                | Quick Restore (Undo)                |
+| ---------------- | ----------------------------------------- | ----------------------------------- |
+| **Purpose**      | Full database recovery                    | Recover from accidental deletions   |
+| **Scope**        | Entire database                           | Individual tables, columns, rows    |
+| **Storage**      | R2 cloud storage                          | Metadata database (D1)              |
+| **Retention**    | Unlimited (depends on R2 storage)         | Last 10 operations per database     |
+| **Best For**     | Disaster recovery, point-in-time restores | "Oops" moments, quick recovery      |
+| **Creation**     | Manual or before specific operations      | Automatic on destructive operations |
+| **FTS5 Support** | No (D1 export API limitation)             | Yes                                 |
 
 **Recommendation**: Use R2 Backups for critical data protection and Quick Restore for recent mistakes.
 
@@ -93,11 +93,13 @@ Each database card (full backups) and table card (table-only backups) includes R
 ```
 
 **Backup to R2:**
+
 1. Click the cloud upload icon (☁️) on any database card (database backups) or table card (table backups)
 2. A progress dialog shows the backup status
 3. Once complete, the backup is stored in R2 with a source tag (e.g., Manual, Before Rename, Before Delete) and backup type (Database/Table)
 
 **Restore from R2:**
+
 1. Click the cloud download icon (⬇️) on any database or table card, OR
 2. Click the Backup & Restore button in the header and switch to the "R2 Backups" tab
 3. Select a backup from the list
@@ -118,6 +120,7 @@ The unified hub provides access to both Quick Restore and R2 Backups in one dial
    - Backup counts per database; orphaned backups section for deleted databases
 
 **Multi-Select Operations:**
+
 - Click the checkbox on each backup to select it
 - Use "Select All" to select all backups at once
 - With items selected, use the bulk action buttons:
@@ -205,25 +208,25 @@ backups/
 
 Each backup includes metadata:
 
-| Field | Description |
-|-------|-------------|
-| `databaseId` | UUID of the database |
-| `databaseName` | Name of the database |
-| `source` | What triggered the backup (see below) |
-| `timestamp` | Unix timestamp of backup creation |
-| `size` | Size of the backup in bytes |
-| `userEmail` | Email of user who created backup |
+| Field          | Description                           |
+| -------------- | ------------------------------------- |
+| `databaseId`   | UUID of the database                  |
+| `databaseName` | Name of the database                  |
+| `source`       | What triggered the backup (see below) |
+| `timestamp`    | Unix timestamp of backup creation     |
+| `size`         | Size of the backup in bytes           |
+| `userEmail`    | Email of user who created backup      |
 
 ### Backup Sources
 
 Backups are tagged with their source:
 
-| Source | Description |
-|--------|-------------|
-| `manual` | User-initiated backup from database card |
-| `rename_database` | Pre-rename backup |
-| `strict_mode` | Pre-STRICT mode conversion backup |
-| `fts5_convert` | Pre-FTS5 conversion backup |
+| Source            | Description                              |
+| ----------------- | ---------------------------------------- |
+| `manual`          | User-initiated backup from database card |
+| `rename_database` | Pre-rename backup                        |
+| `strict_mode`     | Pre-STRICT mode conversion backup        |
+| `fts5_convert`    | Pre-FTS5 conversion backup               |
 
 ## Viewing Backups
 
@@ -267,11 +270,11 @@ All R2 backup and restore operations are tracked in Job History:
 
 ### Job Types
 
-| Job Type | Description |
-|----------|-------------|
-| `r2_backup` | Full database backup to R2 |
-| `r2_table_backup` | Single table backup to R2 |
-| `r2_restore` | Database restore from R2 |
+| Job Type          | Description                |
+| ----------------- | -------------------------- |
+| `r2_backup`       | Full database backup to R2 |
+| `r2_table_backup` | Single table backup to R2  |
+| `r2_restore`      | Database restore from R2   |
 
 ## Limitations
 
@@ -288,6 +291,7 @@ This is a Cloudflare D1 API limitation - the export API does not support virtual
 ### Large Databases
 
 For very large databases:
+
 - Backup may take several minutes
 - Progress is shown in real-time
 - Job can be monitored in Job History
@@ -302,6 +306,7 @@ GET /api/r2-backup/:databaseId/list
 ```
 
 Response:
+
 ```json
 {
   "success": true,
@@ -341,6 +346,7 @@ Content-Type: application/json
 ```
 
 Response:
+
 ```json
 {
   "success": true,
@@ -360,6 +366,7 @@ Content-Type: application/json
 ```
 
 Response:
+
 ```json
 {
   "success": true,
@@ -385,6 +392,7 @@ Content-Type: application/json
 ```
 
 Response:
+
 ```json
 {
   "success": true,
@@ -402,6 +410,7 @@ Response:
 **Cause:** Missing R2 bucket or Durable Object binding
 
 **Solution:**
+
 1. Verify `wrangler.toml` has R2 bucket and DO bindings
 2. Ensure the R2 bucket exists: `npx wrangler r2 bucket list`
 3. Redeploy: `npx wrangler deploy`
@@ -411,6 +420,7 @@ Response:
 **Cause:** Backup was deleted or path is incorrect
 
 **Solution:**
+
 1. List backups for the database to see available options
 2. Check R2 bucket contents: `npx wrangler r2 object list d1-manager-backups`
 
@@ -419,6 +429,7 @@ Response:
 **Cause:** D1 Import API error
 
 **Solution:**
+
 1. Verify the backup file is valid SQL
 2. Check D1 quota limits
 3. Try a smaller backup first
@@ -428,6 +439,7 @@ Response:
 **Cause:** Durable Object not executing
 
 **Solution:**
+
 1. Check Worker logs: `npx wrangler tail`
 2. Verify DO migration is applied
 3. Redeploy with `npx wrangler deploy`
@@ -450,4 +462,3 @@ Response:
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

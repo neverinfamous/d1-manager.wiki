@@ -39,6 +39,7 @@ wrangler login
 This opens a browser for authentication. Grant access when prompted.
 
 **Verify authentication:**
+
 ```bash
 wrangler whoami
 ```
@@ -75,6 +76,7 @@ enabled = true
 ```
 
 **Configuration Notes:**
+
 - Replace `d1.yourdomain.com` with your domain
 - Replace `yourdomain.com` with your zone name
 - Leave `database_id` empty for now (filled in Step 4)
@@ -89,6 +91,7 @@ wrangler d1 create d1-manager-metadata
 ```
 
 **Output:**
+
 ```
 ✅ Successfully created DB 'd1-manager-metadata'!
 
@@ -114,6 +117,7 @@ wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
 ```
 
 **Verify:**
+
 ```bash
 wrangler d1 execute d1-manager-metadata --remote --command="SELECT name FROM sqlite_master WHERE type='table';"
 ```
@@ -155,6 +159,7 @@ new_classes = ["BackupDO"]
 See [[Authentication Setup]] for complete instructions.
 
 **Quick checklist:**
+
 - ✅ Identity provider configured (GitHub, Google, etc.)
 - ✅ Access application created
 - ✅ Policies configured
@@ -184,11 +189,13 @@ wrangler secret put POLICY_AUD
 ```
 
 **Find your Account ID:**
+
 ```
 Dashboard URL: https://dash.cloudflare.com/YOUR_ACCOUNT_ID
 ```
 
 **Create API Token:**
+
 1. Go to [API Tokens](https://dash.cloudflare.com/profile/api-tokens)
 2. Click **Create Token** → **Create Custom Token**
 3. Name: `D1-Manager-Token`
@@ -197,6 +204,7 @@ Dashboard URL: https://dash.cloudflare.com/YOUR_ACCOUNT_ID
 6. Copy the token (shown only once)
 
 **Verify secrets:**
+
 ```bash
 wrangler secret list
 ```
@@ -225,6 +233,7 @@ npm run build
 ```
 
 **Output:**
+
 ```
 vite v7.1.12 building for production...
 ✓ 1234 modules transformed.
@@ -235,6 +244,7 @@ dist/assets/index-CNIKIAND.js   456.78 kB │ gzip: 123.45 kB
 ```
 
 **Verify build:**
+
 ```bash
 ls -lh dist/
 ```
@@ -247,6 +257,7 @@ wrangler deploy
 ```
 
 **Output:**
+
 ```
 Total Upload: 512.34 KiB / gzip: 145.67 KiB
 Uploaded d1-manager (1.23 sec)
@@ -301,6 +312,7 @@ Cloudflare automatically creates the DNS record.
 If using external DNS:
 
 1. **Create CNAME record:**
+
 ```
 Type: CNAME
 Name: d1
@@ -342,12 +354,14 @@ zone_name = "example.com"
 Create separate configs for different environments:
 
 **wrangler.production.toml:**
+
 ```toml
 name = "d1-manager-prod"
 # ... production config
 ```
 
 **wrangler.staging.toml:**
+
 ```toml
 name = "d1-manager-staging"
 # ... staging config
@@ -449,7 +463,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: "22"
       - run: npm install
       - run: npm run build
       - uses: cloudflare/wrangler-action@v3
@@ -462,11 +476,13 @@ jobs:
 ### Worker Analytics
 
 View in Cloudflare Dashboard:
+
 1. Go to **Workers & Pages**
 2. Select your Worker
 3. Click **Analytics**
 
 **Metrics:**
+
 - Request count
 - Error rate
 - CPU time
@@ -504,12 +520,15 @@ export default {
     try {
       return await handleApiRequest(request, env);
     } catch (err) {
-      console.error('[Worker] Unhandled error:', err);
-      return new Response(JSON.stringify({ 
-        error: 'Internal Server Error'
-      }), { status: 500 });
+      console.error("[Worker] Unhandled error:", err);
+      return new Response(
+        JSON.stringify({
+          error: "Internal Server Error",
+        }),
+        { status: 500 },
+      );
     }
-  }
+  },
 };
 ```
 
@@ -532,16 +551,19 @@ Monitor authentication in Cloudflare Zero Trust:
 ### Cloudflare Workers Limits
 
 **Free Plan:**
+
 - 100,000 requests/day
 - 10ms CPU time per request
 - No D1 limits
 
 **Paid Plan ($5/month):**
+
 - Unlimited requests
 - 50ms CPU time per request
 - Pay-as-you-go for extra CPU
 
 **D1 Limits (as of 2024):**
+
 - 10GB storage per database
 - 5GB reads/day (free)
 - 100,000 writes/day (free)
@@ -603,14 +625,16 @@ Add CSP headers in Worker:
 
 ```typescript
 // worker/utils/cors.ts
-headers.set('Content-Security-Policy', 
-  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';"
+headers.set(
+  "Content-Security-Policy",
+  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';",
 );
 ```
 
 ### 2. API Token Permissions
 
 Use minimal permissions:
+
 - ✅ **Account → D1 → Edit**
 - ❌ Not Global API Key
 
@@ -642,6 +666,7 @@ Exclude: Country is in [blocked countries]
 **Cause:** Build errors or missing configuration
 
 **Solution:**
+
 ```bash
 # Check build
 npm run build
@@ -655,6 +680,7 @@ wrangler validate
 **Cause:** Not logged in to Wrangler
 
 **Solution:**
+
 ```bash
 wrangler logout
 wrangler login
@@ -665,6 +691,7 @@ wrangler login
 **Cause:** D1 database not created or wrong ID
 
 **Solution:**
+
 ```bash
 # List databases
 wrangler d1 list
@@ -677,6 +704,7 @@ wrangler d1 list
 **Cause:** Missing or incorrect secrets
 
 **Solution:**
+
 ```bash
 # Verify secrets
 wrangler secret list
@@ -691,6 +719,7 @@ wrangler secret put API_KEY
 **Cause:** Frontend still configured for local dev
 
 **Solution:**
+
 ```bash
 # Edit .env - comment out VITE_WORKER_API
 # Rebuild and redeploy
@@ -723,6 +752,7 @@ wrangler deploy
 ### Zero-Downtime Updates
 
 Cloudflare Workers deployments are atomic:
+
 - New version uploaded
 - Traffic switches instantly
 - No downtime
@@ -744,11 +774,13 @@ wrangler rollback
 ### Cloudflare Workers
 
 **Free Tier:**
+
 - Workers: 100,000 requests/day
 - D1: 5GB reads, 100,000 writes/day
 - **Cost:** $0
 
 **Paid Plan ($5/month):**
+
 - Workers: Unlimited requests, 10M CPU ms
 - D1: Included storage, pay for additional I/O
 - **Cost:** $5-10/month for typical usage
@@ -760,10 +792,12 @@ wrangler rollback
 ### Cloudflare Access
 
 **Free Tier:**
+
 - Up to 50 users
 - **Cost:** $0
 
 **Teams Plan ($7/user/month):**
+
 - Unlimited users
 - Advanced features
 
@@ -778,4 +812,3 @@ wrangler rollback
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

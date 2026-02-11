@@ -3,6 +3,7 @@
 Scheduled backups allow you to automatically backup your D1 databases to R2 storage on a daily, weekly, or monthly schedule. Backups run automatically via Cloudflare Workers cron triggers.
 
 **Key capabilities:**
+
 - Configure per-database schedules (daily/weekly/monthly) with specific hour and day selection
 - See **next run**, **last run time**, and **last status** directly in the Schedule tab
 - Enable/disable schedules without deleting them
@@ -38,11 +39,11 @@ The cron trigger runs hourly to check for and execute any due scheduled backups.
 
 ### Schedule Options
 
-| Frequency | Description | Additional Settings |
-|-----------|-------------|---------------------|
-| Daily | Runs every day at the specified hour | Hour only |
-| Weekly | Runs once per week on the specified day | Day of week + Hour |
-| Monthly | Runs once per month on the specified day | Day of month (1-28) + Hour |
+| Frequency | Description                              | Additional Settings        |
+| --------- | ---------------------------------------- | -------------------------- |
+| Daily     | Runs every day at the specified hour     | Hour only                  |
+| Weekly    | Runs once per week on the specified day  | Day of week + Hour         |
+| Monthly   | Runs once per month on the specified day | Day of month (1-28) + Hour |
 
 **Note:** Monthly schedules are limited to days 1-28 to ensure the backup runs in all months (avoiding issues with February, etc.).
 
@@ -51,6 +52,7 @@ The cron trigger runs hourly to check for and execute any due scheduled backups.
 ### Viewing Schedule Status
 
 Each scheduled backup shows:
+
 - **Next Run**: When the backup will next execute
 - **Last Run**: When the backup last ran
 - **Last Status**: Success or Failed
@@ -99,6 +101,7 @@ The D1 Manager worker includes a `scheduled()` handler that runs on each cron tr
 ### Job History
 
 All scheduled backups are recorded in Job History with:
+
 - **Operation Type**: `Scheduled Backup`
 - **Status**: Completed or Failed
 - **Metadata**: Database name, schedule type, scheduled time, next run
@@ -108,6 +111,7 @@ View job history from the **Job History** dialog to see all scheduled backup exe
 ### Backup Storage
 
 Scheduled backups are stored in R2 with the source type `scheduled`. They appear in the **R2 Backups** tab alongside manual backups and can be:
+
 - Downloaded to your local machine
 - Restored to the database
 - Deleted when no longer needed
@@ -124,11 +128,13 @@ Scheduled backups are stored in R2 with the source type `scheduled`. They appear
 ### Backup Failed
 
 Check Job History for error details:
+
 1. Open **Job History** from the header
 2. Filter by operation type `scheduled_backup` and status `failed`
 3. Review the error message for details
 
 Common failure reasons:
+
 - D1 export API timeout (database too large)
 - FTS5 tables present (cannot export with FTS5)
 - R2 bucket access issues
@@ -136,6 +142,7 @@ Common failure reasons:
 ### Overdue Backups
 
 If a backup shows as "overdue" (past scheduled time but hasn't run), this typically means:
+
 - The cron trigger hasn't fired yet (wait for the next hour)
 - The worker isn't deployed with the cron trigger
 - A previous backup is still in progress
@@ -165,6 +172,7 @@ POST /api/scheduled-backups
 ```
 
 Request body:
+
 ```json
 {
   "database_id": "uuid",
@@ -214,4 +222,3 @@ CREATE TABLE scheduled_backups (
 ```
 
 This table is created by migration `005_add_scheduled_backups.sql`. If upgrading, click the upgrade banner in the app to apply the migration automatically.
-

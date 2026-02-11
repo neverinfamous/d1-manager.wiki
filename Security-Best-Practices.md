@@ -7,6 +7,7 @@ Secure your D1 Database Manager deployment and protect your data.
 D1 Manager includes multiple security layers by default, but proper configuration and deployment practices are essential for production security.
 
 **Security Features:**
+
 - 🔐 Cloudflare Access (Zero Trust) authentication
 - 🛡️ JWT validation on every request
 - 🔒 SQL injection protection
@@ -40,6 +41,7 @@ Permissions:
 ```
 
 **Store securely:**
+
 ```bash
 # Use Wrangler secrets (encrypted)
 npx wrangler secret put API_KEY
@@ -56,11 +58,12 @@ npx wrangler secret put API_KEY
 // Every request validates JWT
 const userEmail = await validateAccessJWT(request, env);
 if (!userEmail) {
-  return new Response('Unauthorized', { status: 401 });
+  return new Response("Unauthorized", { status: 401 });
 }
 ```
 
 **Validation checks:**
+
 - Signature validity
 - Token not expired
 - Correct issuer (TEAM_DOMAIN)
@@ -73,12 +76,14 @@ if (!userEmail) {
 **Always use HTTPS in production:**
 
 ✅ **Good:**
+
 ```
 https://d1.yourdomain.com
 https://d1-manager.workers.dev
 ```
 
 ❌ **Bad:**
+
 ```
 http://d1.yourdomain.com  # Unencrypted!
 ```
@@ -98,6 +103,7 @@ const allowedOrigins = [
 ```
 
 **Never use:**
+
 ```typescript
 // ❌ DON'T DO THIS
 'Access-Control-Allow-Origin': '*'  # Allows any origin!
@@ -106,6 +112,7 @@ const allowedOrigins = [
 ### Firewall Rules
 
 **Cloudflare Firewall:**
+
 - Block suspicious IPs
 - Rate limiting
 - Bot protection
@@ -118,13 +125,16 @@ const allowedOrigins = [
 **Always use parameterized queries:**
 
 ✅ **Safe:**
+
 ```typescript
-const result = await db.prepare(
-  'SELECT * FROM users WHERE email = ?'
-).bind(userEmail).all();
+const result = await db
+  .prepare("SELECT * FROM users WHERE email = ?")
+  .bind(userEmail)
+  .all();
 ```
 
 ❌ **Unsafe:**
+
 ```typescript
 const query = `SELECT * FROM users WHERE email = '${userEmail}'`;
 const result = await db.prepare(query).all();
@@ -137,9 +147,11 @@ const result = await db.prepare(query).all();
 ```typescript
 // Database names
 function isValidDatabaseName(name: string): boolean {
-  return /^[a-z0-9-]{3,63}$/.test(name) 
-    && !name.startsWith('-') 
-    && !name.endsWith('-');
+  return (
+    /^[a-z0-9-]{3,63}$/.test(name) &&
+    !name.startsWith("-") &&
+    !name.endsWith("-")
+  );
 }
 
 // Table names
@@ -171,12 +183,12 @@ function isValidColumnName(name: string): boolean {
 
 ```typescript
 // ❌ Bad
-console.log('User password:', password);
-console.log('API Key:', env.API_KEY);
+console.log("User password:", password);
+console.log("API Key:", env.API_KEY);
 
 // ✅ Good
-console.log('User authenticated:', userEmail);
-console.log('API call successful');
+console.log("User authenticated:", userEmail);
+console.log("API call successful");
 ```
 
 ## Access Control
@@ -194,6 +206,7 @@ npx wrangler secret put POLICY_AUD
 ```
 
 **Never:**
+
 - Commit secrets to git
 - Commit wrangler.toml (secrets are set via wrangler CLI)
 - Log secrets
@@ -202,6 +215,7 @@ npx wrangler secret put POLICY_AUD
 ### D1 Permissions
 
 **API token needs:**
+
 - **D1 Edit** permission (for full functionality)
 - **Not** Global API Key
 - **Not** Read-only (won't work for creates/updates)
@@ -211,12 +225,14 @@ npx wrangler secret put POLICY_AUD
 **Grant minimum necessary access:**
 
 ✅ **Good:**
+
 ```
 API Token: D1 Edit (specific permission)
 Access Policy: GitHub org members only
 ```
 
 ❌ **Bad:**
+
 ```
 API Token: Global API Key (all permissions)
 Access Policy: Anyone with link
@@ -227,6 +243,7 @@ Access Policy: Anyone with link
 ### Environment Variables
 
 **Production .env:**
+
 ```env
 # Don't set VITE_WORKER_API in production
 # Let it use window.location.origin
@@ -250,6 +267,7 @@ routes = [...]
 ```
 
 **Use .gitignore:**
+
 ```
 wrangler.toml
 .env
@@ -257,6 +275,7 @@ wrangler.toml
 ```
 
 **Provide examples:**
+
 ```
 .env.example
 ```
@@ -264,25 +283,28 @@ wrangler.toml
 ### Workers Security
 
 **Enable strict mode:**
+
 ```typescript
-'use strict';
+"use strict";
 ```
 
 **Validate all inputs:**
+
 ```typescript
-if (!dbId || typeof dbId !== 'string') {
-  return new Response('Invalid database ID', { status: 400 });
+if (!dbId || typeof dbId !== "string") {
+  return new Response("Invalid database ID", { status: 400 });
 }
 ```
 
 **Handle errors securely:**
+
 ```typescript
 try {
   // Operation
 } catch (error) {
   // Don't expose internal errors
-  console.error('[Internal]:', error);
-  return new Response('Operation failed', { status: 500 });
+  console.error("[Internal]:", error);
+  return new Response("Operation failed", { status: 500 });
 }
 ```
 
@@ -306,6 +328,7 @@ CREATE TABLE query_history (
 ```
 
 **Track:**
+
 - Who executed queries
 - When queries ran
 - What queries executed
@@ -314,12 +337,14 @@ CREATE TABLE query_history (
 ### Access Logs
 
 **Cloudflare Analytics:**
+
 - Request counts
 - Status codes
 - Geographic distribution
 - Error rates
 
 **Cloudflare Access Logs:**
+
 - Authentication attempts
 - Successful logins
 - Failed logins
@@ -328,6 +353,7 @@ CREATE TABLE query_history (
 ### Monitoring Alerts
 
 **Set up alerts for:**
+
 - High error rates
 - Unusual query patterns
 - Failed authentication attempts
@@ -338,12 +364,14 @@ CREATE TABLE query_history (
 ### XSS (Cross-Site Scripting)
 
 **Protection:**
+
 - React auto-escapes content
 - Avoid `dangerouslySetInnerHTML`
 - Validate user input
 - Use Content Security Policy
 
 **CSP Headers:**
+
 ```typescript
 'Content-Security-Policy': "default-src 'self'; script-src 'self'"
 ```
@@ -351,6 +379,7 @@ CREATE TABLE query_history (
 ### CSRF (Cross-Site Request Forgery)
 
 **Protection:**
+
 - CORS restrictions
 - SameSite cookies
 - Cloudflare Access validation
@@ -358,6 +387,7 @@ CREATE TABLE query_history (
 ### Clickjacking
 
 **Protection:**
+
 ```typescript
 'X-Frame-Options': 'DENY'
 'Content-Security-Policy': "frame-ancestors 'none'"
@@ -366,6 +396,7 @@ CREATE TABLE query_history (
 ### Information Disclosure
 
 **Avoid:**
+
 - Stack traces in production
 - Detailed error messages to users
 - Version information in headers
@@ -378,10 +409,12 @@ D1 Manager automatically protects system metadata databases from user access to 
 ### Pattern-Based Protection
 
 **Automatically protected databases:**
+
 - Any database name ending with `-metadata` or `-metadata-dev`
 - Examples: `d1-manager-metadata`, `kv-manager-metadata`, `app-metadata`
 
 **Protection scope:**
+
 - Hidden from database list
 - Blocked table operations
 - Blocked query execution
@@ -391,6 +424,7 @@ D1 Manager automatically protects system metadata databases from user access to 
 ### Why This Matters
 
 **Cross-application safety:**
+
 ```
 Demo Site Example:
 ├── d1.adamic.tech (D1 Manager)
@@ -401,11 +435,13 @@ Demo Site Example:
 ```
 
 **Without protection:**
+
 - Users could view/edit KV Manager's metadata
 - Deleting tables would break KV Manager
 - Corrupted data causes application failures
 
 **With protection:**
+
 - Metadata databases invisible to users
 - Operations return 403 Forbidden
 - Applications remain functional and isolated
@@ -425,6 +461,7 @@ if (!isLocalDev) {
 ```
 
 **Local development:**
+
 - Protection bypassed for localhost
 - Allows testing without restrictions
 - Mock data used when credentials absent
@@ -432,6 +469,7 @@ if (!isLocalDev) {
 ### Best Practices
 
 **Naming conventions:**
+
 ```bash
 # ✅ Good (automatically protected)
 app-name-metadata
@@ -443,6 +481,7 @@ app-metadata-backup
 ```
 
 **For custom applications:**
+
 - Use the `-metadata` suffix for system databases
 - Benefits from automatic protection
 - Works with the D1 Manager ecosystem
@@ -452,6 +491,7 @@ app-metadata-backup
 ### At Rest
 
 **D1 data security:**
+
 - Encrypted at rest by Cloudflare
 - Automatic backups
 - Geographic replication
@@ -460,6 +500,7 @@ app-metadata-backup
 ### In Transit
 
 **HTTPS everywhere:**
+
 - Client → Cloudflare (TLS 1.3)
 - Cloudflare → Worker (encrypted)
 - Worker → D1 (encrypted internal)
@@ -474,6 +515,7 @@ npm run backup  # Or manual export via UI
 ```
 
 **Store securely:**
+
 - Encrypted storage
 - Access-controlled
 - Regular testing
@@ -494,12 +536,14 @@ npm run backup  # Or manual export via UI
 ### Audit Trails
 
 **Maintain logs for:**
+
 - Data access
 - Data modifications
 - Administrative actions
 - Authentication events
 
 **Retention:**
+
 - As required by regulations
 - Securely stored
 - Regularly reviewed
@@ -509,6 +553,7 @@ npm run backup  # Or manual export via UI
 ### Preparation
 
 **Have plan for:**
+
 - Suspected breach
 - Data loss
 - Service disruption
@@ -591,11 +636,13 @@ npx wrangler deploy
 ## Resources
 
 **Security Documentation:**
+
 - [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/)
 - [Workers Security](https://developers.cloudflare.com/workers/platform/security/)
 - [D1 Security](https://developers.cloudflare.com/d1/platform/security/)
 
 **Reporting Security Issues:**
+
 - See **[[Security Policy]]** (SECURITY.md)
 - Email: security@yourdomain.com
 - GitHub Security Advisories
@@ -610,4 +657,3 @@ npx wrangler deploy
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

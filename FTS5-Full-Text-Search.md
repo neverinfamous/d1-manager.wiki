@@ -30,6 +30,7 @@ FTS5 is a virtual table module that provides full-text indexing and searching ca
 ### When to Use FTS5
 
 ✅ **Use FTS5 for:**
+
 - Search functionality in articles, documentation, or posts
 - Product catalogs with name/description search
 - Log analysis and text mining
@@ -37,6 +38,7 @@ FTS5 is a virtual table module that provides full-text indexing and searching ca
 - Multi-lingual text search
 
 ❌ **Don't use FTS5 for:**
+
 - Numeric range queries (use regular indexes)
 - Exact string matching (use regular WHERE clauses)
 - Very small datasets (overhead not worth it)
@@ -54,6 +56,7 @@ Use the **Visual Schema Designer** to create a new FTS5 table:
 4. Configure your table:
 
 **Basic Configuration:**
+
 ```sql
 CREATE VIRTUAL TABLE articles_fts USING fts5(
   title,
@@ -64,6 +67,7 @@ CREATE VIRTUAL TABLE articles_fts USING fts5(
 ```
 
 **Fields:**
+
 - **Table Name**: Convention is `tablename_fts` (e.g., `articles_fts`)
 - **Columns**: Select which columns to index for searching
 - **Unindexed Columns**: Store data but don't index (for display-only fields)
@@ -80,6 +84,7 @@ Convert an existing table to FTS5 with the **Table Converter**:
 **Two Modes:**
 
 **1. Standalone FTS5** (Copies Data)
+
 ```sql
 -- Creates independent FTS5 table with copied data
 CREATE VIRTUAL TABLE products_fts USING fts5(name, description, tokenize='unicode61');
@@ -87,6 +92,7 @@ INSERT INTO products_fts(name, description) SELECT name, description FROM produc
 ```
 
 **2. External Content** (References Original Table)
+
 ```sql
 -- FTS5 references original table to save space
 CREATE VIRTUAL TABLE products_fts USING fts5(
@@ -97,15 +103,16 @@ CREATE VIRTUAL TABLE products_fts USING fts5(
 );
 
 -- Populate index
-INSERT INTO products_fts(rowid, name, description) 
+INSERT INTO products_fts(rowid, name, description)
 SELECT rowid, name, description FROM products;
 ```
 
 **Auto-Sync Triggers** (External Content Mode):
 Enable **Create sync triggers** to automatically keep FTS5 updated:
+
 ```sql
 CREATE TRIGGER products_fts_ai AFTER INSERT ON products BEGIN
-  INSERT INTO products_fts(rowid, name, description) 
+  INSERT INTO products_fts(rowid, name, description)
   VALUES (NEW.rowid, NEW.name, NEW.description);
 END;
 ```
@@ -123,11 +130,13 @@ tokenize='unicode61 remove_diacritics 1'
 ```
 
 **Features:**
+
 - Unicode-aware word boundaries
 - Diacritic handling (café = cafe)
 - Supports all languages with word-based tokenization
 
 **Configuration:**
+
 - `remove_diacritics` (0, 1, 2): Handle accented characters
 - `separators`: Additional separator characters
 - `tokenchars`: Characters to include in tokens
@@ -142,11 +151,13 @@ tokenize='porter'
 ```
 
 **Features:**
+
 - English word stemming (running → run, cats → cat)
 - Inherits all unicode61 options
 - Improves recall for morphological variations
 
 **Example:**
+
 ```sql
 -- Searches for "run" will also match "running", "runs", "ran"
 SELECT * FROM articles_fts WHERE articles_fts MATCH 'run';
@@ -161,15 +172,18 @@ tokenize='trigram case_sensitive 0'
 ```
 
 **Features:**
+
 - Character n-gram indexing
 - Substring matching without wildcards
 - Excellent for Chinese, Japanese, Korean
 - Larger index size
 
 **Configuration:**
+
 - `case_sensitive` (0, 1): Case-sensitive matching
 
 **Use Case:**
+
 ```sql
 -- Find "app" anywhere in text: "apple", "application", "app"
 SELECT * FROM products_fts WHERE products_fts MATCH 'app';
@@ -184,6 +198,7 @@ tokenize='ascii'
 ```
 
 **Features:**
+
 - Simplest, fastest tokenization
 - Only handles ASCII characters
 - No configuration options
@@ -203,21 +218,25 @@ SELECT * FROM articles_fts WHERE articles_fts MATCH 'sqlite database';
 ### Boolean Operators
 
 **AND (all terms required)**
+
 ```sql
 SELECT * FROM articles_fts WHERE articles_fts MATCH 'sqlite AND database';
 ```
 
 **OR (any term)**
+
 ```sql
 SELECT * FROM articles_fts WHERE articles_fts MATCH 'sqlite OR postgres';
 ```
 
 **NOT (exclude term)**
+
 ```sql
 SELECT * FROM articles_fts WHERE articles_fts MATCH 'database NOT mysql';
 ```
 
 **Grouping with Parentheses**
+
 ```sql
 SELECT * FROM articles_fts WHERE articles_fts MATCH '(sqlite OR postgres) AND tutorial';
 ```
@@ -225,6 +244,7 @@ SELECT * FROM articles_fts WHERE articles_fts MATCH '(sqlite OR postgres) AND tu
 ### Phrase Matching
 
 **Exact Phrase**
+
 ```sql
 -- Matches "full text search" as exact sequence
 SELECT * FROM articles_fts WHERE articles_fts MATCH '"full text search"';
@@ -233,12 +253,14 @@ SELECT * FROM articles_fts WHERE articles_fts MATCH '"full text search"';
 ### Prefix Matching
 
 **Wildcard Prefix** (requires prefix index)
+
 ```sql
 -- Matches "app", "apple", "application"
 SELECT * FROM articles_fts WHERE articles_fts MATCH 'app*';
 ```
 
 **Enable Prefix Index:**
+
 ```sql
 CREATE VIRTUAL TABLE articles_fts USING fts5(
   title, content,
@@ -250,6 +272,7 @@ CREATE VIRTUAL TABLE articles_fts USING fts5(
 ### Column Filters
 
 **Search Specific Column**
+
 ```sql
 -- Search only in title column
 SELECT * FROM articles_fts WHERE articles_fts MATCH '{title}: sqlite';
@@ -261,6 +284,7 @@ SELECT * FROM articles_fts WHERE articles_fts MATCH '{title content}: database';
 ### NEAR Operator
 
 **Proximity Search**
+
 ```sql
 -- Terms within 10 tokens of each other
 SELECT * FROM articles_fts WHERE articles_fts MATCH 'NEAR(sqlite database, 5)';
@@ -293,6 +317,7 @@ ORDER BY rank;
 ```
 
 **Tuning:**
+
 - **Higher k1**: More weight to term frequency
 - **Lower k1**: Less impact of repeated terms
 - **Higher b**: Penalize longer documents more
@@ -303,13 +328,14 @@ ORDER BY rank;
 Generate context snippets with highlighted matches:
 
 ```sql
-SELECT 
+SELECT
   snippet(articles_fts, 1, '<mark>', '</mark>', '...', 32) AS snippet
 FROM articles_fts
 WHERE articles_fts MATCH 'search query';
 ```
 
 **Parameters:**
+
 - `1`: Column index to snippet (or -1 for all columns)
 - `'<mark>'`: Start highlight tag
 - `'</mark>'`: End highlight tag
@@ -317,6 +343,7 @@ WHERE articles_fts MATCH 'search query';
 - `32`: Number of tokens in snippet
 
 **Example Output:**
+
 ```
 "...full-text search capabilities. SQLite's <mark>FTS5</mark> module provides powerful <mark>search</mark> features including..."
 ```
@@ -328,6 +355,7 @@ WHERE articles_fts MATCH 'search query';
 FTS5 indexes can be large (often 30-50% of original data size).
 
 **Reduce Index Size:**
+
 1. **External Content Tables**: Reference original data instead of copying
 2. **Unindexed Columns**: Store display-only data without indexing
 3. **Selective Columns**: Only index searchable fields
@@ -350,6 +378,7 @@ FTS5 indexes can be large (often 30-50% of original data size).
 ❌ Searches matching most documents
 
 **Optimization Tips:**
+
 1. **Add Prefix Index** for autocomplete
 2. **Use Column Filters** to narrow search scope
 3. **Combine with WHERE** clauses for additional filtering
@@ -359,16 +388,19 @@ FTS5 indexes can be large (often 30-50% of original data size).
 ### Maintenance Operations
 
 **Rebuild Index** (after major updates):
+
 ```sql
 INSERT INTO articles_fts(articles_fts) VALUES('rebuild');
 ```
 
 **Optimize Index** (reduce fragmentation):
+
 ```sql
 INSERT INTO articles_fts(articles_fts) VALUES('optimize');
 ```
 
 **Check Index Integrity**:
+
 ```sql
 INSERT INTO articles_fts(articles_fts) VALUES('integrity-check');
 ```
@@ -426,7 +458,7 @@ If you created the FTS5 table using the "Convert Table" feature with triggers, u
 CREATE VIRTUAL TABLE articles_fts USING fts5(title, body, author, tokenize='porter');
 
 -- Search with ranking and snippets
-SELECT 
+SELECT
   title,
   author,
   bm25(articles_fts) AS rank,
@@ -475,7 +507,7 @@ SELECT * FROM content_fts WHERE content_fts MATCH '数据库';
 CREATE VIRTUAL TABLE logs_fts USING fts5(message, level, source);
 
 -- Find error patterns
-SELECT * FROM logs_fts 
+SELECT * FROM logs_fts
 WHERE logs_fts MATCH 'error AND (database OR connection)'
 AND level = 'ERROR';
 ```
@@ -487,12 +519,13 @@ AND level = 'ERROR';
 **Problem:** Trying to access non-FTS column in MATCH clause
 
 **Solution:** Use separate WHERE for regular columns
+
 ```sql
 -- Wrong
 SELECT * FROM articles_fts WHERE articles_fts MATCH 'query' AND created_at > '2025-01-01';
 
 -- Correct
-SELECT * FROM articles_fts 
+SELECT * FROM articles_fts
 JOIN articles ON articles_fts.rowid = articles.rowid
 WHERE articles_fts MATCH 'query' AND articles.created_at > '2025-01-01';
 ```
@@ -502,6 +535,7 @@ WHERE articles_fts MATCH 'query' AND articles.created_at > '2025-01-01';
 **Problem:** FTS5 query taking too long
 
 **Solutions:**
+
 1. Check if you're using a prefix index for wildcards
 2. Add column filters to narrow search scope
 3. Combine with additional WHERE clauses
@@ -513,12 +547,15 @@ WHERE articles_fts MATCH 'query' AND articles.created_at > '2025-01-01';
 **Problem:** New data not appearing in search results
 
 **Solutions:**
+
 1. **Standalone Mode**: Manually insert into FTS5 table
+
    ```sql
    INSERT INTO fts_table SELECT col1, col2 FROM source_table WHERE id > last_indexed_id;
    ```
 
 2. **External Content Mode**: Create update triggers
+
    ```sql
    CREATE TRIGGER table_ai AFTER INSERT ON source_table BEGIN
      INSERT INTO fts_table(rowid, col1, col2) VALUES (NEW.rowid, NEW.col1, NEW.col2);
@@ -535,6 +572,7 @@ WHERE articles_fts MATCH 'query' AND articles.created_at > '2025-01-01';
 **Problem:** FTS5 index consuming too much space
 
 **Solutions:**
+
 1. Use external content tables to avoid data duplication
 2. Mark display-only columns as UNINDEXED
 3. Only index searchable text fields
@@ -559,4 +597,3 @@ WHERE articles_fts MATCH 'query' AND articles.created_at > '2025-01-01';
 - [SQLite FTS5 Documentation](https://www.sqlite.org/fts5.html)
 - [D1 Database Manager GitHub](https://github.com/neverinfamous/d1-manager)
 - [Cloudflare D1 Documentation](https://developers.cloudflare.com/d1/)
-

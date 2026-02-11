@@ -48,13 +48,16 @@ npx wrangler deploy
 ### Grafana Cloud
 
 **OTLP Endpoints:**
+
 - Traces: `https://otlp-gateway-{region}.grafana.net/otlp/v1/traces`
 - Logs: `https://otlp-gateway-{region}.grafana.net/otlp/v1/logs`
 
 **Authentication:**
+
 - Header: `Authorization: Basic <base64(instanceId:apiKey)>`
 
 **Setup:**
+
 1. Get your Grafana Cloud instance ID and API key
 2. Create a destination in Cloudflare Dashboard with the endpoint and auth header
 3. Enable observability in wrangler.toml
@@ -62,13 +65,16 @@ npx wrangler deploy
 ### Sentry
 
 **OTLP Endpoints:**
+
 - Traces: `https://{HOST}/api/{PROJECT_ID}/integration/otlp/v1/traces`
 - Logs: `https://{HOST}/api/{PROJECT_ID}/integration/otlp/v1/logs`
 
 **Authentication:**
+
 - Header: `X-Sentry-DSN: <your-dsn>`
 
 **Setup:**
+
 1. Get your Sentry project ID and DSN
 2. Create a destination in Cloudflare Dashboard
 3. Enable observability in wrangler.toml
@@ -76,10 +82,12 @@ npx wrangler deploy
 ### Datadog
 
 **OTLP Endpoints:**
+
 - Traces: Coming soon via OTLP
 - Logs: `https://otlp.{SITE}.datadoghq.com/v1/logs`
 
 **Authentication:**
+
 - Header: `DD-API-KEY: <your-api-key>`
 
 **Note:** Datadog traces via OTLP are not yet available. Use Datadog's native integration or logs only for now.
@@ -87,19 +95,23 @@ npx wrangler deploy
 ### Honeycomb
 
 **OTLP Endpoints:**
+
 - Traces: `https://api.honeycomb.io/v1/traces`
 - Logs: `https://api.honeycomb.io/v1/logs`
 
 **Authentication:**
+
 - Header: `X-Honeycomb-Team: <your-api-key>`
 
 ### Axiom
 
 **OTLP Endpoints:**
+
 - Traces: `https://api.axiom.co/v1/traces`
 - Logs: `https://api.axiom.co/v1/logs`
 
 **Authentication:**
+
 - Header: `Authorization: Bearer <your-api-key>`
 
 ## Alternative Options
@@ -137,12 +149,12 @@ export default {
   async tail(events: TraceItem[]) {
     for (const event of events) {
       // Forward to your logging service
-      await fetch('https://your-logging-service.com/ingest', {
-        method: 'POST',
+      await fetch("https://your-logging-service.com/ingest", {
+        method: "POST",
         body: JSON.stringify(event),
       });
     }
-  }
+  },
 };
 ```
 
@@ -170,6 +182,7 @@ D1 Manager includes a centralized error logging system that produces structured 
 ```
 
 Log fields include:
+
 - **timestamp**: ISO timestamp
 - **level**: error, warning, or info
 - **code**: Module-prefixed error code (e.g., `DB_CREATE_FAILED`, `TBL_DELETE_FAILED`)
@@ -210,7 +223,7 @@ These structured logs are automatically exported when OpenTelemetry is enabled.
 ---
 
 **See also:**
+
 - [[Webhooks]] - Application-level event notifications
 - [[Job History]] - Track all database operations
 - [[Troubleshooting]] - General troubleshooting guide
-

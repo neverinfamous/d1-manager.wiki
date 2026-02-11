@@ -84,27 +84,32 @@ src/
 ### Key Frontend Files
 
 **App.tsx** - Main application:
+
 - Routing logic
 - Database list view
 - State management
 - View switching
 
 **main.tsx** - Entry point:
+
 - React initialization
 - DOM rendering
 - Theme provider
 
 **index.css** - Global styles:
+
 - Tailwind imports
 - CSS variables for theming
 - Global styles
 
 **services/api.ts** - API client:
+
 - Centralized API calls
 - Type-safe methods
 - Error handling
 
 **contexts/ThemeContext.tsx** - Theme management:
+
 - Light/Dark/System modes
 - LocalStorage persistence
 - CSS class manipulation
@@ -137,12 +142,14 @@ worker/
 ### Key Backend Files
 
 **index.ts** - Worker entry:
+
 - Request handling
 - Route dispatching
 - Error handling
 - Localhost detection
 
 **routes/databases.ts** - Database CRUD:
+
 - List databases
 - Create database
 - Delete database
@@ -150,6 +157,7 @@ worker/
 - Bulk operations
 
 **routes/tables.ts** - Table operations:
+
 - List tables
 - Get schema/data
 - Create/rename/delete
@@ -157,20 +165,24 @@ worker/
 - Dependencies
 
 **routes/queries.ts** - Query execution:
+
 - Execute SQL
 - Batch queries
 - Query history
 - Validation
 
 **utils/auth.ts** - Authentication:
+
 - JWT validation
 - Cloudflare Access integration
 
 **utils/cors.ts** - CORS management:
+
 - Allowed origins
 - CORS headers
 
 **schema.sql** - Metadata database:
+
 - Query history table
 - Saved queries table
 - Database tracking
@@ -182,6 +194,7 @@ worker/
 **Purpose:** Project metadata and dependencies
 
 **Key sections:**
+
 - `name`: "d1-manager"
 - `version`: "1.1.1"
 - `scripts`: Build and dev commands
@@ -193,6 +206,7 @@ worker/
 **Purpose:** TypeScript root configuration
 
 **Settings:**
+
 - Strict mode enabled
 - ES2020 target
 - Module resolution: bundler
@@ -203,6 +217,7 @@ worker/
 **Purpose:** Frontend TypeScript config
 
 **Includes:**
+
 - `src/` directory
 - Vite types
 - React types
@@ -212,6 +227,7 @@ worker/
 **Purpose:** Node.js tooling TypeScript config
 
 **Includes:**
+
 - `vite.config.ts`
 - Build scripts
 
@@ -224,12 +240,12 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src')
-    }
+      "@": path.resolve(__dirname, "./src"),
+    },
   },
   server: {
-    port: 5173
-  }
+    port: 5173,
+  },
 });
 ```
 
@@ -238,6 +254,7 @@ export default defineConfig({
 **Purpose:** Tailwind CSS configuration
 
 **Settings:**
+
 - Content paths
 - Theme customization
 - Dark mode: 'class'
@@ -248,6 +265,7 @@ export default defineConfig({
 **Purpose:** shadcn/ui configuration
 
 **Settings:**
+
 - Style: default
 - Base color: slate
 - CSS variables: true
@@ -259,6 +277,7 @@ export default defineConfig({
 **Purpose:** Worker production configuration
 
 **Sections:**
+
 - Worker name
 - Main entry point
 - D1 bindings
@@ -270,6 +289,7 @@ export default defineConfig({
 **Purpose:** Local development configuration
 
 **Settings:**
+
 - Development worker name
 - Local mode enabled
 - Mock D1 binding
@@ -305,6 +325,7 @@ dist/
 **Purpose:** Main project documentation
 
 **Sections:**
+
 - Features
 - Quick start
 - Installation
@@ -317,6 +338,7 @@ dist/
 **Purpose:** Security policy
 
 **Sections:**
+
 - Supported versions
 - Reporting vulnerabilities
 - Security best practices
@@ -327,6 +349,7 @@ dist/
 **Purpose:** Contribution guidelines
 
 **Sections:**
+
 - Development setup
 - Coding standards
 - Testing
@@ -355,6 +378,7 @@ dist/
 ### .gitignore
 
 **Ignores:**
+
 ```
 # Dependencies
 node_modules/
@@ -379,6 +403,7 @@ Thumbs.db
 ### .github/
 
 **GitHub-specific files:**
+
 - Workflows (CI/CD)
 - Issue templates
 - Pull request templates
@@ -391,6 +416,7 @@ Thumbs.db
 **Purpose:** Linting configuration
 
 **Rules:**
+
 - TypeScript rules
 - React rules
 - React Hooks rules
@@ -404,6 +430,7 @@ Thumbs.db
 **Purpose:** PostCSS configuration
 
 **Plugins:**
+
 - tailwindcss
 - autoprefixer
 
@@ -425,6 +452,7 @@ public/
 **Format:** PascalCase
 
 **Examples:**
+
 - `DatabaseView.tsx`
 - `TableView.tsx`
 - `QueryConsole.tsx`
@@ -434,6 +462,7 @@ public/
 **Format:** camelCase
 
 **Examples:**
+
 - `api.ts`
 - `auth.ts`
 - `helpers.ts`
@@ -443,6 +472,7 @@ public/
 **Format:** kebab-case or specific conventions
 
 **Examples:**
+
 - `vite.config.ts`
 - `tailwind.config.js`
 - `.env.example`
@@ -452,6 +482,7 @@ public/
 ### Alias Configuration
 
 **tsconfig.json:**
+
 ```json
 {
   "compilerOptions": {
@@ -463,12 +494,13 @@ public/
 ```
 
 **Usage:**
+
 ```typescript
 // Instead of
-import { Button } from '../../../components/ui/button';
+import { Button } from "../../../components/ui/button";
 
 // Use
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 ```
 
 ## Next Steps
@@ -481,4 +513,3 @@ import { Button } from '@/components/ui/button';
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

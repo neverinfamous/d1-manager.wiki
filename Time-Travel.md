@@ -52,9 +52,9 @@ Click **Copy** to copy the command, then run it in your terminal.
 Time Travel retention depends on your Cloudflare plan:
 
 | Plan | Retention Period |
-|------|-----------------|
-| Free | 7 days |
-| Paid | 30 days |
+| ---- | ---------------- |
+| Free | 7 days           |
+| Paid | 30 days          |
 
 > **Note:** Bookmarks older than your retention period cannot be used for restore operations.
 
@@ -62,12 +62,12 @@ Time Travel retention depends on your Cloudflare plan:
 
 D1 Manager automatically captures bookmarks before destructive operations:
 
-| Operation Type | When Captured |
-|----------------|---------------|
-| `pre_drop_table` | Before DROP TABLE |
-| `pre_drop_column` | Before DROP COLUMN |
-| `pre_delete_rows` | Before DELETE operations |
-| `manual` | User-initiated checkpoint |
+| Operation Type    | When Captured             |
+| ----------------- | ------------------------- |
+| `pre_drop_table`  | Before DROP TABLE         |
+| `pre_drop_column` | Before DROP COLUMN        |
+| `pre_delete_rows` | Before DELETE operations  |
+| `manual`          | User-initiated checkpoint |
 
 ### Viewing History
 
@@ -98,7 +98,7 @@ Create a checkpoint at any time:
 Remove old checkpoints:
 
 1. Expand the checkpoint entry
-2. Click **Delete** 
+2. Click **Delete**
 3. Confirm the deletion
 
 > **Note:** Deleting a checkpoint only removes the saved record. The actual database state remains recoverable via Time Travel until the retention period expires.
@@ -108,19 +108,25 @@ Remove old checkpoints:
 D1 Manager automatically captures checkpoints before:
 
 ### DROP TABLE
+
 Before dropping any table, a checkpoint is captured with:
+
 - Table name
 - Timestamp
 - User email
 
-### DROP COLUMN  
+### DROP COLUMN
+
 Before dropping a column, a checkpoint is captured with:
+
 - Table and column name
 - Timestamp
 - User email
 
 ### DELETE Rows
+
 Before deleting rows (via the UI), a checkpoint is captured with:
+
 - Table name
 - WHERE clause used
 - Timestamp
@@ -135,6 +141,7 @@ GET /api/time-travel/:dbId/bookmark
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -155,6 +162,7 @@ GET /api/time-travel/:dbId/history?limit=50
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -182,6 +190,7 @@ Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "description": "Before schema changes"
@@ -189,6 +198,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -209,6 +219,7 @@ DELETE /api/time-travel/:dbId/history/:id
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -244,6 +255,7 @@ CREATE TABLE IF NOT EXISTS bookmark_history (
 ### Regular Checkpoints
 
 For critical databases, consider creating regular checkpoints:
+
 - Before deployments
 - Before bulk data imports
 - Before schema migrations
@@ -251,6 +263,7 @@ For critical databases, consider creating regular checkpoints:
 ### Checkpoint Cleanup
 
 Periodically review and delete old checkpoints:
+
 - Remove checkpoints for operations that completed successfully
 - Keep checkpoints for major changes or incidents
 - Note: Actual database states are available via Time Travel regardless of saved checkpoints
@@ -307,4 +320,3 @@ Time Travel works with all D1 databases, including those with FTS5 virtual table
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

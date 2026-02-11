@@ -1,6 +1,6 @@
 # D1 Database Manager Wiki
 
-*Last Updated January 12, 2026*
+_Last Updated January 12, 2026_
 
 Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-featured web application for managing Cloudflare D1 databases with enterprise-grade authentication.
 
@@ -14,12 +14,14 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 ## 📚 Wiki Contents
 
 ### Getting Started
+
 - **[[Installation]]** - Set up D1 Manager locally or in production
 - **[[Quick Start Guide]]** - Get up and running in minutes
 - **[[Configuration]]** - Environment variables and configuration options
 - **[[Authentication Setup]]** - Configure Cloudflare Access (Zero Trust)
 
 ### Core Features
+
 - **[[Database Management]]** - Create, rename, delete, and manage databases
 - **[[R2 Backup Restore]]** - Backup databases to R2 storage and restore from backups
 - **[[Scheduled Backups]]** - Automate recurring backups with cron triggers
@@ -34,6 +36,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - **[[Undo Rollback]]** - Restore dropped tables, columns, or deleted rows
 
 ### Advanced Features
+
 - **[[Bulk Operations]]** - Multi-select operations for databases and tables
 - **[[Row Level Filtering]]** - Type-aware filtering with SQL WHERE clauses
 - **[[Foreign Key Visualizer]]** - Interactive graph-based relationship management with visual editing
@@ -48,6 +51,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - **[[Observability]]** - External logging integration (Datadog, Grafana, Sentry)
 
 ### Development
+
 - **[[Architecture]]** - Technical architecture and design patterns
 - **[[API Reference]]** - Complete API endpoint documentation
 - **[[Local Development]]** - Development environment setup
@@ -55,6 +59,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - **[[Frontend Architecture]]** - React app structure and components
 
 ### Deployment & Operations
+
 - **[[Production Deployment]]** - Deploy to Cloudflare Workers
 - **[[Docker Deployment]]** - Run D1 Manager in Docker
 - **[[Database Optimization]]** - Indexing, ANALYZE, and performance tuning
@@ -62,6 +67,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - **[[Troubleshooting]]** - Common issues and solutions
 
 ### Reference
+
 - **[[Technology Stack]]** - Complete list of technologies used
 - **[[File Structure]]** - Project organization and key files
 - **[[Environment Variables]]** - All configuration options
@@ -69,6 +75,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - **[[Roadmap]]** - Planned features and improvements
 
 ### Contributing
+
 - **[[Contributing Guide]]** - How to contribute to the project
 - **[[Development Workflow]]** - Git workflow and best practices
 - **[[Code Style Guide]]** - Coding standards and conventions
@@ -77,24 +84,27 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 ## 🌟 Key Features at a Glance
 
 ### Database Management
+
 - ✅ Grid/List views with search filters to browse all D1 databases
 - ✅ Create, rename, clone, delete, download, and optimize databases; import/paste SQL
-- ✅ **R2 Backup/Restore + Backup Hub** *(Workers with R2)* - Undo history and R2 backups in one dialog with bulk restore/download/delete and orphaned-backup visibility
-- ✅ **Scheduled R2 Backups** *(Workers with cron triggers)* - Daily/weekly/monthly schedules with next-run tracking and enable/disable controls
-- ✅ **Safety Backups** *(Workers)* - Delete and rename operations automatically create R2 backups before proceeding
+- ✅ **R2 Backup/Restore + Backup Hub** _(Workers with R2)_ - Undo history and R2 backups in one dialog with bulk restore/download/delete and orphaned-backup visibility
+- ✅ **Scheduled R2 Backups** _(Workers with cron triggers)_ - Daily/weekly/monthly schedules with next-run tracking and enable/disable controls
+- ✅ **Safety Backups** _(Workers)_ - Delete and rename operations automatically create R2 backups before proceeding
 - ✅ Bulk operations with job history timelines
 - ✅ Database comparison, migration tools, color tags, and FTS5 badges
 
 ### Table Operations
+
 - ✅ Grid/List views for tables with search and row search filters
 - ✅ View table schemas with column details
 - ✅ Create, rename, delete, and clone tables with bulk export/clone/delete
 - ✅ Import/export tables (SQL/CSV/JSON) with duplicate handling and auto-add missing columns
-- ✅ **Table-level R2 Backup/Restore** *(Workers with R2)* plus undo snapshots for destructive operations (STRICT mode, delete, rename, convert)
+- ✅ **Table-level R2 Backup/Restore** _(Workers with R2)_ plus undo snapshots for destructive operations (STRICT mode, delete, rename, convert)
 - ✅ Table color tags and status badges (STRICT, FTS5)
 
 ### Advanced Capabilities
-- ✅ **Unified Backup & Restore Hub** *(Workers with R2)* - Undo history and R2 backups in one dialog with bulk restore/download/delete and orphaned-backup visibility
+
+- ✅ **Unified Backup & Restore Hub** _(Workers with R2)_ - Undo history and R2 backups in one dialog with bulk restore/download/delete and orphaned-backup visibility
 - ✅ **Foreign Key Visualizer & ER Diagram (fullscreen)** - Interactive graphs with multi-format export and alphabetized dropdowns
 - ✅ **Cascade Impact Simulator** with optimized dependency checks
 - ✅ **Time Travel** - Database bookmarks, checkpoint history, and CLI restore guidance
@@ -106,6 +116,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 - ✅ Cross-database search and database comparison
 
 ### User Experience
+
 - ✅ Dark/Light/System theme support
 - ✅ Responsive design (desktop, tablet, mobile)
 - ✅ Beautiful UI with shadcn/ui components
@@ -119,6 +130,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 **Status:** Production/Stable
 
 ### Technology Stack
+
 - **Frontend:** React 19.2.3, Vite 7.3.1, TypeScript 5.9.3
 - **UI:** Tailwind CSS 4.1.17, shadcn/ui
 - **Backend:** Cloudflare Workers, D1 + R2 + Durable Objects
@@ -127,6 +139,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 ## 📖 About This Wiki
 
 This wiki provides comprehensive documentation for:
+
 - **Users** - Learn how to use D1 Manager effectively
 - **Developers** - Understand the architecture and contribute
 - **Operators** - Deploy and maintain production instances
@@ -151,4 +164,3 @@ D1 Database Manager is released under the MIT License. See the [LICENSE](https:/
 ---
 
 **Made with ❤️ for the Cloudflare community**
-

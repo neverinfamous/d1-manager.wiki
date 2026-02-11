@@ -7,6 +7,7 @@ React application structure, components, and state management for D1 Manager.
 The D1 Manager frontend is a modern React 19 application built with TypeScript, Vite, and Tailwind CSS. It provides an intuitive interface for managing D1 databases without requiring SQL knowledge.
 
 **Technology Stack:**
+
 - **React** - UI library
 - **TypeScript** - Type safety
 - **Vite** - Build tool
@@ -56,12 +57,12 @@ function App() {
   const [currentView, setCurrentView] = useState<View>({ type: 'list' });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  
+
   // Load databases on mount
   useEffect(() => {
     loadDatabases();
   }, []);
-  
+
   // Render based on current view
   return (
     <ThemeProvider>
@@ -88,21 +89,29 @@ function App() {
 ### State Management
 
 **View State:**
+
 ```typescript
-type View = 
-  | { type: 'list' }
-  | { type: 'database'; databaseId: string; databaseName: string }
-  | { type: 'table'; databaseId: string; databaseName: string; tableName: string }
-  | { type: 'query'; databaseId: string; databaseName: string };
+type View =
+  | { type: "list" }
+  | { type: "database"; databaseId: string; databaseName: string }
+  | {
+      type: "table";
+      databaseId: string;
+      databaseName: string;
+      tableName: string;
+    }
+  | { type: "query"; databaseId: string; databaseName: string };
 ```
 
 **Database State:**
+
 ```typescript
 const [databases, setDatabases] = useState<D1Database[]>([]);
 const [selectedDatabases, setSelectedDatabases] = useState<string[]>([]);
 ```
 
 **UI State:**
+
 ```typescript
 const [loading, setLoading] = useState(false);
 const [error, setError] = useState<string | null>(null);
@@ -125,15 +134,15 @@ function DatabaseView({ databaseId, databaseName }: DatabaseViewProps) {
   const [tables, setTables] = useState<TableInfo[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTables, setSelectedTables] = useState<string[]>([]);
-  
+
   useEffect(() => {
     loadTables();
   }, [databaseId]);
-  
-  const filteredTables = tables.filter(table => 
+
+  const filteredTables = tables.filter(table =>
     table.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
-  
+
   return (
     <div className="container mx-auto p-6">
       <Header databaseName={databaseName} />
@@ -146,6 +155,7 @@ function DatabaseView({ databaseId, databaseName }: DatabaseViewProps) {
 ```
 
 **Features:**
+
 - Table search
 - Multi-select
 - Bulk operations
@@ -168,20 +178,20 @@ function TableView({ databaseId, databaseName, tableName }: TableViewProps) {
   const [filters, setFilters] = useState<Record<string, FilterCondition>>({});
   const [page, setPage] = useState(0);
   const [totalRows, setTotalRows] = useState(0);
-  
+
   const ROWS_PER_PAGE = 50;
-  
+
   useEffect(() => {
     loadTableData();
   }, [databaseId, tableName, filters, page]);
-  
+
   return (
     <div className="container mx-auto p-6">
       <Header databaseName={databaseName} tableName={tableName} />
       <FilterBar schema={schema} filters={filters} onChange={setFilters} />
       <DataGrid data={data} schema={schema} />
-      <Pagination 
-        page={page} 
+      <Pagination
+        page={page}
         totalPages={Math.ceil(totalRows / ROWS_PER_PAGE)}
         onPageChange={setPage}
       />
@@ -192,6 +202,7 @@ function TableView({ databaseId, databaseName, tableName }: TableViewProps) {
 ```
 
 **Features:**
+
 - Pagination (50 rows/page)
 - Row-level filtering
 - Sortable columns
@@ -213,7 +224,7 @@ function QueryConsole({ databaseId, databaseName }: QueryConsoleProps) {
   const [results, setResults] = useState<QueryResult | null>(null);
   const [executing, setExecuting] = useState(false);
   const [skipValidation, setSkipValidation] = useState(false);
-  
+
   const handleExecute = async () => {
     setExecuting(true);
     try {
@@ -225,19 +236,19 @@ function QueryConsole({ databaseId, databaseName }: QueryConsoleProps) {
       setExecuting(false);
     }
   };
-  
+
   // Keyboard shortcut: Ctrl+Enter
   const handleKeyDown = (e: KeyboardEvent) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       handleExecute();
     }
   };
-  
+
   return (
     <div className="container mx-auto p-6">
       <Header databaseName={databaseName} />
-      <QueryEditor 
-        value={query} 
+      <QueryEditor
+        value={query}
         onChange={setQuery}
         onKeyDown={handleKeyDown}
       />
@@ -250,6 +261,7 @@ function QueryConsole({ databaseId, databaseName }: QueryConsoleProps) {
 ```
 
 **Features:**
+
 - Syntax highlighting
 - Ctrl+Enter execution
 - Skip validation option
@@ -276,21 +288,21 @@ function SchemaDesigner({ databaseId, onClose }: Props) {
   const [columns, setColumns] = useState<Column[]>([
     { name: '', type: 'TEXT', notNull: false, primaryKey: false, unique: false }
   ]);
-  
+
   const addColumn = () => {
-    setColumns([...columns, { 
-      name: '', 
-      type: 'TEXT', 
-      notNull: false, 
+    setColumns([...columns, {
+      name: '',
+      type: 'TEXT',
+      notNull: false,
       primaryKey: false,
-      unique: false 
+      unique: false
     }]);
   };
-  
+
   const removeColumn = (index: number) => {
     setColumns(columns.filter((_, i) => i !== index));
   };
-  
+
   const generateSQL = () => {
     const columnDefs = columns.map(col => {
       let def = `${col.name} ${col.type}`;
@@ -300,18 +312,18 @@ function SchemaDesigner({ databaseId, onClose }: Props) {
       if (col.defaultValue) def += ` DEFAULT ${col.defaultValue}`;
       return def;
     });
-    
+
     return `CREATE TABLE ${tableName} (\n  ${columnDefs.join(',\n  ')}\n);`;
   };
-  
+
   return (
     <Dialog>
       <DialogContent>
         <DialogHeader>Create Table</DialogHeader>
         <Input label="Table Name" value={tableName} onChange={setTableName} />
-        
+
         {columns.map((col, i) => (
-          <ColumnEditor 
+          <ColumnEditor
             key={i}
             column={col}
             onChange={updatedCol => {
@@ -322,11 +334,11 @@ function SchemaDesigner({ databaseId, onClose }: Props) {
             onRemove={() => removeColumn(i)}
           />
         ))}
-        
+
         <Button onClick={addColumn}>Add Column</Button>
-        
+
         <CodeBlock language="sql">{generateSQL()}</CodeBlock>
-        
+
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>Cancel</Button>
           <Button onClick={handleCreate}>Create</Button>
@@ -338,6 +350,7 @@ function SchemaDesigner({ databaseId, onClose }: Props) {
 ```
 
 **Features:**
+
 - Visual column builder
 - Real-time SQL preview
 - Type selection
@@ -365,14 +378,14 @@ function FilterBar({ schema, filters, onChange }: FilterBarProps) {
     }
     return ['equals', 'isNull', 'isNotNull'];
   };
-  
+
   return (
     <div className="mb-4 p-4 bg-muted rounded-lg">
       <div className="flex justify-between items-center mb-2">
         <h3>Filters</h3>
         <Button variant="ghost" onClick={() => onChange({})}>Clear All</Button>
       </div>
-      
+
       {schema.map(column => (
         <div key={column.name} className="flex gap-2 mb-2">
           <Label>{column.name}:</Label>
@@ -397,6 +410,7 @@ function FilterBar({ schema, filters, onChange }: FilterBarProps) {
 ```
 
 **Features:**
+
 - Type-aware operators
 - One filter per column
 - URL persistence
@@ -424,22 +438,22 @@ export const ThemeContext = createContext<ThemeContextType>(null!);
 
 export function ThemeProvider({ children }: Props) {
   const [theme, setTheme] = useState<Theme>('system');
-  
+
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove('light', 'dark');
-    
+
     if (theme === 'system') {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches 
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
         ? 'dark' : 'light';
       root.classList.add(systemTheme);
     } else {
       root.classList.add(theme);
     }
-    
+
     localStorage.setItem('theme', theme);
   }, [theme]);
-  
+
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
       {children}
@@ -454,6 +468,7 @@ const { theme, setTheme } = useTheme();
 ### No Redux/MobX
 
 D1 Manager doesn't use Redux or MobX because:
+
 - Application state is simple enough for React hooks
 - Most state is component-local
 - Only theme needs global state (Context API sufficient)
@@ -466,26 +481,32 @@ D1 Manager doesn't use Redux or MobX because:
 Uses state instead of react-router:
 
 ```typescript
-type View = 
-  | { type: 'list' }
-  | { type: 'database'; databaseId: string; databaseName: string }
-  | { type: 'table'; databaseId: string; databaseName: string; tableName: string }
-  | { type: 'query'; databaseId: string; databaseName: string };
+type View =
+  | { type: "list" }
+  | { type: "database"; databaseId: string; databaseName: string }
+  | {
+      type: "table";
+      databaseId: string;
+      databaseName: string;
+      tableName: string;
+    }
+  | { type: "query"; databaseId: string; databaseName: string };
 
-const [currentView, setCurrentView] = useState<View>({ type: 'list' });
+const [currentView, setCurrentView] = useState<View>({ type: "list" });
 
 // Navigate to database view
 const viewDatabase = (id: string, name: string) => {
-  setCurrentView({ type: 'database', databaseId: id, databaseName: name });
+  setCurrentView({ type: "database", databaseId: id, databaseName: name });
 };
 
 // Navigate back to list
 const backToList = () => {
-  setCurrentView({ type: 'list' });
+  setCurrentView({ type: "list" });
 };
 ```
 
 **Benefits:**
+
 - Simpler than react-router for single-page app
 - Type-safe navigation
 - No URL management needed
@@ -499,11 +520,11 @@ Used for filters (shareable filtered views):
 // Set filters in URL
 const updateFilters = (filters: FilterCondition[]) => {
   const params = new URLSearchParams();
-  filters.forEach(f => {
+  filters.forEach((f) => {
     params.set(`filter_${f.column}`, f.operator);
     params.set(`filterValue_${f.column}`, f.value);
   });
-  window.history.pushState({}, '', `?${params.toString()}`);
+  window.history.pushState({}, "", `?${params.toString()}`);
 };
 
 // Read filters from URL
@@ -511,11 +532,11 @@ useEffect(() => {
   const params = new URLSearchParams(window.location.search);
   const filters = {};
   params.forEach((value, key) => {
-    if (key.startsWith('filter_')) {
-      const column = key.replace('filter_', '');
+    if (key.startsWith("filter_")) {
+      const column = key.replace("filter_", "");
       filters[column] = {
         operator: value,
-        value: params.get(`filterValue_${column}`)
+        value: params.get(`filterValue_${column}`),
       };
     }
   });
@@ -532,31 +553,35 @@ Centralized API client:
 ```typescript
 class APIService {
   private baseURL: string;
-  
+
   constructor() {
     this.baseURL = import.meta.env.VITE_WORKER_API || window.location.origin;
   }
-  
+
   async listDatabases(): Promise<D1Database[]> {
     const response = await fetch(`${this.baseURL}/api/databases`, {
-      credentials: 'include'
+      credentials: "include",
     });
-    if (!response.ok) throw new Error('Failed to load databases');
+    if (!response.ok) throw new Error("Failed to load databases");
     const data = await response.json();
     return data.result;
   }
-  
-  async executeQuery(dbId: string, query: string, skipValidation: boolean): Promise<QueryResult> {
+
+  async executeQuery(
+    dbId: string,
+    query: string,
+    skipValidation: boolean,
+  ): Promise<QueryResult> {
     const response = await fetch(`${this.baseURL}/api/query/${dbId}/execute`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      body: JSON.stringify({ query, skipValidation })
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ query, skipValidation }),
     });
-    if (!response.ok) throw new Error('Query execution failed');
+    if (!response.ok) throw new Error("Query execution failed");
     return response.json();
   }
-  
+
   // ... more methods
 }
 
@@ -564,8 +589,9 @@ export const api = new APIService();
 ```
 
 **Usage in Components:**
+
 ```typescript
-import { api } from '../services/api';
+import { api } from "../services/api";
 
 const loadDatabases = async () => {
   try {
@@ -616,6 +642,7 @@ Utility-first CSS framework:
 ```
 
 **Usage:**
+
 ```css
 .my-component {
   background-color: hsl(var(--background));
@@ -639,6 +666,7 @@ src/components/ui/
 ```
 
 **Usage:**
+
 ```typescript
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader } from '@/components/ui/dialog';
@@ -657,6 +685,7 @@ import { Dialog, DialogContent, DialogHeader } from '@/components/ui/dialog';
 ### Code Splitting
 
 Vite automatically splits code:
+
 - Vendor chunks
 - Route-based splitting (if using)
 - Dynamic imports
@@ -676,32 +705,32 @@ const CascadeImpactSimulator = lazy(() => import('./components/CascadeImpactSimu
 ### Memoization
 
 ```typescript
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
-const filteredTables = useMemo(() => 
-  tables.filter(t => t.name.includes(searchTerm)),
-  [tables, searchTerm]
+const filteredTables = useMemo(
+  () => tables.filter((t) => t.name.includes(searchTerm)),
+  [tables, searchTerm],
 );
 ```
 
 ### Debouncing
 
 ```typescript
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 function useDebounce<T>(value: T, delay: number): T {
   const [debouncedValue, setDebouncedValue] = useState(value);
-  
+
   useEffect(() => {
     const handler = setTimeout(() => {
       setDebouncedValue(value);
     }, delay);
-    
+
     return () => {
       clearTimeout(handler);
     };
   }, [value, delay]);
-  
+
   return debouncedValue;
 }
 
@@ -719,4 +748,3 @@ const debouncedSearch = useDebounce(searchTerm, 300);
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

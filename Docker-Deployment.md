@@ -6,7 +6,8 @@ Run D1 Database Manager in Docker containers.
 
 D1 Manager can be deployed using Docker for local development, testing, or self-hosted environments. The Docker setup provides an isolated, reproducible environment.
 
-**Important Notes:** 
+**Important Notes:**
+
 - Docker deployment is primarily for the frontend interface
 - The Cloudflare Worker backend still requires deployment to Cloudflare's edge network for production use with real D1 databases
 - You must set up the **d1-manager-metadata** database in Cloudflare D1 (see below)
@@ -15,12 +16,14 @@ D1 Manager can be deployed using Docker for local development, testing, or self-
 ## Use Cases
 
 **Docker is suitable for:**
+
 - ✅ Local development and testing
 - ✅ Self-hosted frontend with Cloudflare Worker backend
 - ✅ Custom deployment environments
 - ✅ Isolated testing environments
 
 **Docker is NOT suitable for:**
+
 - ❌ Complete standalone operation (requires Cloudflare Worker)
 - ❌ Replacing Cloudflare Worker deployment
 
@@ -34,6 +37,7 @@ D1 Manager can be deployed using Docker for local development, testing, or self-
 - **Wrangler CLI** for metadata database setup
 
 **Verify Installation:**
+
 ```bash
 docker --version    # Should show Docker version
 docker compose version  # Should show compose version
@@ -67,6 +71,7 @@ wrangler d1 execute d1-manager-metadata --remote --file=worker/schema.sql
 ```
 
 **Verify:**
+
 ```bash
 wrangler d1 execute d1-manager-metadata --remote \
   --command="SELECT name FROM sqlite_master WHERE type='table';"
@@ -108,6 +113,7 @@ docker build -t d1-manager .
 ```
 
 **Dockerfile:**
+
 ```dockerfile
 # Build stage
 FROM node:22-alpine AS builder
@@ -166,21 +172,25 @@ services:
 ### Commands
 
 **Start:**
+
 ```bash
 docker compose up -d
 ```
 
 **Stop:**
+
 ```bash
 docker compose down
 ```
 
 **View Logs:**
+
 ```bash
 docker compose logs -f
 ```
 
 **Rebuild:**
+
 ```bash
 docker compose up -d --build
 ```
@@ -190,12 +200,14 @@ docker compose up -d --build
 ### Available Variables
 
 **VITE_WORKER_API:**
+
 - Cloudflare Worker API endpoint
 - **Required** for production use
 - Format: `https://your-worker.your-account.workers.dev`
 - Or custom domain: `https://api.yourdomain.com`
 
 **Example:**
+
 ```bash
 docker run -d \
   -p 8080:80 \
@@ -206,6 +218,7 @@ docker run -d \
 ### Without Environment Variable
 
 If `VITE_WORKER_API` is not set:
+
 - Uses `window.location.origin`
 - Expects worker at same domain
 - Suitable for proxied setups
@@ -215,16 +228,19 @@ If `VITE_WORKER_API` is not set:
 ### Port Mapping
 
 **Default:**
+
 ```bash
 -p 8080:80
 ```
 
 **Custom Port:**
+
 ```bash
 -p 3000:80  # Access on http://localhost:3000
 ```
 
 **HTTPS with Reverse Proxy:**
+
 ```bash
 # Use nginx or Caddy as reverse proxy
 # See Reverse Proxy section below
@@ -233,6 +249,7 @@ If `VITE_WORKER_API` is not set:
 ### Networking with Worker
 
 **Option 1: Cloud Worker (Recommended)**
+
 ```
 Docker Container (Frontend)
     ↓ HTTPS
@@ -242,6 +259,7 @@ Cloudflare D1 (Databases)
 ```
 
 **Option 2: Docker Network (Local Dev)**
+
 ```
 Docker Container (Frontend)
     ↓ HTTP
@@ -254,11 +272,12 @@ Docker Container (Worker Dev)
 ### nginx
 
 **nginx.conf:**
+
 ```nginx
 server {
     listen 80;
     server_name d1.yourdomain.com;
-    
+
     location / {
         proxy_pass http://localhost:8080;
         proxy_set_header Host $host;
@@ -270,14 +289,15 @@ server {
 ```
 
 **With HTTPS:**
+
 ```nginx
 server {
     listen 443 ssl;
     server_name d1.yourdomain.com;
-    
+
     ssl_certificate /path/to/cert.pem;
     ssl_certificate_key /path/to/key.pem;
-    
+
     location / {
         proxy_pass http://localhost:8080;
         proxy_set_header Host $host;
@@ -289,6 +309,7 @@ server {
 ### Caddy
 
 **Caddyfile:**
+
 ```
 d1.yourdomain.com {
     reverse_proxy localhost:8080
@@ -296,6 +317,7 @@ d1.yourdomain.com {
 ```
 
 **Benefits:**
+
 - Automatic HTTPS
 - Automatic certificate renewal
 - Simple configuration
@@ -303,6 +325,7 @@ d1.yourdomain.com {
 ### Traefik
 
 **docker-compose.yml with Traefik:**
+
 ```yaml
 services:
   traefik:
@@ -332,6 +355,7 @@ services:
 **Note:** Frontend is stateless (no data stored in container).
 
 All data resides in:
+
 - Cloudflare D1 databases (via Worker)
 - Browser localStorage (theme preference)
 
@@ -342,23 +366,27 @@ No volumes needed for data persistence.
 ### Best Practices
 
 **1. Use Specific Version Tag:**
+
 ```bash
 docker pull writenotenow/d1-manager:v2.4.0
 ```
 
 **2. Enable Health Checks:**
+
 ```yaml
 services:
   d1-manager:
     image: writenotenow/d1-manager:v2.4.0
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost"]
+      test:
+        ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost"]
       interval: 30s
       timeout: 10s
       retries: 3
 ```
 
 **3. Set Resource Limits:**
+
 ```yaml
 services:
   d1-manager:
@@ -366,11 +394,12 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '0.5'
+          cpus: "0.5"
           memory: 512M
 ```
 
 **4. Use Restart Policy:**
+
 ```yaml
 services:
   d1-manager:
@@ -378,6 +407,7 @@ services:
 ```
 
 **5. Enable Logging:**
+
 ```yaml
 services:
   d1-manager:
@@ -391,12 +421,14 @@ services:
 ### Security
 
 **1. Run as Non-Root:**
+
 ```dockerfile
 # In Dockerfile
 USER nginx
 ```
 
 **2. Read-Only Filesystem:**
+
 ```yaml
 services:
   d1-manager:
@@ -407,6 +439,7 @@ services:
 ```
 
 **3. Drop Capabilities:**
+
 ```yaml
 services:
   d1-manager:
@@ -417,6 +450,7 @@ services:
 ```
 
 **4. Use HTTPS:**
+
 - Always use reverse proxy with HTTPS
 - Never expose directly to internet without TLS
 
@@ -425,18 +459,21 @@ services:
 ### Container Health
 
 **Check status:**
+
 ```bash
 docker ps
 docker inspect d1-manager
 ```
 
 **View logs:**
+
 ```bash
 docker logs d1-manager
 docker logs -f d1-manager  # Follow logs
 ```
 
 **Resource usage:**
+
 ```bash
 docker stats d1-manager
 ```
@@ -444,6 +481,7 @@ docker stats d1-manager
 ### Application Health
 
 **HTTP Health Check:**
+
 ```bash
 curl http://localhost:8080/
 ```
@@ -498,11 +536,13 @@ docker rename d1-manager-new d1-manager
 ### Container Won't Start
 
 **Check logs:**
+
 ```bash
 docker logs d1-manager
 ```
 
 **Common issues:**
+
 - Port already in use
 - Invalid environment variables
 - Insufficient resources
@@ -510,16 +550,19 @@ docker logs d1-manager
 ### Can't Access Application
 
 **Check container is running:**
+
 ```bash
 docker ps | grep d1-manager
 ```
 
 **Check port mapping:**
+
 ```bash
 docker port d1-manager
 ```
 
 **Test locally:**
+
 ```bash
 docker exec -it d1-manager wget -O- http://localhost
 ```
@@ -527,11 +570,13 @@ docker exec -it d1-manager wget -O- http://localhost
 ### Worker API Connection Fails
 
 **Verify VITE_WORKER_API:**
+
 ```bash
 docker inspect d1-manager | grep VITE_WORKER_API
 ```
 
 **Test worker endpoint:**
+
 ```bash
 curl https://your-worker.workers.dev/api/databases
 ```
@@ -541,11 +586,13 @@ curl https://your-worker.workers.dev/api/databases
 ### High Memory Usage
 
 **Check stats:**
+
 ```bash
 docker stats d1-manager
 ```
 
 **Set memory limit:**
+
 ```bash
 docker run -d \
   --name d1-manager \
@@ -574,20 +621,20 @@ spec:
         app: d1-manager
     spec:
       containers:
-      - name: d1-manager
-        image: writenotenow/d1-manager:v2.4.0
-        ports:
-        - containerPort: 80
-        env:
-        - name: VITE_WORKER_API
-          value: "https://your-worker.workers.dev"
-        resources:
-          limits:
-            cpu: "500m"
-            memory: "512Mi"
-          requests:
-            cpu: "250m"
-            memory: "256Mi"
+        - name: d1-manager
+          image: writenotenow/d1-manager:v2.4.0
+          ports:
+            - containerPort: 80
+          env:
+            - name: VITE_WORKER_API
+              value: "https://your-worker.workers.dev"
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
 ---
 apiVersion: v1
 kind: Service
@@ -597,9 +644,9 @@ spec:
   selector:
     app: d1-manager
   ports:
-  - protocol: TCP
-    port: 80
-    targetPort: 80
+    - protocol: TCP
+      port: 80
+      targetPort: 80
   type: LoadBalancer
 ```
 
@@ -614,11 +661,13 @@ kubectl apply -f deployment.yaml
 **Official Image:** `writenotenow/d1-manager`
 
 **Available Tags:**
+
 - `latest` - Latest stable release
 - `v2.4.0` - Specific version
 - `dev` - Development builds
 
 **Pull:**
+
 ```bash
 docker pull writenotenow/d1-manager:latest
 ```
@@ -633,4 +682,3 @@ docker pull writenotenow/d1-manager:latest
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

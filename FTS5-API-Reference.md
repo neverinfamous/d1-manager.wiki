@@ -8,17 +8,17 @@ All FTS5 endpoints are prefixed with `/api/fts5/:databaseId`
 
 ## Endpoints Overview
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/fts5/:dbId/list` | List all FTS5 tables |
-| POST | `/api/fts5/:dbId/create` | Create new FTS5 table |
-| POST | `/api/fts5/:dbId/create-from-table` | Convert existing table to FTS5 |
-| GET | `/api/fts5/:dbId/:tableName/config` | Get FTS5 table configuration |
-| DELETE | `/api/fts5/:dbId/:tableName` | Delete FTS5 table |
-| POST | `/api/fts5/:dbId/:tableName/rebuild` | Rebuild FTS5 index |
-| POST | `/api/fts5/:dbId/:tableName/optimize` | Optimize FTS5 index |
-| POST | `/api/fts5/:dbId/:tableName/search` | Search FTS5 table |
-| GET | `/api/fts5/:dbId/:tableName/stats` | Get FTS5 statistics |
+| Method | Endpoint                              | Description                    |
+| ------ | ------------------------------------- | ------------------------------ |
+| GET    | `/api/fts5/:dbId/list`                | List all FTS5 tables           |
+| POST   | `/api/fts5/:dbId/create`              | Create new FTS5 table          |
+| POST   | `/api/fts5/:dbId/create-from-table`   | Convert existing table to FTS5 |
+| GET    | `/api/fts5/:dbId/:tableName/config`   | Get FTS5 table configuration   |
+| DELETE | `/api/fts5/:dbId/:tableName`          | Delete FTS5 table              |
+| POST   | `/api/fts5/:dbId/:tableName/rebuild`  | Rebuild FTS5 index             |
+| POST   | `/api/fts5/:dbId/:tableName/optimize` | Optimize FTS5 index            |
+| POST   | `/api/fts5/:dbId/:tableName/search`   | Search FTS5 table              |
+| GET    | `/api/fts5/:dbId/:tableName/stats`    | Get FTS5 statistics            |
 
 ---
 
@@ -29,9 +29,11 @@ Get all FTS5 virtual tables in a database.
 **Endpoint:** `GET /api/fts5/:dbId/list`
 
 **Parameters:**
+
 - `dbId` (path): Database ID
 
 **Response:**
+
 ```json
 {
   "result": [
@@ -67,9 +69,11 @@ Create a new FTS5 virtual table from scratch.
 **Endpoint:** `POST /api/fts5/:dbId/create`
 
 **Parameters:**
+
 - `dbId` (path): Database ID
 
 **Request Body:**
+
 ```json
 {
   "tableName": "articles_fts",
@@ -89,6 +93,7 @@ Create a new FTS5 virtual table from scratch.
 ```
 
 **Fields:**
+
 - `tableName` (string, required): Name for the FTS5 table
 - `columns` (string[], required): Columns to index
 - `tokenizer` (object, required): Tokenizer configuration
@@ -102,6 +107,7 @@ Create a new FTS5 virtual table from scratch.
 - `contentRowId` (string, optional): ROWID column in content table
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -121,9 +127,11 @@ Convert an existing table to FTS5 with optional triggers.
 **Endpoint:** `POST /api/fts5/:dbId/create-from-table`
 
 **Parameters:**
+
 - `dbId` (path): Database ID
 
 **Request Body:**
+
 ```json
 {
   "sourceTable": "articles",
@@ -145,6 +153,7 @@ Convert an existing table to FTS5 with optional triggers.
 ```
 
 **Fields:**
+
 - `sourceTable` (string, required): Source table name
 - `ftsTableName` (string, required): Name for FTS5 table
 - `columns` (string[], required): Columns to index
@@ -154,6 +163,7 @@ Convert an existing table to FTS5 with optional triggers.
 - `createTriggers` (boolean, optional): Create sync triggers (default: false)
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -174,10 +184,12 @@ Retrieve the configuration of an FTS5 table.
 **Endpoint:** `GET /api/fts5/:dbId/:tableName/config`
 
 **Parameters:**
+
 - `dbId` (path): Database ID
 - `tableName` (path): FTS5 table name
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -210,10 +222,12 @@ Drop an FTS5 virtual table.
 **Endpoint:** `DELETE /api/fts5/:dbId/:tableName`
 
 **Parameters:**
+
 - `dbId` (path): Database ID
 - `tableName` (path): FTS5 table name
 
 **Response:**
+
 ```json
 {
   "success": true
@@ -231,10 +245,12 @@ Completely rebuild the FTS5 index.
 **Endpoint:** `POST /api/fts5/:dbId/:tableName/rebuild`
 
 **Parameters:**
+
 - `dbId` (path): Database ID
 - `tableName` (path): FTS5 table name
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -255,10 +271,12 @@ Optimize the FTS5 index to reduce fragmentation.
 **Endpoint:** `POST /api/fts5/:dbId/:tableName/optimize`
 
 **Parameters:**
+
 - `dbId` (path): Database ID
 - `tableName` (path): FTS5 table name
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -279,10 +297,12 @@ Perform a full-text search with ranking and highlighting.
 **Endpoint:** `POST /api/fts5/:dbId/:tableName/search`
 
 **Parameters:**
+
 - `dbId` (path): Database ID
 - `tableName` (path): FTS5 table name
 
 **Request Body:**
+
 ```json
 {
   "query": "sqlite database",
@@ -303,6 +323,7 @@ Perform a full-text search with ranking and highlighting.
 ```
 
 **Fields:**
+
 - `query` (string, required): FTS5 MATCH query
 - `columns` (string[], optional): Search in specific columns only
 - `limit` (number, optional): Max results (default: 50)
@@ -314,6 +335,7 @@ Perform a full-text search with ranking and highlighting.
 - `snippetOptions` (object, optional): Snippet configuration
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -341,6 +363,7 @@ Perform a full-text search with ranking and highlighting.
 ```
 
 **Response Fields:**
+
 - `results` (array): Search result objects
   - `row` (object): Full row data
   - `rank` (number): BM25 relevance score (lower/negative is better)
@@ -350,6 +373,7 @@ Perform a full-text search with ranking and highlighting.
 - `meta` (object): Query metadata
 
 **Search Query Operators:**
+
 - `AND`, `OR`, `NOT`: Boolean operators
 - `"exact phrase"`: Phrase matching
 - `prefix*`: Prefix wildcard (requires prefix index)
@@ -357,6 +381,7 @@ Perform a full-text search with ranking and highlighting.
 - `NEAR(term1 term2, N)`: Proximity search
 
 **Examples:**
+
 ```json
 // Simple search
 {"query": "sqlite"}
@@ -386,10 +411,12 @@ Get statistics about an FTS5 table.
 **Endpoint:** `GET /api/fts5/:dbId/:tableName/stats`
 
 **Parameters:**
+
 - `dbId` (path): Database ID
 - `tableName` (path): FTS5 table name
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -405,6 +432,7 @@ Get statistics about an FTS5 table.
 ```
 
 **Response Fields:**
+
 - `tableName` (string): FTS5 table name
 - `rowCount` (number): Number of indexed rows
 - `indexSize` (number): Index size in bytes
@@ -416,12 +444,12 @@ Get statistics about an FTS5 table.
 
 ## Error Codes
 
-| HTTP Status | Error | Description |
-|-------------|-------|-------------|
-| 400 | Invalid tokenizer config | Tokenizer type or parameters invalid |
-| 400 | Table is not FTS5 | Attempted FTS5 operation on regular table |
-| 404 | Table not found | FTS5 table doesn't exist |
-| 500 | Query failed | FTS5 query execution error |
+| HTTP Status | Error                    | Description                               |
+| ----------- | ------------------------ | ----------------------------------------- |
+| 400         | Invalid tokenizer config | Tokenizer type or parameters invalid      |
+| 400         | Table is not FTS5        | Attempted FTS5 operation on regular table |
+| 404         | Table not found          | FTS5 table doesn't exist                  |
+| 500         | Query failed             | FTS5 query execution error                |
 
 ---
 
@@ -481,4 +509,3 @@ curl -X POST https://d1.yourdomain.com/api/fts5/abc123/create-from-table \
 - [FTS5 Full-Text Search Guide](./FTS5-Full-Text-Search.md)
 - [Main API Reference](./API-Reference.md)
 - [SQLite FTS5 Documentation](https://www.sqlite.org/fts5.html)
-

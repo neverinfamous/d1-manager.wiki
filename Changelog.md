@@ -7,6 +7,7 @@ All notable changes to the D1 Database Manager are documented here.
 ## [Unreleased]
 
 ### Changed
+
 - **Node.js 24 LTS Baseline**: Upgraded from Node 22 to Node 24 LTS across all configurations
   - Dockerfile updated to use `node:24-alpine` for both builder and runtime stages
   - GitHub Actions workflows updated to use Node 24.x as primary version
@@ -14,6 +15,7 @@ All notable changes to the D1 Database Manager are documented here.
   - README prerequisites updated to specify Node.js 24+ (LTS)
 
 ### Fixed
+
 - **Query Builder Results Display**: Fixed bug where clicking Execute in the Query Builder tab produced no visual feedback despite the query executing successfully on the backend
   - Results panel was gated on `results.length > 0`, hiding the panel entirely for zero-row results and providing no execution feedback
   - Now displays Results panel after every successful execution with row count, execution time, and served-by region/replica metadata
@@ -21,11 +23,12 @@ All notable changes to the D1 Database Manager are documented here.
   - Added CSV export button for result data (matching SQL Editor feature parity)
 
 ### Dependencies
+
 - **@babel/core**: Updated 7.28.6 → 7.29.0
-- **@cloudflare/workers-types**: Updated 4.20260114.0 → 4.20260203.0
-- **@types/node**: Updated 25.0.8 → 25.2.0
-- **@types/react**: Updated 19.2.8 → 19.2.11
-- **@vitejs/plugin-react**: Updated 5.1.2 → 5.1.3
+- **@cloudflare/workers-types**: Updated 4.20260114.0 → 4.20260210.0
+- **@types/node**: Updated 25.0.8 → 25.2.3
+- **@types/react**: Updated 19.2.8 → 19.2.13
+- **@vitejs/plugin-react**: Updated 5.1.2 → 5.1.4
 - **eslint-plugin-react-refresh**: Updated 0.4.26 → 0.5.0
 - **globals**: Updated 17.0.0 → 17.3.0
 - **jspdf**: Updated 4.0.0 → 4.1.0
@@ -33,13 +36,15 @@ All notable changes to the D1 Database Manager are documented here.
 - **react-dom**: Updated 19.2.3 → 19.2.4
 - **lucide-react**: Updated 0.562.0 → 0.563.0
 - **sql-formatter**: Updated 15.6.12 → 15.7.0
-- **typescript-eslint**: Updated 8.53.0 → 8.54.0
-- **wrangler**: Updated 4.59.1 → 4.62.0
-- **esbuild**: Updated 0.25.12 → 0.27.2 (added override to force transitive deps via drizzle-kit)
+- **typescript-eslint**: Updated 8.53.0 → 8.55.0
+- **wrangler**: Updated 4.59.1 → 4.64.0
+- **esbuild**: Updated 0.25.12 → 0.27.3 (added override to force transitive deps via drizzle-kit)
+- **drizzle-kit**: Updated 0.31.8 → 0.31.9
 - **tar**: Updated override 7.5.2 → 7.5.7 (CVE-2026-23745, CVE-2026-23950, CVE-2026-24842)
 - **@isaacs/brace-expansion**: Added override ^5.0.1 (GHSA-7h2j-956f-4vf2)
 
 ### Security
+
 - **CVE-2026-24842** (tar path traversal): Updated tar override to 7.5.7 to address additional path traversal vulnerability
 - **GHSA-7h2j-956f-4vf2** (@isaacs/brace-expansion ReDoS): Added override ^5.0.1 to fix critical regex complexity vulnerability (CVSS 9.2)
 - **CVE-2026-23745** (tar path traversal): Updated tar to 7.5.7 in Dockerfile npm patching and package.json override
@@ -47,12 +52,14 @@ All notable changes to the D1 Database Manager are documented here.
 - **CodeQL js/stack-trace-exposure**: Replaced error sanitization with `classifySqlError` allowlist function that returns only predefined static strings - no data from original error flows to response, fully breaking taint tracking
 
 ### CI/CD
+
 - **Fixed Docker Security Gate**: Restructured `docker-publish.yml` to properly gate Docker Hub publishing on security scan results
   - Previous: Platform images were pushed during `build-platform` before security scan ran
   - Now: Images are built in `build-platform` (no push), scanned in `security-scan`, then pushed in new `push-platform` job only after scan passes
   - Ensures no Docker images are published if security vulnerabilities are detected
 
 ### Code Quality
+
 - **ESLint Remediation**: Eliminated all `eslint-disable` comments from the codebase
   - Applied `useCallback` memoization pattern to 15 React components for proper `react-hooks/exhaustive-deps` compliance
   - Affected components: App, BackupRestoreHub, CloneDatabaseDialog, DatabaseComparison, DatabaseView, DrizzleConsole, ExportDatabaseDialog, FTS5FromTableConverter, FTS5Manager, IndexAnalyzer, JobHistory, JobHistoryDialog, QueryBuilder, R2RestoreDialog, TableView
@@ -64,6 +71,7 @@ All notable changes to the D1 Database Manager are documented here.
 ## [2.4.0] - January 13, 2026
 
 ### Added
+
 - **Schema Comparison with Migration Script Generation**: Enhanced Database Comparison with SQL migration script generation
   - Compare two databases to view schema differences (tables, columns, indexes, foreign keys, triggers)
   - Generate executable SQL migration scripts from schema differences
@@ -75,12 +83,15 @@ All notable changes to the D1 Database Manager are documented here.
   - New backend endpoint: `GET /api/tables/:dbId/schema-full` for comprehensive schema introspection
 
 ### Fixed
+
 - **Local Development Server**: Fixed "Cannot read properties of undefined (reading 'fetch')" error when running `npx wrangler dev --config wrangler.dev.toml` - Worker now properly handles missing ASSETS binding in local dev (ASSETS is only available in production, Vite serves frontend locally)
 
 ### Security
+
 - **Documented** CVE-2026-22184 (zlib buffer overflow in untgz) - NOT EXPLOITABLE (D1 Manager does not use untgz utility); awaiting zlib 1.3.1.3 from Alpine
 
 ### Dependencies
+
 - **Types Group**: Updated `@types/node` 25.0.7 → 25.0.8
 - **wrangler**: Updated 4.58.0 → 4.59.1
 - **@cloudflare/workers-types**: Updated 4.20260111.0 → 4.20260113.0
@@ -93,6 +104,7 @@ All notable changes to the D1 Database Manager are documented here.
 ## [2.3.0] - January 7, 2026
 
 ### Added
+
 - **Query Insights Tab**: New tab in Metrics Dashboard for slow query analysis
   - Powered by Cloudflare's `d1QueriesAdaptiveGroups` GraphQL Analytics API
   - Performance summary cards: Critical (>100ms), Moderate (50-100ms), Fast (<50ms) queries
@@ -102,6 +114,7 @@ All notable changes to the D1 Database Manager are documented here.
   - Tabbed interface: "Overview" for existing charts, "Query Insights" for slow queries
 
 ### Dependencies
+
 - **@cloudflare/workers-types**: Updated 4.20260103.0 → 4.20260107.1
 - **@radix-ui/react-tabs**: Added for Query Insights tabbed interface
 
@@ -110,6 +123,7 @@ All notable changes to the D1 Database Manager are documented here.
 ## [2.2.0] - January 7, 2026
 
 ### Added
+
 - **Portable Export Formats**: Export databases in SQL, JSON, or CSV/ZIP format
   - SQL: Full database dump with schema and data (standard .sql file)
   - JSON: Portable JSON format with metadata and table data as arrays of objects
@@ -128,24 +142,29 @@ All notable changes to the D1 Database Manager are documented here.
   - Rate limiting with 300ms delay between databases prevents API throttling
 
 ### Improved
+
 - **Export Rate Limiting**: Increased inter-table delay from 100ms to 300ms with exponential backoff retry (2s→4s→8s) for 429 errors
 - **Import Cache Refresh**: Database list now automatically refreshes after successful import (no page reload needed)
 
 ### Developer Experience
+
 - **Auto-detect local vs production**: Environment configuration simplified with `.env.development` auto-loaded by Vite during `npm run dev`. No more manually commenting/uncommenting `.env` to switch between dev and prod.
 - **Simplified** Wrangler config - `wrangler.toml` now committed to repo; removed `wrangler.toml.example` and `wrangler.jsonc`
 
 ### Security
+
 - **Fixed** CodeQL alert for incomplete string escaping in AI Search markdown export - Now escapes backslashes before pipes to prevent escaping bypass
 - **Upgraded** Node.js from 20-alpine to 22-alpine (Node 20 EOL April 2026)
 - **Upgraded** curl 8.17.0-r1 → 8.18.0-r0 - Fixes CVE-2025-14819, CVE-2025-14017, CVE-2025-14524 (various curl vulnerabilities)
 - **Documented** CVE-2025-60876 (busybox wget) - Not exploitable (D1 Manager uses curl); awaiting Alpine patch
 
 ### CI/CD
+
 - **Fixed** Docker gating to properly block on CodeQL security alerts - Added `fail-on: error` to CodeQL analyze step
 - **Improved** Docker Scout scanning to use official `docker/scout-action@v1` with `only-fixed: true` filter - Only blocks on fixable critical/high vulnerabilities, uploads SARIF to GitHub Security tab
 
 ### Dependencies
+
 - **wrangler**: Updated 4.54.0 → 4.57.0
 - **vite**: Updated 7.3.0 → 7.3.1
 
@@ -154,10 +173,12 @@ All notable changes to the D1 Database Manager are documented here.
 ## [2.1.0] - January 7, 2026
 
 ### Documentation
+
 - **Added** [[Upgrade Guide]] to wiki - Comprehensive documentation for the automated in-app upgrade system covering all 5 schema migrations
 - **Updated** [[Webhooks]] wiki page - Complete rewrite for 13-event webhook engine with streamlined event categories
 
 ### Added
+
 - **AI Search Integration**: Semantic search over D1 database schemas and data using Cloudflare AI Search (AutoRAG)
   - D1→R2 connector pattern: exports database content as markdown for indexing
   - Export formats: schema.md, tables/{name}.md, relationships.md, data/{name}.md
@@ -189,6 +210,7 @@ All notable changes to the D1 Database Manager are documented here.
   - Navigation tab between Metrics and Webhooks
 
 ### Security
+
 - **jspdf Local File Inclusion/Path Traversal**: Updated jspdf from 3.0.4 to 4.0.0 to address path traversal vulnerability
   - Affected methods: `loadFile`, `addImage`, `html`, `addFont` in node.js builds
   - User-controlled paths could retrieve arbitrary local file contents and embed them in generated PDFs
@@ -203,6 +225,7 @@ All notable changes to the D1 Database Manager are documented here.
   - See [GitHub Advisory CVE-2025-64756](https://github.com/advisories/GHSA-xj72-wvfv-8985) for details
 
 ### CI/CD
+
 - **Explicit Docker Gating**: Docker image publishing is now gated on lint and CodeQL verification
   - Added `lint` prerequisite job to `docker-publish.yml` (ESLint, frontend build, worker dry-run)
   - Added `codeql` prerequisite job for security analysis before image builds
@@ -219,11 +242,13 @@ All notable changes to the D1 Database Manager are documented here.
   - `actions/download-artifact`: v4 → v7
 
 ### Dependencies
+
 - **ESLint Group**: Updated `eslint` 9.36.0 → 9.39.2, `eslint-plugin-react-refresh` 0.4.14 → 0.4.26, `typescript-eslint` 8.50.1 → 8.52.0, `globals` 16.4.0 → 17.0.0
 - **Types Group**: Updated `@types/node` 24.9.1 → 24.9.3, `@types/react` 19.2.2 → 19.2.3, `@types/react-dom` 19.2.2 → 19.2.3
 - **sql-formatter**: Updated 15.6.10 → 15.6.12
 
 ### Changed
+
 - **TailwindCSS v4 Upgrade**: Migrated from TailwindCSS 3.4.19 to 4.1.17
   - Replaced `tailwindcss` PostCSS plugin with `@tailwindcss/postcss`
   - Added `@tailwindcss/vite` for Vite integration
@@ -233,6 +258,7 @@ All notable changes to the D1 Database Manager are documented here.
   - Deleted legacy `tailwind.config.js` file
 
 ### Fixed
+
 - **React Version Mismatch**: Fixed React error #527 caused by mismatched versions
   - Aligned `react-dom` (19.2.1 → 19.2.3) to match `react` version
   - React and React-DOM must always be the same version
@@ -259,6 +285,7 @@ All notable changes to the D1 Database Manager are documented here.
 This major release transforms D1 Database Manager into an enterprise-ready solution with Drizzle ORM integration, scheduled R2 backups, a comprehensive metrics dashboard, and dramatic performance improvements. No breaking changes - all new features are additive.
 
 ### Added
+
 - **Scheduled R2 Backups**: Automated backup scheduling for D1 databases to R2 storage
   - Configure daily, weekly, or monthly backup schedules per database
   - Backups run automatically via Cloudflare Workers cron triggers (hourly check)
@@ -332,14 +359,17 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
   - Uses D1 HTTP API with existing credentials (no additional configuration)
 
 ### Changed
+
 - **Query Console UI**: Moved Clear button to the left side of the card header for better visual hierarchy
 
 ### Removed
+
 - **Table View Row Filters**: Removed the "Filter Rows" feature from Table View
   - The existing client-side row search (in the toolbar) remains available for quick filtering
   - Simplifies the UI and reduces complexity
 
 ### Fixed
+
 - **SQL Validator False Positives**: Fixed keyword misspelling detection showing incorrect suggestions
   - Removed `INTO` from its own misspellings list (was showing "Did you mean 'INTO'? Found 'INTO'")
   - Removed `VALUE` from `VALUES` misspellings (common column name was being flagged)
@@ -354,6 +384,7 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
   - Clear error messages with suggestions for invalid names
 
 ### Performance
+
 - **ER Diagram Load Optimization**: ER Diagram now loads with a single API call instead of N+1 calls
   - Added `includeSchemas` parameter to `/api/tables/{dbId}/foreign-keys` endpoint
   - Backend returns full column schemas for all tables in one request
@@ -396,6 +427,7 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
   - Shorter TTL (2 min) since metrics data updates more frequently
 
 ### Added
+
 - **Unified Backup & Restore Hub**: Centralized dialog for managing both undo history and R2 backups
   - Replaces separate Undo History and R2 Restore dialogs with a single, tabbed interface
   - **Quick Restore Tab**: Undo recent destructive operations (last 10 dropped tables, columns, deleted rows)
@@ -406,12 +438,12 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
   - Info panel explains the difference between Quick Restore and R2 Backups
   - Select All / Deselect All for bulk operations
 - **Backup Options in Delete Dialogs**: Both Delete Database and Delete Table dialogs now include backup functionality
-  - **Delete Database Dialog**: 
+  - **Delete Database Dialog**:
     - R2 backup button (if configured) to create full database backup before deletion
     - Direct download option to export database as SQL file
     - Confirmation checkbox required before deletion can proceed
     - Warning panel explains the importance of backing up
-  - **Delete Table Dialog**: 
+  - **Delete Table Dialog**:
     - Export Tables button to download table(s) as SQL file before deletion
     - Confirmation checkbox required before deletion can proceed
     - Hint about using R2 Backup for full database snapshots
@@ -450,6 +482,7 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
   - Small delay between index creations to avoid rate limits
 
 ### Optimized
+
 - **Table Schema Caching**: Added 5-minute client-side caching
   - Schema fetched once per table per session
   - Cache invalidated on column add/rename/modify/delete
@@ -467,9 +500,11 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
 - **Unified Cache Invalidation**: All FK/schema-related operations now properly invalidate related caches
 
 ### Removed
+
 - **Production Badge**: Removed the "production" badge from database cards and list view as it always shows "production" (D1 doesn't have development mode) and provided no useful information
 
 ### Fixed
+
 - **Database Rename D1 Eventual Consistency**: Fixed rename failures caused by D1's eventual consistency
   - Added 3-second delay before verification to allow data to become visible
   - Added retry logic (up to 3 attempts with delays) for verification step
@@ -506,6 +541,7 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
   - Uses `in` operator to detect explicitly provided values vs missing properties
 
 ### Added
+
 - **Fullscreen Mode for Relationship Diagrams**: View Foreign Key Editor and ER Diagram in fullscreen
   - Maximize button in toolbar expands diagram to fill entire viewport
   - Press Escape or click minimize button to exit fullscreen
@@ -669,6 +705,7 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
 - **Observability Documentation**: Integration guides for Datadog, Grafana Cloud, and Sentry
 
 ### Changed
+
 - **Foreign Key Editor Alphabetization**: Tables and columns are now sorted alphabetically in dropdown lists
   - Source Table and Target Table lists sorted by name
   - Source Column and Target Column lists sorted by name
@@ -755,6 +792,7 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
   - Configured `no-console: warn` for frontend, `off` for worker
 
 ### Fixed
+
 - **Foreign Key Graph API Optimization**: Significantly reduced API calls and improved responsiveness for the Relationships tab
   - Previous: Sequential API calls (3N calls for N tables: table_info, COUNT, foreign_key_list each)
   - Now: Parallel batch processing with controlled concurrency (batches of 5 tables, 3 queries each in parallel)
@@ -847,7 +885,6 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
   - Used optional chaining (`?.`) instead of manual null checks
   - Changed type imports to use `import type` syntax
   - Fixed strict boolean expression violations
-  
 - **Worker Routes** (15+ files):
   - Replaced `String.match()` with `RegExp.exec()` throughout
   - Changed `Array<T>` to `T[]` in all type definitions
@@ -856,7 +893,6 @@ This major release transforms D1 Database Manager into an enterprise-ready solut
   - Fixed index signature property access with bracket notation
   - Removed inferrable type annotations from parameters
   - Used `Record<K,V>` instead of index signatures
-  
 - **Worker Utilities** (10+ files):
   - Added explicit return types to session management functions
   - Fixed circular dependency detector array types

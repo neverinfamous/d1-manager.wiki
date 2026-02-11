@@ -11,6 +11,7 @@ D1 Manager follows a simplified Git workflow optimized for open-source collabora
 ### Main Branch
 
 **`main` branch:**
+
 - Production-ready code
 - Protected branch
 - All changes via pull requests
@@ -19,6 +20,7 @@ D1 Manager follows a simplified Git workflow optimized for open-source collabora
 ### Feature Branches
 
 **Naming convention:**
+
 ```
 feature/feature-name
 fix/bug-name
@@ -27,6 +29,7 @@ refactor/code-improvement
 ```
 
 **Examples:**
+
 ```
 feature/cascade-simulator
 fix/filter-persistence-bug
@@ -39,17 +42,20 @@ refactor/extract-filter-logic
 ### 1. Fork and Clone
 
 **Fork the repository:**
+
 ```
 GitHub → Fork button → Create fork
 ```
 
 **Clone your fork:**
+
 ```bash
 git clone https://github.com/YOUR_USERNAME/d1-manager.git
 cd d1-manager
 ```
 
 **Add upstream remote:**
+
 ```bash
 git remote add upstream https://github.com/neverinfamous/d1-manager.git
 ```
@@ -57,12 +63,14 @@ git remote add upstream https://github.com/neverinfamous/d1-manager.git
 ### 2. Create Feature Branch
 
 **Update main:**
+
 ```bash
 git checkout main
 git pull upstream main
 ```
 
 **Create branch:**
+
 ```bash
 git checkout -b feature/your-feature
 ```
@@ -70,6 +78,7 @@ git checkout -b feature/your-feature
 ### 3. Make Changes
 
 **Development workflow:**
+
 ```bash
 # Make code changes
 # Test locally (see Local Development guide)
@@ -77,12 +86,14 @@ git checkout -b feature/your-feature
 ```
 
 **Commit messages:**
+
 ```bash
 git add .
 git commit -m "feat: add cascade impact simulator"
 ```
 
 **Follow Conventional Commits:**
+
 - `feat:` - New feature
 - `fix:` - Bug fix
 - `docs:` - Documentation
@@ -94,12 +105,14 @@ git commit -m "feat: add cascade impact simulator"
 ### 4. Keep Branch Updated
 
 **Sync with upstream:**
+
 ```bash
 git fetch upstream
 git rebase upstream/main
 ```
 
 **Resolve conflicts if any:**
+
 ```bash
 # Fix conflicts
 git add .
@@ -109,11 +122,13 @@ git rebase --continue
 ### 5. Push to Fork
 
 **First push:**
+
 ```bash
 git push origin feature/your-feature
 ```
 
 **After rebase:**
+
 ```bash
 git push origin feature/your-feature --force-with-lease
 ```
@@ -131,6 +146,7 @@ git push origin feature/your-feature --force-with-lease
 ### As Author
 
 **After submitting PR:**
+
 1. Wait for automated checks
 2. Wait for maintainer review (1-3 days)
 3. Address feedback promptly
@@ -138,6 +154,7 @@ git push origin feature/your-feature --force-with-lease
 5. Request re-review
 
 **Responding to feedback:**
+
 - Be professional and courteous
 - Ask questions if unclear
 - Explain your reasoning
@@ -147,6 +164,7 @@ git push origin feature/your-feature --force-with-lease
 ### As Reviewer
 
 **Review checklist:**
+
 - [ ] Code quality and readability
 - [ ] Tests pass
 - [ ] Documentation updated
@@ -156,6 +174,7 @@ git push origin feature/your-feature --force-with-lease
 - [ ] Performance considerations
 
 **Providing feedback:**
+
 - Be constructive and specific
 - Suggest improvements
 - Praise good work
@@ -167,6 +186,7 @@ git push origin feature/your-feature --force-with-lease
 ### Local Testing
 
 **Minimum requirements:**
+
 ```bash
 # Start both dev servers
 npm run dev  # Terminal 1
@@ -179,6 +199,7 @@ npx wrangler dev --config wrangler.dev.toml --local  # Terminal 2
 ```
 
 **Manual testing checklist:**
+
 - [ ] Feature works as expected
 - [ ] No console errors
 - [ ] No TypeScript errors
@@ -189,6 +210,7 @@ npx wrangler dev --config wrangler.dev.toml --local  # Terminal 2
 ### Optional Production Testing
 
 **Deploy to your Cloudflare account:**
+
 ```bash
 # Edit wrangler.toml with your configuration
 # Add your database_id and other settings
@@ -205,12 +227,14 @@ npx wrangler deploy
 ### Commit Frequency
 
 **Commit often:**
+
 - Small, logical changes
 - One feature/fix per commit
 - Easier to review
 - Easier to revert
 
 **Examples:**
+
 ```bash
 git commit -m "feat: add cascade graph visualization"
 git commit -m "feat: add row count calculation"
@@ -220,6 +244,7 @@ git commit -m "feat: add export functionality"
 ### Commit Messages
 
 **Good commit messages:**
+
 ```
 feat: add database comparison feature
 
@@ -230,6 +255,7 @@ feat: add database comparison feature
 ```
 
 **Bad commit messages:**
+
 ```
 fixed stuff
 update
@@ -240,11 +266,13 @@ wip
 ### Squashing Commits
 
 **Before merging:**
+
 - May be asked to squash commits
 - Combines multiple commits into one
 - Cleaner history
 
 **Interactive rebase:**
+
 ```bash
 git rebase -i HEAD~3  # Last 3 commits
 # Mark commits to squash
@@ -257,6 +285,7 @@ git push --force-with-lease
 ### Merge Conflicts
 
 **When rebasing:**
+
 ```bash
 git fetch upstream
 git rebase upstream/main
@@ -276,6 +305,7 @@ git rebase --abort
 ### Prevention
 
 **Keep branch updated:**
+
 ```bash
 # Sync regularly with upstream
 git fetch upstream
@@ -335,12 +365,14 @@ git push --force-with-lease
 ### Useful Git Commands
 
 **Check status:**
+
 ```bash
 git status
 git log --oneline
 ```
 
 **Undo changes:**
+
 ```bash
 git checkout -- file.txt  # Undo unstaged changes
 git reset HEAD file.txt   # Unstage file
@@ -348,6 +380,7 @@ git reset --soft HEAD~1   # Undo last commit, keep changes
 ```
 
 **Stash changes:**
+
 ```bash
 git stash         # Save changes temporarily
 git stash pop     # Restore stashed changes
@@ -355,6 +388,7 @@ git stash list    # List stashes
 ```
 
 **Cherry-pick commit:**
+
 ```bash
 git cherry-pick <commit-hash>
 ```
@@ -362,6 +396,7 @@ git cherry-pick <commit-hash>
 ### GitHub CLI
 
 **Install:**
+
 ```bash
 # macOS
 brew install gh
@@ -371,6 +406,7 @@ winget install GitHub.cli
 ```
 
 **Usage:**
+
 ```bash
 gh pr create      # Create PR from command line
 gh pr list        # List PRs
@@ -380,6 +416,7 @@ gh pr checkout 123  # Checkout PR #123
 ## Continuous Integration
 
 **Automated checks:**
+
 - TypeScript compilation
 - ESLint checks
 - Build successful
@@ -390,12 +427,14 @@ gh pr checkout 123  # Checkout PR #123
 ## Documentation Updates
 
 **Always update docs when:**
+
 - Adding new features
 - Changing APIs
 - Modifying configuration
 - Fixing bugs affecting usage
 
 **Files to check:**
+
 - README.md
 - Wiki pages
 - Code comments
@@ -404,6 +443,7 @@ gh pr checkout 123  # Checkout PR #123
 ## Getting Help
 
 **If stuck:**
+
 - Ask in PR comments
 - Open a discussion on GitHub
 - Check existing issues
@@ -419,4 +459,3 @@ gh pr checkout 123  # Checkout PR #123
 ---
 
 **Happy coding!** 🚀
-

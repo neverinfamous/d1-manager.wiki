@@ -31,6 +31,7 @@ Showing 3 of 12 databases matching "prod"
 ```
 
 **Features:**
+
 - **Instant filtering** - Results update as you type
 - **Case-insensitive** - "PROD", "prod", and "Prod" all match
 - **Partial matching** - Search "app" matches "my-app-db", "app-data", etc.
@@ -56,6 +57,7 @@ Toggle between grid and list layouts. Each database entry shows:
 ```
 
 **Card/List Information:**
+
 - **Checkbox** - For bulk operations
 - **Name** - Database name
 - **Badges** - FTS5 indicator, replication, STRICT/FTS5 counts, version
@@ -66,6 +68,7 @@ Toggle between grid and list layouts. Each database entry shows:
 - **Tables** - Number of tables
 
 **Quick Actions (grid and list):**
+
 - **Browse / Query / Rename / Clone** - Primary actions
 - **Import / Download / Optimize / Delete** - Secondary actions
 - **Backup/Restore (R2)** - Create or restore backups (when R2 is configured)
@@ -88,6 +91,7 @@ Use checkboxes to select multiple databases for bulk operations:
 3. Click **"Create"**
 
 **Name Requirements:**
+
 - 3-63 characters
 - Lowercase letters (a-z)
 - Numbers (0-9)
@@ -95,6 +99,7 @@ Use checkboxes to select multiple databases for bulk operations:
 - Must be unique
 
 **Valid Names:**
+
 ```
 ✅ my-database
 ✅ app-db-2024
@@ -103,6 +108,7 @@ Use checkboxes to select multiple databases for bulk operations:
 ```
 
 **Invalid Names:**
+
 ```
 ❌ MyDatabase (uppercase)
 ❌ db (too short)
@@ -164,18 +170,22 @@ Step 6/6: Cleaning up...                    100%
 After importing data, the system automatically verifies integrity:
 
 ✅ **Table Count Verification**
+
 - Ensures all tables were migrated
 - Checks source and target table counts match
 
 ✅ **Row Count Verification**
+
 - Validates row counts for each table
 - Confirms no data loss during migration
 
 ✅ **Schema Verification**
+
 - Checks column counts match
 - Ensures table structures are identical
 
 **If Verification Fails:**
+
 - New database is automatically deleted
 - Original database remains untouched
 - Detailed error message shows what failed
@@ -187,6 +197,7 @@ After importing data, the system automatically verifies integrity:
 Cloudflare D1's export API does not support virtual tables (FTS5). If your database contains FTS5 (Full-Text Search) tables, the rename operation will be immediately blocked with a clear error message listing the FTS5 tables.
 
 **Workaround:**
+
 1. Create a new database manually
 2. Migrate non-FTS5 tables using the migration wizard
 3. Recreate FTS5 tables manually in the new database
@@ -197,17 +208,20 @@ See **[[FTS5-Full-Text-Search]]** for more information about FTS5 tables.
 ### Important Warnings
 
 ⚠️ **Temporary Duplication:**
+
 - Both databases exist during migration
 - Counts toward your D1 quota temporarily
 - Original deleted after successful migration
 
 ⚠️ **Data Migration Limitations:**
+
 - DEFAULT values (like `datetime('now')`) are not preserved
 - Column structure, types, and constraints are migrated correctly
 - All data is migrated
 - Indexes are recreated
 
 ⚠️ **Risk of Data Loss:**
+
 - Always download a backup first
 - Migration can fail if quota exceeded
 - Network issues can interrupt process
@@ -224,6 +238,7 @@ See **[[R2-Backup-Restore]]** for complete backup documentation.
 ### Rollback on Failure
 
 If the rename fails:
+
 - The new database is automatically deleted
 - The original database remains unchanged
 - Error message displayed with details
@@ -269,6 +284,7 @@ Deleting database 3 of 3...
 Progress bar shows completion percentage.
 
 **Safety Backups:**
+
 - Delete dialogs offer an R2 backup option (when configured) and automatically create an undo snapshot
 - Backups appear in the Backup & Restore hub with `Delete Database` source tags, including orphaned backups for deleted databases
 
@@ -292,10 +308,12 @@ DELETE /api/databases/:dbId
 ### Select All / Clear Selection
 
 **Select All:**
+
 - Click **"Select All"** button
 - All databases selected instantly
 
 **Clear Selection:**
+
 - Click **"Clear Selection"** button
 - All checkboxes unchecked
 
@@ -304,6 +322,7 @@ DELETE /api/databases/:dbId
 Export multiple databases in your chosen format (SQL, JSON, or CSV) as a ZIP archive.
 
 **Steps:**
+
 1. Select databases using checkboxes
 2. Choose export format from dropdown (SQL/JSON/CSV)
 3. Click **"Download Selected"**
@@ -311,6 +330,7 @@ Export multiple databases in your chosen format (SQL, JSON, or CSV) as a ZIP arc
 5. ZIP file downloads automatically
 
 **Format Selection:**
+
 ```
 ┌─────────┐ ┌──────────────────────┐
 │  SQL ▼  │ │ Download Selected    │
@@ -318,6 +338,7 @@ Export multiple databases in your chosen format (SQL, JSON, or CSV) as a ZIP arc
 ```
 
 **Progress Indicator:**
+
 ```
 ┌─────────────────────────────────────────────────────┐
 │ ↻ Exporting my-database...           2 / 5 databases │
@@ -328,6 +349,7 @@ Export multiple databases in your chosen format (SQL, JSON, or CSV) as a ZIP arc
 ### Export Formats
 
 **SQL Format** (Default)
+
 - Complete database dump with CREATE TABLE + INSERT statements
 - Fully compatible with D1 import
 - Best for exact database recreation
@@ -340,6 +362,7 @@ databases-sql-1704614400000.zip
 ```
 
 **JSON Format**
+
 - Portable JSON with metadata and data as arrays of objects
 - Preserves column types in metadata
 - Good for data transformation pipelines
@@ -352,30 +375,34 @@ databases-json-1704614400000.zip
 ```
 
 JSON structure:
+
 ```json
 {
   "metadata": {
     "databaseName": "my-database",
     "exportedAt": "2024-01-07T10:00:00.000Z",
-    "tables": [{
-      "name": "users",
-      "columns": [
-        {"name": "id", "type": "INTEGER"},
-        {"name": "email", "type": "TEXT"}
-      ],
-      "rowCount": 100
-    }]
+    "tables": [
+      {
+        "name": "users",
+        "columns": [
+          { "name": "id", "type": "INTEGER" },
+          { "name": "email", "type": "TEXT" }
+        ],
+        "rowCount": 100
+      }
+    ]
   },
   "tables": {
     "users": [
-      {"id": 1, "email": "alice@example.com"},
-      {"id": 2, "email": "bob@example.com"}
+      { "id": 1, "email": "alice@example.com" },
+      { "id": 2, "email": "bob@example.com" }
     ]
   }
 }
 ```
 
 **CSV Format**
+
 - ZIP containing `_metadata.json` + CSV per table
 - Spreadsheet-compatible for data analysis
 - Empty tables included in metadata (no CSV file)
@@ -389,26 +416,31 @@ databases-csv-1704614400000.zip
 ```
 
 Metadata includes column types for schema reconstruction:
+
 ```json
 {
   "databaseName": "my-database",
-  "tables": [{
-    "name": "users",
-    "columns": [
-      {"name": "id", "type": "INTEGER"},
-      {"name": "email", "type": "TEXT"}
-    ],
-    "rowCount": 100
-  }]
+  "tables": [
+    {
+      "name": "users",
+      "columns": [
+        { "name": "id", "type": "INTEGER" },
+        { "name": "email", "type": "TEXT" }
+      ],
+      "rowCount": 100
+    }
+  ]
 }
 ```
 
 **Rate Limiting:**
+
 - 300ms delay between each database export
 - Exponential backoff (2s→4s→8s) on 429 errors
 - Prevents API throttling for large batch exports
 
 **Progress Tracking:**
+
 ```
 Preparing...                      0%
 Exporting my-database (1/3)...   33%
@@ -422,6 +454,7 @@ Download Complete
 Delete multiple databases with progress tracking.
 
 **Steps:**
+
 1. Select databases using checkboxes
 2. Click **"Delete Selected"**
 3. Review confirmation dialog
@@ -429,11 +462,13 @@ Delete multiple databases with progress tracking.
 5. Watch progress
 
 **Error Handling:**
+
 - Continues even if one database fails
 - Shows which databases failed with error messages
 - Successful deletions are completed
 
 **API Call:**
+
 ```http
 POST /api/databases/bulk-delete
 Content-Type: application/json
@@ -448,12 +483,14 @@ Content-Type: application/json
 Run ANALYZE on multiple databases to improve query performance.
 
 **What it Does:**
+
 - Runs `PRAGMA optimize` (equivalent to ANALYZE)
 - Updates query statistics
 - Helps SQLite query planner choose better execution plans
 - No data modification
 
 **Steps:**
+
 1. Select databases using checkboxes
 2. Click **"Optimize Selected"**
 3. Review optimization dialog
@@ -461,6 +498,7 @@ Run ANALYZE on multiple databases to improve query performance.
 5. Wait for completion
 
 **Progress:**
+
 ```
 Running ANALYZE (Database 1 of 3)...
 Running ANALYZE (Database 2 of 3)...
@@ -468,6 +506,7 @@ Running ANALYZE (Database 3 of 3)...
 ```
 
 **Note about VACUUM:**
+
 - VACUUM is not available via D1 REST API
 - D1 automatically manages space reclamation
 - For manual VACUUM, use Wrangler CLI:
@@ -477,6 +516,7 @@ wrangler d1 execute my-database --remote --command="VACUUM"
 ```
 
 **When to Optimize:**
+
 - After bulk data imports
 - After creating new indexes
 - After significant schema changes
@@ -497,12 +537,14 @@ Upload SQL files to create new databases or import into existing ones.
 ### Create New Database from SQL
 
 **Steps:**
+
 1. Select **"Create new database"**
 2. Enter database name
 3. Choose SQL file
 4. Click **"Upload"**
 
 **Process:**
+
 ```
 1. Create new database
 2. Parse SQL file
@@ -515,12 +557,14 @@ Upload SQL files to create new databases or import into existing ones.
 ### Import into Existing Database
 
 **Steps:**
+
 1. Select **"Import into existing database"**
 2. Choose target database from dropdown
 3. Select SQL file
 4. Click **"Upload"**
 
 **Behavior:**
+
 - Executes SQL statements in order
 - Adds to existing tables (doesn't replace)
 - Creates new tables if they don't exist
@@ -558,6 +602,7 @@ wrangler d1 execute my-database --remote --file=large-dump.sql
 ### Error Handling
 
 Common errors:
+
 - **Syntax errors** - Invalid SQL
 - **Duplicate keys** - Data conflicts with existing rows
 - **Type mismatches** - Data doesn't match column types
@@ -594,6 +639,7 @@ Content-Type: multipart/form-data
 ### View Database Details
 
 Click on a database card to view:
+
 - All tables in the database
 - Table count
 - Quick access to tables
@@ -603,30 +649,39 @@ Click on a database card to view:
 Metadata shown on each card:
 
 **UUID:**
+
 ```
 a1b2c3d4-e5f6-7890-abcd-ef1234567890
 ```
+
 Unique identifier for API calls and Wrangler commands.
 
 **Created Date:**
+
 ```
 Nov 2, 2024
 ```
+
 When the database was created.
 
 **File Size:**
+
 ```
 2.4 MB
 ```
+
 Total storage used (data + indexes + overhead).
 
 **Table Count:**
+
 ```
 12 tables
 ```
+
 Number of tables in the database.
 
 **Version Badge:**
+
 - **production** - Production databases (green)
 - **alpha** - Alpha databases (yellow)
 - **beta** - Beta databases (yellow)
@@ -638,6 +693,7 @@ GET /api/databases/:dbId/info
 ```
 
 Response:
+
 ```json
 {
   "result": {
@@ -717,12 +773,14 @@ test-app-main
 ### "Failed to create database"
 
 **Causes:**
+
 - Name already exists
 - Invalid name format
 - Quota exceeded
 - API permissions issue
 
 **Solutions:**
+
 ```bash
 # Check quota
 wrangler d1 list
@@ -736,6 +794,7 @@ wrangler d1 list
 **Cause:** Not enough space for temporary duplicate
 
 **Solution:**
+
 ```bash
 # Free up space by deleting unused databases
 # Or upgrade your Cloudflare plan
@@ -746,6 +805,7 @@ wrangler d1 list
 **Cause:** Invalid SQL in uploaded file
 
 **Solution:**
+
 - Validate SQL syntax
 - Check for unsupported SQLite features
 - Remove comments if causing issues
@@ -753,11 +813,13 @@ wrangler d1 list
 ### "Database list not loading"
 
 **Causes:**
+
 - API credentials incorrect
 - Network issue
 - Worker not deployed
 
 **Solutions:**
+
 ```bash
 # Verify secrets
 npx wrangler secret list
@@ -845,4 +907,3 @@ Content-Type: multipart/form-data
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-

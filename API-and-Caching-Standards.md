@@ -16,10 +16,10 @@ export const fetch = async (id: string, skipCache = false): Promise<T>
 
 ## TTL Guidelines
 
-| Type | TTL |
-|------|-----|
-| Schema/FK graph | 5 min |
-| Metrics | 2 min |
+| Type               | TTL   |
+| ------------------ | ----- |
+| Schema/FK graph    | 5 min |
+| Metrics            | 2 min |
 | Simulation results | 5 min |
 
 ## Invalidation Rules
@@ -49,4 +49,3 @@ useEffect(() => { void loadData(false) }, [id])
 - Build indexes/lookups upfront before loops
 - Lazy-load secondary data
 - Early exit for edge cases
-

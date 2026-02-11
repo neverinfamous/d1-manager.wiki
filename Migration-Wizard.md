@@ -74,6 +74,7 @@ Choose the database to migrate TO:
 ```
 
 **Options:**
+
 - **Existing Database** - Merge into existing (may overwrite)
 - **New Database** - Create fresh database
 
@@ -100,6 +101,7 @@ Choose which tables to migrate:
 ```
 
 **Selection Tips:**
+
 - Use **Select All** for full database copy
 - Deselect temporary/test tables
 - Check row counts for size estimation
@@ -151,6 +153,7 @@ Real-time progress tracking:
 ```
 
 **Progress Indicators:**
+
 - ✓ Completed
 - ⟳ In progress
 - ⋯ Pending
@@ -182,6 +185,7 @@ Summary of results:
 ### How It Works
 
 **1. Schema Migration:**
+
 ```sql
 -- Export schema from source
 SELECT sql FROM sqlite_master WHERE name = 'users';
@@ -191,6 +195,7 @@ CREATE TABLE users (...);
 ```
 
 **2. Data Migration:**
+
 ```sql
 -- Export data from source
 SELECT * FROM users;
@@ -200,12 +205,14 @@ INSERT INTO users VALUES (...), (...), ...;
 ```
 
 **3. Index Migration:**
+
 ```sql
 -- Recreate indexes
 CREATE INDEX idx_users_email ON users(email);
 ```
 
 **What Gets Migrated:**
+
 - ✅ Table structure (columns, types)
 - ✅ All data rows
 - ✅ Indexes
@@ -214,6 +221,7 @@ CREATE INDEX idx_users_email ON users(email);
 - ✅ PRIMARY KEY constraints
 
 **What Doesn't Get Migrated:**
+
 - ❌ DEFAULT values with functions (e.g., `datetime('now')`)
 - ❌ Foreign key constraints (may need manual recreation)
 - ❌ Triggers
@@ -224,14 +232,17 @@ CREATE INDEX idx_users_email ON users(email);
 Data is migrated in batches for efficiency:
 
 **Small Tables (<1,000 rows):**
+
 - Single batch
 - Fast migration
 
 **Medium Tables (1,000-10,000 rows):**
+
 - Batches of 1,000 rows
 - Progress updates
 
 **Large Tables (>10,000 rows):**
+
 - Batches of 5,000 rows
 - Detailed progress tracking
 
@@ -242,6 +253,7 @@ Data is migrated in batches for efficiency:
 **Scenario:** Promote development data to staging.
 
 **Steps:**
+
 1. Source: development-db
 2. Target: staging-db (existing)
 3. Select: All tables
@@ -252,6 +264,7 @@ Data is migrated in batches for efficiency:
 **Scenario:** Create backup before major changes.
 
 **Steps:**
+
 1. Source: production-db
 2. Target: backup-2024-11-03 (new)
 3. Select: All tables
@@ -262,6 +275,7 @@ Data is migrated in batches for efficiency:
 **Scenario:** Copy only user data to test environment.
 
 **Steps:**
+
 1. Source: production-db
 2. Target: test-db
 3. Select: users, profiles, preferences
@@ -272,6 +286,7 @@ Data is migrated in batches for efficiency:
 **Scenario:** Merge multiple databases into one.
 
 **Steps:**
+
 1. First migration: db1 → consolidated
 2. Second migration: db2 → consolidated
 3. Third migration: db3 → consolidated
@@ -282,6 +297,7 @@ Data is migrated in batches for efficiency:
 **Scenario:** Apply schema changes with data migration.
 
 **Steps:**
+
 1. Source: old-schema-db
 2. Target: new-schema-db (new, with updated schema)
 3. Select: All tables
@@ -293,6 +309,7 @@ Data is migrated in batches for efficiency:
 ### Always Backup First
 
 **Before migrating:**
+
 ```
 1. Export source database (Download)
 2. Store backup safely
@@ -303,6 +320,7 @@ Data is migrated in batches for efficiency:
 ### Test with Small Dataset
 
 **Safe workflow:**
+
 ```
 1. Create test database with sample data
 2. Test migration on test database
@@ -313,6 +331,7 @@ Data is migrated in batches for efficiency:
 ### Verify After Migration
 
 **Verification checklist:**
+
 ```
 ✓ Row counts match (SELECT COUNT(*))
 ✓ Sample data spot-checks
@@ -324,6 +343,7 @@ Data is migrated in batches for efficiency:
 ### Handle Failures Gracefully
 
 **If migration fails:**
+
 ```
 1. Note which tables completed
 2. Check error message
@@ -335,6 +355,7 @@ Data is migrated in batches for efficiency:
 ### Consider Foreign Keys
 
 **Foreign key handling:**
+
 ```
 1. Note foreign key relationships before migration
 2. Migrate in correct order (parent tables first)
@@ -349,6 +370,7 @@ Data is migrated in batches for efficiency:
 **Issue:** Functions in DEFAULT are not migrated.
 
 **Example:**
+
 ```sql
 -- Original
 created_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -358,6 +380,7 @@ created_at DATETIME  -- DEFAULT lost
 ```
 
 **Workaround:**
+
 ```sql
 -- Manually add DEFAULT after migration
 ALTER TABLE users ...;  -- Requires table recreation
@@ -368,6 +391,7 @@ ALTER TABLE users ...;  -- Requires table recreation
 **Issue:** Foreign key constraints not automatically migrated.
 
 **Workaround:**
+
 ```sql
 -- After migration, recreate foreign keys
 CREATE TABLE posts_new (
@@ -379,11 +403,13 @@ CREATE TABLE posts_new (
 ### Large Migrations May Take Time
 
 **Performance:**
+
 - 10,000 rows: ~1 minute
 - 100,000 rows: ~10 minutes
 - 1,000,000 rows: ~1-2 hours
 
 **Tips:**
+
 - Migrate during low-traffic periods
 - Monitor progress
 - Use CLI for very large datasets
@@ -395,6 +421,7 @@ CREATE TABLE posts_new (
 **Current:** Full table copy every time.
 
 **Workaround:** Use [[Query Console]] for incremental:
+
 ```sql
 -- Copy only new rows
 INSERT INTO target.table
@@ -409,6 +436,7 @@ WHERE created_at > 'last-migration-date';
 **Cause:** Network issue, timeout, or constraint violation.
 
 **Solution:**
+
 1. Check which tables completed successfully
 2. Note the error message
 3. Fix the underlying issue
@@ -419,6 +447,7 @@ WHERE created_at > 'last-migration-date';
 **Cause:** Concurrent writes during migration or data loss.
 
 **Solution:**
+
 ```sql
 -- Compare row counts
 SELECT COUNT(*) FROM source.table;  -- e.g., 1234
@@ -426,6 +455,7 @@ SELECT COUNT(*) FROM target.table;  -- e.g., 1234
 ```
 
 If mismatch:
+
 1. Check migration logs
 2. Retry migration
 3. Verify no data constraints preventing inserts
@@ -435,6 +465,7 @@ If mismatch:
 **Cause:** Target database quota exceeded.
 
 **Solution:**
+
 1. Free up space in target
 2. Delete unnecessary tables
 3. Upgrade quota if needed
@@ -445,6 +476,7 @@ If mismatch:
 **Cause:** UNIQUE or PRIMARY KEY conflicts.
 
 **Solution:**
+
 ```
 1. Verify target database is empty (or compatible)
 2. Check for duplicate data in source
@@ -457,9 +489,11 @@ If mismatch:
 **Cause:** Migration taking too long.
 
 **Solution:**
+
 1. Migrate smaller batches
 2. Migrate fewer tables at once
 3. Use CLI for very large datasets:
+
 ```bash
 wrangler d1 execute target-db --file=export.sql
 ```
@@ -469,16 +503,19 @@ wrangler d1 execute target-db --file=export.sql
 For very large migrations, use Wrangler CLI:
 
 **Export from source:**
+
 ```bash
 wrangler d1 export source-db --output=export.sql
 ```
 
 **Import to target:**
+
 ```bash
 wrangler d1 execute target-db --file=export.sql
 ```
 
 **Benefits:**
+
 - No timeout limits
 - Faster for large datasets
 - Better error handling
@@ -502,6 +539,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "migrationId": "migration-uuid",
@@ -518,6 +556,7 @@ See [[API Reference]] for complete documentation.
 ## Future Enhancements
 
 Planned features:
+
 - **Incremental Migration** - Copy only new/changed rows
 - **Schema Transformation** - Apply transformations during migration
 - **Scheduled Migrations** - Automatic periodic syncs
@@ -534,4 +573,3 @@ Planned features:
 ---
 
 **Need Help?** See [[Troubleshooting]] or [open an issue](https://github.com/neverinfamous/d1-manager/issues).
-
