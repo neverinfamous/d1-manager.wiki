@@ -4,6 +4,55 @@ All notable changes to the D1 Database Manager are documented here.
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **ESLint 10 Migration**: Upgraded from ESLint 9 to ESLint 10
+  - Updated `eslint` 9.39.2 → 10.0.1 and `@eslint/js` 9.13.0 → 10.0.1
+  - Fixed 8 `preserve-caught-error` violations by adding `{ cause: error }` to re-thrown errors
+  - Fixed 6 `no-useless-assignment` violations across 5 files
+  - Updated `tsconfig.app.json` target/lib from ES2020 → ES2022 (required for `Error` `cause` option)
+  - Added `eslint-plugin-react-hooks` eslint peer dep override (plugin hasn't declared ESLint 10 support yet)
+  - Removed `brace-expansion` override (no longer needed; was incompatible with minimatch 10.x)
+- **AI Search API Migration**: Migrated from deprecated `env.AI.autorag()` binding to the new `env.AI.aiSearch` API
+  - `autorag(id).search()` → `aiSearch.get(id).search()` with OpenAI-style messages array
+  - `autorag(id).aiSearch()` → `aiSearch.get(id).chatCompletions()` for both streaming and non-streaming
+  - Search parameters restructured: `query`/`rewrite_query`/`max_num_results`/`ranking_options`/`reranking` → `messages` + `ai_search_options` object
+  - Response adapter transforms new `AiSearchSearchResponse` (chunks format) back to frontend-expected shape for backwards compatibility
+  - REST API fallback URLs left on legacy `autorag/rags/` paths per Cloudflare guidance
+
+### Dependencies
+
+- **@radix-ui/react-label**: Updated 2.1.7 → 2.1.8
+- **@radix-ui/react-progress**: Updated 1.1.7 → 1.1.8
+- **@radix-ui/react-slot**: Updated 1.2.3 → 1.2.4
+- **jspdf**: Updated 4.1.0 → 4.2.0
+- **lucide-react**: Updated 0.563.0 → 0.575.0
+- **sql-formatter**: Updated 15.7.0 → 15.7.2
+- **@babel/core**: Updated 7.28.6 → 7.29.0
+- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260228.0
+- **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.0
+- **@tailwindcss/vite**: Updated 4.1.18 → 4.2.0
+- **@types/node**: Updated 25.2.3 → 25.3.0
+- **@types/prismjs**: Updated 1.26.5 → 1.26.6
+- **@types/react**: Updated 19.2.13 → 19.2.14
+- **tailwind-merge**: Updated 3.3.1 → 3.5.0
+- **tailwindcss**: Updated 4.1.17 → 4.2.0
+- **typescript-eslint**: Updated 8.55.0 → 8.56.0
+- **eslint**: Updated 9.39.2 → 10.0.1
+- **@eslint/js**: Updated 9.13.0 → 10.0.1
+- **wrangler**: Updated 4.64.0 → 4.67.0
+
+### Security
+
+- **GHSA-3ppc-4f35-3m26** (minimatch ReDoS): Resolved all 11 npm audit vulnerabilities
+  - ESLint 10 upgrade eliminated eslint-chain minimatch vulnerability (was 10 of 11)
+  - Added `@typescript-eslint/typescript-estree` minimatch override ^10.2.1 for remaining transitive dependency
+  - Removed `brace-expansion` ^2.0.2 override (incompatible with minimatch 10.x; original vulnerability no longer relevant)
+
+---
+
 ## [2.5.0] - February 10, 2026
 
 ### Changed
