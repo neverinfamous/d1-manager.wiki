@@ -31,7 +31,7 @@ All notable changes to the D1 Database Manager are documented here.
 - **lucide-react**: Updated 0.563.0 → 0.575.0
 - **sql-formatter**: Updated 15.7.0 → 15.7.2
 - **@babel/core**: Updated 7.28.6 → 7.29.0
-- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260228.0
+- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260302.0
 - **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.0
 - **@tailwindcss/vite**: Updated 4.1.18 → 4.2.0
 - **@types/node**: Updated 25.2.3 → 25.3.0
@@ -43,6 +43,7 @@ All notable changes to the D1 Database Manager are documented here.
 - **eslint**: Updated 9.39.2 → 10.0.1
 - **@eslint/js**: Updated 9.13.0 → 10.0.1
 - **wrangler**: Updated 4.64.0 → 4.67.0
+- **eslint-plugin-react-refresh**: Updated 0.5.0 → 0.5.1
 
 ### Security
 
