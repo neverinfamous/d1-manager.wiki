@@ -21,6 +21,14 @@ All notable changes to the D1 Database Manager are documented here.
   - Search parameters restructured: `query`/`rewrite_query`/`max_num_results`/`ranking_options`/`reranking` → `messages` + `ai_search_options` object
   - Response adapter transforms new `AiSearchSearchResponse` (chunks format) back to frontend-expected shape for backwards compatibility
   - REST API fallback URLs left on legacy `autorag/rags/` paths per Cloudflare guidance
+- **Default Branch Migration**: Renamed default branch from `master` to `main`
+  - Updated all GitHub Actions workflow triggers and conditional checks across 4 workflow files
+
+### CI/CD
+
+- **Removed Dependabot Auto-Merge Workflow**: Deleted `dependabot-auto-merge.yml` to prevent automatic merging of dependency PRs
+  - Dependabot will still open PRs for visibility into available updates
+  - Dependencies are now updated manually in batched local sessions to avoid unnecessary Docker deployments
 
 ### Dependencies
 
