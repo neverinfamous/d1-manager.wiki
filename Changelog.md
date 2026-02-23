@@ -51,6 +51,7 @@ All notable changes to the D1 Database Manager are documented here.
   - ESLint 10 upgrade eliminated eslint-chain minimatch vulnerability (was 10 of 11)
   - Added `@typescript-eslint/typescript-estree` minimatch override ^10.2.1 for remaining transitive dependency
   - Removed `brace-expansion` ^2.0.2 override (incompatible with minimatch 10.x; original vulnerability no longer relevant)
+- **CVE-2026-26960** (tar path traversal): Updated tar override 7.5.7 → 7.5.8 to address additional path traversal vulnerability
 
 ---
 
