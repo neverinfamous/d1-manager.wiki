@@ -63,10 +63,11 @@ All notable changes to the D1 Database Manager are documented here.
   - ESLint 10 upgrade eliminated eslint-chain minimatch vulnerability (was 10 of 11)
   - Added `@typescript-eslint/typescript-estree` minimatch override ^10.2.1 for remaining transitive dependency
   - Removed `brace-expansion` ^2.0.2 override (incompatible with minimatch 10.x; original vulnerability no longer relevant)
-- **GHSA-7r86-cg39-jmmj / GHSA-23c5-xmqv-rm74** (minimatch ReDoS): Updated minimatch override to ^10.2.4 and promoted to top-level override
+- **GHSA-7r86-cg39-jmmj / GHSA-23c5-xmqv-rm74 / CVE-2026-27903 / CVE-2026-27904** (minimatch ReDoS): Updated minimatch override to ^10.2.4 and promoted to top-level override
   - Addresses combinatorial backtracking via multiple non-adjacent GLOBSTAR segments
   - Addresses catastrophically backtracking regular expressions from nested `*()` extglobs
   - Previous scoped override under `@typescript-eslint/typescript-estree` only covered one transitive path; top-level override covers all consumers (eslint, eslint config-array)
+  - Updated Dockerfile npm CLI minimatch patching from 10.2.2 → 10.2.4 in both builder and runtime stages
 - **CVE-2026-26960** (tar path traversal): Updated tar override 7.5.7 → 7.5.8 to address additional path traversal vulnerability
   - Updated Dockerfile npm CLI tar patching from 7.5.7 → 7.5.8 in both builder and runtime stages
 
