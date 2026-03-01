@@ -15,12 +15,14 @@ All notable changes to the D1 Database Manager are documented here.
   - Updated `tsconfig.app.json` target/lib from ES2020 → ES2022 (required for `Error` `cause` option)
   - Added `eslint-plugin-react-hooks` eslint peer dep override (plugin hasn't declared ESLint 10 support yet)
   - Removed `brace-expansion` override (no longer needed; was incompatible with minimatch 10.x)
-- **AI Search API Migration**: Migrated from deprecated `env.AI.autorag()` binding to the new `env.AI.aiSearch` API
-  - `autorag(id).search()` → `aiSearch.get(id).search()` with OpenAI-style messages array
-  - `autorag(id).aiSearch()` → `aiSearch.get(id).chatCompletions()` for both streaming and non-streaming
+- **AI Search API Migration**: Migrated from deprecated `env.AI.autorag()` binding to the new `env.AI.aiSearch()` API
+  - `autorag(id).search()` → `aiSearch().get(id).search()` with OpenAI-style messages array
+  - `autorag(id).aiSearch()` → `aiSearch().get(id).chatCompletions()` for both streaming and non-streaming
   - Search parameters restructured: `query`/`rewrite_query`/`max_num_results`/`ranking_options`/`reranking` → `messages` + `ai_search_options` object
   - Response adapter transforms new `AiSearchSearchResponse` (chunks format) back to frontend-expected shape for backwards compatibility
   - REST API fallback URLs left on legacy `autorag/rags/` paths per Cloudflare guidance
+  - Fixed method call syntax: `env.AI.aiSearch` → `env.AI.aiSearch()` to match `@cloudflare/workers-types` method signature, resolving 26 `@typescript-eslint/no-unsafe-*` lint errors
+  - Replaced `Parameters<ReturnType<typeof env.AI.aiSearch.get>["search"]>[0]` with direct `AiSearchSearchRequest` type
 - **Default Branch Migration**: Renamed default branch from `master` to `main`
   - Updated all GitHub Actions workflow triggers and conditional checks across 4 workflow files
 
@@ -39,19 +41,21 @@ All notable changes to the D1 Database Manager are documented here.
 - **lucide-react**: Updated 0.563.0 → 0.575.0
 - **sql-formatter**: Updated 15.7.0 → 15.7.2
 - **@babel/core**: Updated 7.28.6 → 7.29.0
-- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260302.0
+- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260305.0
 - **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.1
 - **@tailwindcss/vite**: Updated 4.1.18 → 4.2.1
-- **@types/node**: Updated 25.2.3 → 25.3.0
+- **@types/dagre**: Updated 0.7.53 → 0.7.54
+- **@types/node**: Updated 25.2.3 → 25.3.3
 - **@types/prismjs**: Updated 1.26.5 → 1.26.6
 - **@types/react**: Updated 19.2.13 → 19.2.14
 - **tailwind-merge**: Updated 3.3.1 → 3.5.0
 - **tailwindcss**: Updated 4.1.17 → 4.2.1
-- **typescript-eslint**: Updated 8.55.0 → 8.56.0
-- **eslint**: Updated 9.39.2 → 10.0.1
+- **typescript-eslint**: Updated 8.55.0 → 8.56.1
+- **eslint**: Updated 9.39.2 → 10.0.2
 - **@eslint/js**: Updated 9.13.0 → 10.0.1
-- **wrangler**: Updated 4.64.0 → 4.67.1
-- **eslint-plugin-react-refresh**: Updated 0.5.0 → 0.5.1
+- **eslint-plugin-react-refresh**: Updated 0.5.0 → 0.5.2
+- **globals**: Updated 16.4.0 → 17.4.0
+- **wrangler**: Updated 4.64.0 → 4.69.0
 
 ### Security
 
@@ -59,6 +63,10 @@ All notable changes to the D1 Database Manager are documented here.
   - ESLint 10 upgrade eliminated eslint-chain minimatch vulnerability (was 10 of 11)
   - Added `@typescript-eslint/typescript-estree` minimatch override ^10.2.1 for remaining transitive dependency
   - Removed `brace-expansion` ^2.0.2 override (incompatible with minimatch 10.x; original vulnerability no longer relevant)
+- **GHSA-7r86-cg39-jmmj / GHSA-23c5-xmqv-rm74** (minimatch ReDoS): Updated minimatch override to ^10.2.4 and promoted to top-level override
+  - Addresses combinatorial backtracking via multiple non-adjacent GLOBSTAR segments
+  - Addresses catastrophically backtracking regular expressions from nested `*()` extglobs
+  - Previous scoped override under `@typescript-eslint/typescript-estree` only covered one transitive path; top-level override covers all consumers (eslint, eslint config-array)
 - **CVE-2026-26960** (tar path traversal): Updated tar override 7.5.7 → 7.5.8 to address additional path traversal vulnerability
   - Updated Dockerfile npm CLI tar patching from 7.5.7 → 7.5.8 in both builder and runtime stages
 
