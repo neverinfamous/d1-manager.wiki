@@ -26,37 +26,6 @@ All notable changes to the D1 Database Manager are documented here.
 - **Default Branch Migration**: Renamed default branch from `master` to `main`
   - Updated all GitHub Actions workflow triggers and conditional checks across 4 workflow files
 
-### CI/CD
-
-- **Removed Dependabot Auto-Merge Workflow**: Deleted `dependabot-auto-merge.yml` to prevent automatic merging of dependency PRs
-  - Dependabot will still open PRs for visibility into available updates
-  - Dependencies are now updated manually in batched local sessions to avoid unnecessary Docker deployments
-
-### Dependencies
-
-- **@radix-ui/react-label**: Updated 2.1.7 → 2.1.8
-- **@radix-ui/react-progress**: Updated 1.1.7 → 1.1.8
-- **@radix-ui/react-slot**: Updated 1.2.3 → 1.2.4
-- **jspdf**: Updated 4.1.0 → 4.2.0
-- **lucide-react**: Updated 0.563.0 → 0.575.0
-- **sql-formatter**: Updated 15.7.0 → 15.7.2
-- **@babel/core**: Updated 7.28.6 → 7.29.0
-- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260305.0
-- **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.1
-- **@tailwindcss/vite**: Updated 4.1.18 → 4.2.1
-- **@types/dagre**: Updated 0.7.53 → 0.7.54
-- **@types/node**: Updated 25.2.3 → 25.3.3
-- **@types/prismjs**: Updated 1.26.5 → 1.26.6
-- **@types/react**: Updated 19.2.13 → 19.2.14
-- **tailwind-merge**: Updated 3.3.1 → 3.5.0
-- **tailwindcss**: Updated 4.1.17 → 4.2.1
-- **typescript-eslint**: Updated 8.55.0 → 8.56.1
-- **eslint**: Updated 9.39.2 → 10.0.2
-- **@eslint/js**: Updated 9.13.0 → 10.0.1
-- **eslint-plugin-react-refresh**: Updated 0.5.0 → 0.5.2
-- **globals**: Updated 16.4.0 → 17.4.0
-- **wrangler**: Updated 4.64.0 → 4.69.0
-
 ### Security
 
 - **GHSA-3ppc-4f35-3m26** (minimatch ReDoS): Resolved all 11 npm audit vulnerabilities
@@ -70,6 +39,46 @@ All notable changes to the D1 Database Manager are documented here.
   - Updated Dockerfile npm CLI minimatch patching from 10.2.2 → 10.2.4 in both builder and runtime stages
 - **CVE-2026-26960** (tar path traversal): Updated tar override 7.5.7 → 7.5.8 to address additional path traversal vulnerability
   - Updated Dockerfile npm CLI tar patching from 7.5.7 → 7.5.8 in both builder and runtime stages
+- **P111 Exact Pinning**: Changed glob (`11.1.0`), tar (`7.5.8`), and minimatch (`10.2.4`) overrides from caret ranges to exact version pins to prevent lockfile drift from Dockerfile patch versions
+
+### CI/CD
+
+- **Removed Dependabot Auto-Merge Workflow**: Deleted `dependabot-auto-merge.yml` to prevent automatic merging of dependency PRs
+  - Dependabot will still open PRs for visibility into available updates
+  - Dependencies are now updated manually in batched local sessions to avoid unnecessary Docker deployments
+- **Docker Trigger Fix**: Changed Docker publish workflow to trigger only on tag pushes (`tags: ["v*"]`), not on every push to main
+  - Prevents duplicate Docker builds when merging PRs
+  - Updated `refs/heads/main` conditions to `startsWith(github.ref, 'refs/tags/v')`
+  - Updated `{{is_default_branch}}` to `github.event_name != 'pull_request'`
+- **VERSION File Removal**: Deleted VERSION file; Docker workflow now reads version directly from `package.json` via `jq` (single source of truth)
+  - Fails hard if version extraction fails (no silent `1.0.0` fallback)
+
+### Dependencies
+
+- **@radix-ui/react-label**: Updated 2.1.7 → 2.1.8
+- **@radix-ui/react-progress**: Updated 1.1.7 → 1.1.8
+- **@radix-ui/react-slot**: Updated 1.2.3 → 1.2.4
+- **jspdf**: Updated 4.1.0 → 4.2.0
+- **lucide-react**: Updated 0.563.0 → 0.575.0
+- **sql-formatter**: Updated 15.7.0 → 15.7.2
+- **@babel/core**: Updated 7.28.6 → 7.29.0
+- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260307.1
+- **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.1
+- **@tailwindcss/vite**: Updated 4.1.18 → 4.2.1
+- **@types/dagre**: Updated 0.7.53 → 0.7.54
+- **@types/node**: Updated 25.2.3 → 25.3.5
+- **@types/prismjs**: Updated 1.26.5 → 1.26.6
+- **@types/react**: Updated 19.2.13 → 19.2.14
+- **tailwind-merge**: Updated 3.3.1 → 3.5.0
+- **tailwindcss**: Updated 4.1.17 → 4.2.1
+- **typescript-eslint**: Updated 8.55.0 → 8.56.1
+- **eslint**: Updated 9.39.2 → 10.0.3
+- **@eslint/js**: Updated 9.13.0 → 10.0.1
+- **eslint-plugin-react-refresh**: Updated 0.5.0 → 0.5.2
+- **globals**: Updated 16.4.0 → 17.4.0
+- **jose**: Updated 6.1.3 → 6.2.0
+- **postcss**: Updated 8.5.6 → 8.5.8
+- **wrangler**: Updated 4.64.0 → 4.71.0
 
 ---
 
