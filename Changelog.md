@@ -6,6 +6,10 @@ All notable changes to the D1 Database Manager are documented here.
 
 ## [Unreleased]
 
+---
+
+## [2.6.0] - March 7, 2026
+
 ### Changed
 
 - **ESLint 10 Migration**: Upgraded from ESLint 9 to ESLint 10
@@ -59,7 +63,7 @@ All notable changes to the D1 Database Manager are documented here.
 - **@radix-ui/react-progress**: Updated 1.1.7 → 1.1.8
 - **@radix-ui/react-slot**: Updated 1.2.3 → 1.2.4
 - **jspdf**: Updated 4.1.0 → 4.2.0
-- **lucide-react**: Updated 0.563.0 → 0.575.0
+- **lucide-react**: Updated 0.563.0 → 0.577.0
 - **sql-formatter**: Updated 15.7.0 → 15.7.2
 - **@babel/core**: Updated 7.28.6 → 7.29.0
 - **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260307.1
