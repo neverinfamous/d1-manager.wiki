@@ -368,7 +368,7 @@ No volumes needed for data persistence.
 **1. Use Specific Version Tag:**
 
 ```bash
-docker pull writenotenow/d1-manager:v2.5.0
+docker pull writenotenow/d1-manager:<version>
 ```
 
 **2. Enable Health Checks:**
@@ -376,7 +376,7 @@ docker pull writenotenow/d1-manager:v2.5.0
 ```yaml
 services:
   d1-manager:
-    image: writenotenow/d1-manager:v2.5.0
+    image: writenotenow/d1-manager:<version>
     healthcheck:
       test:
         ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost"]
@@ -390,7 +390,7 @@ services:
 ```yaml
 services:
   d1-manager:
-    image: writenotenow/d1-manager:v2.5.0
+    image: writenotenow/d1-manager:<version>
     deploy:
       resources:
         limits:
@@ -622,7 +622,7 @@ spec:
     spec:
       containers:
         - name: d1-manager
-          image: writenotenow/d1-manager:v2.5.0
+          image: writenotenow/d1-manager:<version>
           ports:
             - containerPort: 80
           env:
@@ -663,7 +663,7 @@ kubectl apply -f deployment.yaml
 **Available Tags:**
 
 - `latest` - Latest stable release
-- `v2.5.0` - Specific version
+- `<version>` - Specific version
 - `dev` - Development builds
 
 **Pull:**

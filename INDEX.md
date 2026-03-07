@@ -531,11 +531,10 @@ Home
 
 ## Wiki Maintenance
 
-### Last Updated
+### Status
 
-- **Date**: February 10, 2026
-- **Version**: 2.5.0
 - **Status**: Complete and Production-Ready
+- **Current Version**: [View Latest Release](https://github.com/neverinfamous/d1-manager/releases)
 
 ### Version History
 

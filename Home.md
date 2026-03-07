@@ -1,7 +1,5 @@
 # D1 Database Manager Wiki
 
-_Last Updated February 10, 2026_
-
 Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-featured web application for managing Cloudflare D1 databases with enterprise-grade authentication.
 
 ## 🎯 Quick Links
@@ -125,8 +123,7 @@ Welcome to the comprehensive wiki for **D1 Database Manager** - a modern, full-f
 
 ## 🚀 Version Information
 
-**Current Version:** 2.5.0  
-**Last Updated:** February 10, 2026  
+**Current Version:** [View Latest Release](https://github.com/neverinfamous/d1-manager/releases/latest)  
 **Status:** Production/Stable
 
 ### Technology Stack

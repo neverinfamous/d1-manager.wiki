@@ -154,6 +154,5 @@ Want to implement a feature? See **[[Contributing Guide]]** for guidelines.
 
 ---
 
-**Version:** 2.3.0  
-**Last Updated:** January 7, 2026  
+**Version:** [View Latest Release](https://github.com/neverinfamous/d1-manager/releases)  
 **Status:** Active Development
