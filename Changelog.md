@@ -6,6 +6,10 @@ All notable changes to the D1 Database Manager are documented here.
 
 ## [Unreleased]
 
+---
+
+## [2.6.1] - March 7, 2026
+
 ### Security
 
 - **GHSA-qffp-2rhf-9h96** (tar path traversal): Updated tar override 7.5.8 → 7.5.10
