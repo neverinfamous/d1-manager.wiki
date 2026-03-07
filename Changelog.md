@@ -6,6 +6,11 @@ All notable changes to the D1 Database Manager are documented here.
 
 ## [Unreleased]
 
+### Security
+
+- **GHSA-qffp-2rhf-9h96** (tar path traversal): Updated tar override 7.5.8 → 7.5.10
+  - Updated Dockerfile npm CLI tar patching from 7.5.8 → 7.5.10 in both builder and runtime stages
+
 ---
 
 ## [2.6.0] - March 7, 2026
@@ -41,8 +46,9 @@ All notable changes to the D1 Database Manager are documented here.
   - Addresses catastrophically backtracking regular expressions from nested `*()` extglobs
   - Previous scoped override under `@typescript-eslint/typescript-estree` only covered one transitive path; top-level override covers all consumers (eslint, eslint config-array)
   - Updated Dockerfile npm CLI minimatch patching from 10.2.2 → 10.2.4 in both builder and runtime stages
-- **CVE-2026-26960** (tar path traversal): Updated tar override 7.5.7 → 7.5.8 to address additional path traversal vulnerability
+- **CVE-2026-26960** (tar path traversal): Updated tar override 7.5.7 → 7.5.10 to address additional path traversal vulnerabilities
   - Updated Dockerfile npm CLI tar patching from 7.5.7 → 7.5.8 in both builder and runtime stages
+- **GHSA-qffp-2rhf-9h96** (tar path traversal): Updated tar override 7.5.8 → 7.5.10
 - **P111 Exact Pinning**: Changed glob (`11.1.0`), tar (`7.5.8`), and minimatch (`10.2.4`) overrides from caret ranges to exact version pins to prevent lockfile drift from Dockerfile patch versions
 
 ### CI/CD
