@@ -80,7 +80,6 @@
 - [[File Structure]]
 - [[Security Best Practices]]
 - [[Environment Variables]]
-- [[Changelog]]
 - [[Roadmap]]
 - [[Contributing Guide]]
 - [GitHub Repo](https://github.com/neverinfamous/d1-manager)
