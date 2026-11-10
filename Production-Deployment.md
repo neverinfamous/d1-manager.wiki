@@ -51,8 +51,10 @@ Edit `wrangler.toml` with your configuration:
 ```toml
 name = "d1-manager"
 main = "worker/index.ts"
-compatibility_date = "2024-10-15"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
 workers_dev = false
+preview_urls = false
 
 # Asset configuration for serving frontend
 [assets]
@@ -186,6 +188,10 @@ wrangler secret put TEAM_DOMAIN
 # Cloudflare Access Application AUD
 wrangler secret put POLICY_AUD
 # Enter: your-aud-tag
+
+# Optional: comma-separated list of additional trusted CORS origins (same-origin allowed by default)
+# wrangler secret put ALLOWED_ORIGINS
+# Enter: https://d1.yourdomain.com,https://admin.yourdomain.com
 ```
 
 **Find your Account ID:**

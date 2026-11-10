@@ -215,6 +215,8 @@ docker run -d \
   writenotenow/d1-manager:latest
 ```
 
+> **CORS Note (`ALLOWED_ORIGINS`):** When hosting the frontend on a different origin from your Cloudflare Worker API (using `VITE_WORKER_API`), set the `ALLOWED_ORIGINS` secret on your Worker (`npx wrangler secret put ALLOWED_ORIGINS`) to include your frontend's origin (e.g. `https://d1-ui.example.com`) so credentialed CORS and state-changing API requests are permitted.
+
 ### Without Environment Variable
 
 If `VITE_WORKER_API` is not set:

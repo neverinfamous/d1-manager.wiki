@@ -51,28 +51,43 @@ export default {
 **Main Handler:**
 
 ```typescript
-async function handleApiRequest(request: Request, env: Env): Promise<Response> {
+async function handleApiRequest(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext,
+): Promise<Response> {
   const url = new URL(request.url);
-  const corsHeaders = getCorsHeaders(request);
+  const isLocalDev = isLocalDevEnvironment(request, env);
+  const corsHeaders = getCorsHeaders(request, isLocalDev, env.ALLOWED_ORIGINS);
 
-  // Handle CORS preflight
+  // Handle CORS preflight (returns 403 for untrusted origins)
   if (request.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: corsHeaders });
+    return handleCorsPreflightRequest(request, corsHeaders);
   }
 
-  // Detect local development
-  const isLocalDev =
-    url.hostname === "localhost" || url.hostname === "127.0.0.1";
-
-  // Validate authentication (skip for localhost)
-  if (!isLocalDev) {
-    const userEmail = await validateAccessJWT(request, env);
+  // Validate authentication (skip only in local mock mode without production credentials)
+  let userEmail: string | null;
+  if (isLocalDev) {
+    userEmail = "dev@localhost";
+  } else {
+    userEmail = await validateAccessJWT(request, env);
     if (!userEmail) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      return new Response("Unauthorized", {
         status: 401,
         headers: corsHeaders,
       });
     }
+  }
+
+  // Block cross-origin state-changing API requests from untrusted origins
+  const crossOriginBlock = validateCrossOriginRequest(
+    request,
+    url,
+    isLocalDev,
+    env.ALLOWED_ORIGINS,
+  );
+  if (crossOriginBlock !== null) {
+    return crossOriginBlock;
   }
 
   // Route to appropriate handler
@@ -83,11 +98,19 @@ async function handleApiRequest(request: Request, env: Env): Promise<Response> {
       url,
       corsHeaders,
       isLocalDev,
+      userEmail,
     );
   }
 
   if (url.pathname.startsWith("/api/tables")) {
-    return await handleTableRoutes(request, env, url, corsHeaders, isLocalDev);
+    return await handleTableRoutes(
+      request,
+      env,
+      url,
+      corsHeaders,
+      isLocalDev,
+      userEmail,
+    );
   }
 
   // ... more routes
@@ -356,27 +379,32 @@ export async function validateAccessJWT(
 
 ### cors.ts
 
-CORS header management:
+CORS header management and cross-origin request validation:
 
 ```typescript
-export function getCorsHeaders(request: Request): Record<string, string> {
-  const origin = request.headers.get("Origin") || "";
+export function getCorsHeaders(
+  request: Request,
+  isLocalDev = false,
+  allowedOriginsEnv?: string,
+): CorsHeaders {
+  const url = new URL(request.url);
+  const origin = request.headers.get("Origin") ?? "";
 
-  const allowedOrigins = [
-    "http://localhost:5173",
-    "http://localhost:8787",
-    // Production origin from request
-  ];
+  if (
+    origin !== "" &&
+    isAllowedOrigin(origin, url, isLocalDev, allowedOriginsEnv)
+  ) {
+    return {
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS, PATCH",
+      "Access-Control-Allow-Headers":
+        "Content-Type, Authorization, cf-access-jwt-assertion",
+      "Access-Control-Allow-Credentials": "true",
+      Vary: "Origin",
+    };
+  }
 
-  const allowOrigin = allowedOrigins.includes(origin) ? origin : "";
-
-  return {
-    "Access-Control-Allow-Origin": allowOrigin,
-    "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization",
-    "Access-Control-Allow-Credentials": "true",
-    "Access-Control-Max-Age": "86400",
-  };
+  return { Vary: "Origin" };
 }
 ```
 
@@ -446,9 +474,10 @@ interface Env {
   API_KEY: string;
   TEAM_DOMAIN: string;
   POLICY_AUD: string;
+  ALLOWED_ORIGINS?: string; // Optional comma-separated list of trusted CORS origins
 
   // D1 Binding
-  DB: D1Database;
+  METADATA: D1Database;
 }
 ```
 
@@ -459,6 +488,8 @@ npx wrangler secret put ACCOUNT_ID
 npx wrangler secret put API_KEY
 npx wrangler secret put TEAM_DOMAIN
 npx wrangler secret put POLICY_AUD
+# Optional:
+# npx wrangler secret put ALLOWED_ORIGINS
 ```
 
 ### D1 Binding
@@ -501,7 +532,8 @@ const response = await fetch(
 ### Local Development Detection
 
 ```typescript
-const isLocalDev = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+// Never trusts client-supplied Origin header; requires localhost AND no production secrets/Access config
+const isLocalDev = isLocalDevEnvironment(request, env);
 ```
 
 ### Mock Data Sources

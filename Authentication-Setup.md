@@ -112,6 +112,8 @@ Type: Custom
 Value: d1-manager.your-account.workers.dev
 ```
 
+> **Security Note:** Ensure your Cloudflare Access policy covers **every** reachable Worker hostname. When deploying on a custom domain, keep `workers_dev = false` and `preview_urls = false` in `wrangler.toml` so unauthenticated requests cannot reach unprotected `*.workers.dev` or preview URLs.
+
 #### Application Appearance (Optional)
 
 **App Launcher visibility:** Visible (shows in Cloudflare Access app launcher)
@@ -214,6 +216,9 @@ npx wrangler secret put TEAM_DOMAIN
 # Set Policy AUD (Application Audience tag)
 npx wrangler secret put POLICY_AUD
 # Enter: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6
+
+# Optional: comma-separated list of additional trusted CORS origins (same-origin allowed by default)
+# npx wrangler secret put ALLOWED_ORIGINS
 ```
 
 ### Step 8: Deploy and Test
@@ -265,19 +270,22 @@ npx wrangler tail
 
 ## Local Development (No Auth)
 
-For local development, authentication is automatically bypassed:
+For local development, authentication is bypassed **only** when the canonical request URL hostname is `localhost` or `127.0.0.1` **and** neither production credentials (`ACCOUNT_ID`, `API_KEY`) nor Cloudflare Access settings (`TEAM_DOMAIN`, `POLICY_AUD`) are configured:
 
 ```typescript
 // worker/index.ts
-const isLocalhost = isLocalDevelopment(request);
+const isLocalDev = isLocalDevEnvironment(request, env);
 
-if (isLocalhost) {
-  console.log("[Auth] Localhost detected, skipping JWT validation");
+if (isLocalDev) {
+  logInfo("Local development detected, skipping JWT validation", {
+    module: "worker",
+    operation: "auth",
+  });
   userEmail = "dev@localhost";
 }
 ```
 
-This allows testing without setting up authentication.
+Client-supplied headers such as `Origin` are never trusted for local development detection.
 
 ## Advanced Configuration
 
@@ -316,10 +324,11 @@ curl -H "CF-Access-Client-Id: <client-id>" \
 
 ### CORS Configuration
 
-If accessing from different domains, update CORS settings in `worker/utils/cors.ts`:
+Same-origin requests are trusted automatically. If your frontend is hosted on a separate trusted origin, configure the `ALLOWED_ORIGINS` secret (comma-separated URLs):
 
-```typescript
-const allowedOrigins = ["https://yourdomain.com", "https://app.yourdomain.com"];
+```bash
+npx wrangler secret put ALLOWED_ORIGINS
+# Enter: https://yourdomain.com,https://app.yourdomain.com
 ```
 
 ### Session Duration

@@ -94,19 +94,20 @@ http://d1.yourdomain.com  # Unencrypted!
 
 **Restrict allowed origins:**
 
-```typescript
-// worker/utils/cors.ts
-const allowedOrigins = [
-  'https://d1.yourdomain.com',  # Your production domain
-  'http://localhost:5173',        # Local dev only
-];
+Same-origin requests are trusted automatically in production. To allow additional trusted origins for credentialed CORS, configure the `ALLOWED_ORIGINS` secret:
+
+```bash
+npx wrangler secret put ALLOWED_ORIGINS
+# Enter: https://d1.yourdomain.com,https://admin.yourdomain.com
 ```
+
+Localhost origins (`http://localhost:*`, `http://127.0.0.1:*`) are permitted **only** when the Worker runs locally without production credentials or Cloudflare Access configuration.
 
 **Never use:**
 
 ```typescript
 // ❌ DON'T DO THIS
-'Access-Control-Allow-Origin': '*'  # Allows any origin!
+'Access-Control-Allow-Origin': '*'  // Never use wildcards or reflect arbitrary origins!
 ```
 
 ### Firewall Rules
@@ -203,6 +204,9 @@ npx wrangler secret put ACCOUNT_ID
 npx wrangler secret put API_KEY
 npx wrangler secret put TEAM_DOMAIN
 npx wrangler secret put POLICY_AUD
+
+# Optional: comma-separated list of additional trusted CORS origins
+# npx wrangler secret put ALLOWED_ORIGINS
 ```
 
 **Never:**
@@ -380,9 +384,9 @@ CREATE TABLE query_history (
 
 **Protection:**
 
-- CORS restrictions
-- SameSite cookies
-- Cloudflare Access validation
+- Strict allowlist-based CORS (`ALLOWED_ORIGINS` + same-origin default; untrusted origins receive no `Access-Control-Allow-Origin` / `Access-Control-Allow-Credentials` headers)
+- Server-side `Origin` and `Sec-Fetch-Site` validation rejecting untrusted cross-origin state-changing `/api/*` requests (`POST`, `PUT`, `PATCH`, `DELETE`) with `403 Forbidden`
+- Cloudflare Access JWT validation on every production API request
 
 ### Clickjacking
 
@@ -589,12 +593,12 @@ npx wrangler deploy
 
 ### Pre-Deployment
 
-- [ ] Cloudflare Access configured
+- [ ] Cloudflare Access configured across **all** reachable Worker hostnames (`workers_dev = false` and `preview_urls = false` when using a custom domain)
 - [ ] API token created (D1 Edit only)
-- [ ] All secrets set via wrangler
+- [ ] All secrets set via wrangler (`ACCOUNT_ID`, `API_KEY`, `TEAM_DOMAIN`, `POLICY_AUD`, and optional `ALLOWED_ORIGINS`)
 - [ ] .env removed from production
-- [ ] wrangler.toml not committed
-- [ ] CORS origins restricted
+- [ ] Secrets never hardcoded in `wrangler.toml`
+- [ ] CORS origins restricted (same-origin default or explicit `ALLOWED_ORIGINS`)
 - [ ] HTTPS enforced
 - [ ] Input validation enabled
 - [ ] Error handling doesn't expose internals

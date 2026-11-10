@@ -2663,13 +2663,15 @@ No custom rate limiting implemented in D1 Manager.
 
 ## CORS
 
-CORS is configured to allow requests from:
+Credentialed CORS headers (`Access-Control-Allow-Origin` and `Access-Control-Allow-Credentials: true`) are emitted only for trusted origins:
 
-- Same origin (production)
-- `http://localhost:5173` (local development)
-- `http://localhost:8787` (local Worker)
+- Same origin (`originUrl.origin === requestUrl.origin`) in production
+- Additional origins explicitly configured in the optional `ALLOWED_ORIGINS` Worker secret (comma-separated URLs)
+- `http://localhost:*` and `http://127.0.0.1:*` **only** when the Worker runs in local development mode without production credentials or Cloudflare Access configuration
 
-Custom origins can be added in `worker/utils/cors.ts`.
+Supported CORS methods: `GET, POST, PUT, DELETE, OPTIONS, PATCH`.
+
+Untrusted origins receive `{ Vary: "Origin" }` without `Access-Control-Allow-Origin` or `Access-Control-Allow-Credentials`, preflight `OPTIONS` requests from untrusted origins return `403 Forbidden`, and cross-origin state-changing API requests (`POST`, `PUT`, `PATCH`, `DELETE`) from untrusted origins are rejected with `403 Forbidden`.
 
 ## Next Steps
 

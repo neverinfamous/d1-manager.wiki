@@ -60,8 +60,10 @@ D1 Manager uses two Wrangler config files:
 ```toml
 name = "d1-manager"
 main = "worker/index.ts"
-compatibility_date = "2024-10-15"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
 workers_dev = false
+preview_urls = false
 
 # Asset configuration for serving frontend
 [assets]
@@ -119,12 +121,14 @@ main = "worker/index.ts"
 compatibility_date = "2024-10-15"
 ```
 
-**workers_dev** - Enable/disable workers.dev subdomain
+**workers_dev / preview_urls** - Enable/disable `*.workers.dev` and preview URLs
 
 ```toml
-workers_dev = false  # Disable for production
-workers_dev = true   # Enable for testing
+workers_dev = false   # Recommended when using a custom domain
+preview_urls = false  # Keep disabled unless covered by Cloudflare Access
 ```
+
+> **Security Warning:** Enabling `workers_dev = true` or `preview_urls = true` exposes additional public Worker hostnames that bypass a custom-domain-only Cloudflare Access policy unless every reachable hostname is explicitly covered by Cloudflare Access.
 
 **assets** - Frontend asset serving
 
@@ -207,6 +211,12 @@ Secrets are encrypted environment variables stored securely in Cloudflare.
 | `TEAM_DOMAIN` | Cloudflare Access Team Domain | Zero Trust dashboard        |
 | `POLICY_AUD`  | Application Audience Tag      | Access Application settings |
 
+### Optional Secrets
+
+| Secret            | Description                                                                                       | Default               |
+| ----------------- | ------------------------------------------------------------------------------------------------- | --------------------- |
+| `ALLOWED_ORIGINS` | Comma-separated list of additional trusted origins for credentialed CORS & state-changing APIs | Same-origin (`origin === url.origin`) |
+
 ### Setting Secrets
 
 Use the Wrangler CLI to set secrets:
@@ -217,6 +227,9 @@ npx wrangler secret put ACCOUNT_ID
 npx wrangler secret put API_KEY
 npx wrangler secret put TEAM_DOMAIN
 npx wrangler secret put POLICY_AUD
+
+# Optional: allow additional trusted frontend origins
+# npx wrangler secret put ALLOWED_ORIGINS
 ```
 
 ### Getting Secret Values
@@ -321,31 +334,27 @@ The `d1-manager-metadata` database is automatically protected from:
 
 This prevents accidental deletion of application data.
 
-## CORS Configuration
+## CORS & Cross-Origin Protection
 
-CORS (Cross-Origin Resource Sharing) is configured in the Worker.
+CORS (Cross-Origin Resource Sharing) and cross-origin request validation are enforced in `worker/utils/cors.ts`.
 
-### Development CORS
+### Local Development CORS
 
-In `worker/utils/cors.ts`, localhost is automatically allowed:
+When the Worker runs in local development mode (`localhost` / `127.0.0.1` **without** production credentials or Cloudflare Access settings), `http://localhost:*` and `http://127.0.0.1:*` origins (such as Vite on `http://localhost:5173`) are automatically permitted.
 
-```typescript
-const allowedOrigins = [
-  "http://localhost:5173", // Vite dev server
-  "http://localhost:8787", // Wrangler dev
-];
+### Production CORS & `ALLOWED_ORIGINS`
+
+In production:
+
+- **Same-origin requests** (`originUrl.origin === requestUrl.origin`) are always permitted by default.
+- **Additional trusted origins** (for example, a standalone frontend hosted on another domain) can be configured without modifying code via the optional `ALLOWED_ORIGINS` secret:
+
+```bash
+npx wrangler secret put ALLOWED_ORIGINS
+# Example value: https://d1.yourdomain.com,https://admin.yourdomain.com
 ```
 
-### Production CORS
-
-For production, the Worker automatically allows the deployed domain:
-
-```typescript
-// Uses request origin if it matches the worker domain
-if (origin && origin === workerOrigin) {
-  return origin;
-}
-```
+- **Untrusted origins** never receive `Access-Control-Allow-Origin` or `Access-Control-Allow-Credentials`, preflight `OPTIONS` requests from untrusted origins return `403 Forbidden`, and cross-origin state-changing `/api/*` requests (`POST`, `PUT`, `PATCH`, `DELETE`) from untrusted origins are blocked with `403 Forbidden`.
 
 ## Advanced Configuration
 
